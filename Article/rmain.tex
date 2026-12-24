@@ -1,0 +1,153 @@
+\subsection{A sorted table with a provable capacity}\label{sec:schedule}
+Fix the standard target $A$ and an arbitrary accepted proof $p$ of $A$ in a model. Let $n$ count all tokens of $p$, including separators. At each line choose the first valid justification in a fixed ordering of types and then of endpoint tuples. Here we first treat $T_0$ and use $C=B_0$, writing $\Zed$ for matrix admissibility. Finding a justification is sharp search with the parser tables fixed. A proof need not contain its own justifications.
+
+\subsubsection{Which words are retained}
+Choose a standard depth $d_0$ covering every displayed formula position of the preceding patterns and the induction pattern, every node of every finite basic axiom, and the height of $A$. Initially mark all formula words found within that depth of any line root. For every initially marked recognised guarded binder, also mark the connecting implication and all formula nodes of the literal guard. Include every marked word and its immediate formula children as keys. Equal words are identified globally.
+
+Only one enlargement is required. A newly added connecting implication cannot be a universal. A binder added within a guard already has its entire subtree there. Copying a mark to an equal word preserves its children by locality. The nine literal guard cores have fixed formula depth regardless of the lengths of their name arguments. Hence each key has a source at one of a fixed finite set $\mathcal P$ of paths from a printed line. A path specifies formula children only. Existence of such a source, equality of keys, being marked, and being retained are all sharp tests using fixed tuples of intervals. For each key choose its least original eligible pair (line, path). Do not charge any propagated copies.
+
+\subsubsection{The first tape}
+Order distinct keys by token length and then least source. Put $H_*=|\mathcal P|n$. Generate $H_*+1$ cells from left to right using Lemma~\ref{lem:rec}. Here the first printed cell is the most significant in the recursion order. Each key is printed literally followed by a fresh delimiter. At the next cell, inspect the completed delimited records, find the least missing key $B$, and let $j$ count cells since the last delimiter (or the start). Print token $j$ of $B$ for $j<\ntok B$ and the delimiter for $j=\ntok B$. If no key is missing, print a stop symbol and pad thereafter. Use a fixed default on other inputs. The partial record is never interpreted as a key. The least missing key is found afresh by comparisons against completed records.
+
+Fix this tape. Sharp induction on the inspected prefix proves that completed records are exactly an initial segment, in order without repetitions. Before a stop the buffer is a prefix of the least remaining key, or empty when there is none. The invariant uses positions of delimiters and source intervals only. Printing an ordinary token leaves the least missing key unchanged. A delimiter completes just that key. A stop certifies exhaustion.
+
+If no stop occurs, map every cell, including those of an unfinished record, to
+\[
+ (\text{path number})\, n+\text{start of source line}+j
+ \quad \in [0,H_*).
+\]
+Use the key selected immediately before writing the cell. Since $j\le\ntok B\le\ntok{\text{line}}$, the separator pays for the last possible offset. Different paths and lines use disjoint regions. A line and path determine a unique key, and offsets of its one record are distinct. This is a sharp injection from $[0,H_*+1)$ into $[0,H_*)$, contradicting Lemma~\ref{lem:php} with a padded length bound. Thus every key occurs, and every marked parent's formula children occur earlier.
+
+
+\subsection{Why the proof templates are uniform}\label{sec:templates}
+A proof for each standard replacement would leave a gap. We need a fixed family of literal patterns with a proof of stability under replacement.
+
+\subsubsection{Stable derivations}
+Use a finite auxiliary alphabet of unary predicate letters for the construction of standard templates only. Allow the corresponding atomic congruence and vacuity laws. Every induction instance still has an arithmetic matrix without auxiliary letters. By Lemma~\ref{calc:canonical}, a fixed well-formed implication valid for every interpretation of those letters in every model of $T_0$ has a standard derivation in this auxiliary system.
+
+Take $v=v_0$. For a finite list $W$ of nonzero variable indices let $[W]K$ be $K$ with those universal quantifiers prefixed in a fixed order. A raw body $R_i$ gives the description $E_i=[W]R_i$. Replace $U_i(u)$ literally by
+\[
+ E_i[u]=
+ \begin{cases}
+   E_i&u=v,\\
+   \forall v(v=u\to E_i)&u\ne v.
+ \end{cases}
+\]
+Choose $W$ to cover the nonzero variables in all the finitely many auxiliary derivations. Stable substitution gives a fixed derivation pattern with leaves of just two kinds.
+\begin{enumerate}
+\item An unchanged ordinary axiom, possibly an arithmetic induction instance.
+\item A logical pattern whose arbitrary formula slots may receive any parsed body. Its explicit name and atomic side conditions stay fixed.
+\end{enumerate}
+Indeed only auxiliary congruence and vacuity need replacing. The slot lemmas proved below derive these by equality and quantifier laws, using the prefix for every relevant variable other than $v$. The equality guard handles the change of argument, including the case of binding $v$. Generalisation and modus ponens retain their literal shapes.
+
+\input{vac}
+\subsubsection{Introducing a new prefix}
+For a fixed well-formed context $K$ with only $v$ free, first insert the wrapped child descriptions. The stable rewrapping lemma gives the equivalence of the resulting raw $K'$ with $[W]K'$, also at any mediated argument and inside a fixed well-formed context. To derive vacuity, descend through the original context to its predicate leaves and use the slot vacuity laws there. Elimination is universal instantiation at the same variable. 
+
+Thus first obtain all raw semantic templates with abstract predicate letters. Choose $W$ only afterwards. Rewrapping requires no enlargement of $W$. The fixed zero, default, basic and terminal proofs depending on $W$ can be obtained last, without auxiliary replacement.
+
+\subsubsection{Nonstandard bodies}
+Unroll a stable derivation once into a finite sequence with fixed premise references. Its lines are concatenations of fixed pieces and copies of its raw arguments. The two leaf checks above use the interval parser and literal equality, so hold for arbitrary parsed model words. The same is true of its inference checks. A fixed number of such lines costs at most $c(1+\max_i\ntok{R_i})$ tokens. No truth definition for the inserted words is used.
+
+
+\subsection{Actual descriptions and their certificates}\label{sec:desc}
+For a unary predicate $P$ and a fixed arithmetic test $Q$ use the formula
+\[
+ \Cert_Q(P)=(\exists u\,P(u))\land
+ \forall u\big(P(u)\to(Q(u)\land\forall w(P(w)\to u=w))\big).
+\]
+Choose $u=v_0,w=v_2$ and use the mediated convention for descriptions at both arguments. Graphs have only their displayed slots free. In an auxiliary implication a letter satisfying this premise defines a singleton of the required type. Use $Q=\IsForm,\Zed$ for formula words. For names take $\Name$ with a flag asserting equality or inequality to the code of $v_0$. The code is $17$.
+
+\subsubsection{Constructor equations}
+For an ordinary tag $f$ with its $k\le3$ ordered name and formula operands, the raw context is
+\[
+ K_f(\vec P;v)=\exists u_1\cdots\exists u_k
+ \left(C_f(\vec u,v)\land\bigwedge_{j=1}^k P_j(u_j)\right).
+\]
+Use $v=v_0$ and operand slots $v_2,\ldots,v_{k+1}$. Each child occurs once. Expand all connectives in fixed prefix notation. For a marked key $B$ substitute the children in this context as in Section~\ref{sec:templates}, and set $E_B=[W]K'_f$. For an unmarked key use a fixed wrapped numeral description of the code of $v_0=v_0$. It has the formation and admissibility certificates. For a name use the analogous one-input construction for digits $D_b$ starting with a wrapped numeral description of $17$.
+
+Each marked row supplies an ordinary proof of its equation
+\[
+ \eqn_f(E_B,\vec E)\equiv
+ \forall v\big(E_B\leftrightarrow K'_f(\vec E;v)\big)
+\]
+by the stable wrapping equivalence and generalisation. The certificate and equation are actual lines of the output proof. An equation used as a premise in a raw template uses separate predicate letters for the parent and operands. The template makes no assumption about how the letters were obtained.
+
+\subsubsection{Deriving the certificates}
+Child singleton certificates of the right sorts imply a singleton certificate for $K_f$, by totality, uniqueness and typing of $C_f$. This implication is valid for arbitrary auxiliary letters. Apply its fixed proof, then transport the raw certificate through rewrapping. In particular the new parent is never required to be independently certified in order to prove its own first certificate.
+
+To get $\Cert_{\Zed}$ when requested, use the parent's formation certificate, its equation, and the matrix equations from Section~\ref{sharp:tests}. At an atom add disjointness from name $1$ for every variable. At a connective use the appropriate child certificates. A guarded binder uses the additional diagram described in Section~\ref{sec:diagrams}. There is no exposed $\bd$ case. The singleton of a defaulted leaf can always be used, even when the original itself failed the matrix test. Only positive requests are propagated.
+
+For example, one raw template is
+\[
+ \Cert_{\IsForm}(P)\to\big(\Cert_{\IsForm}(Q)\to
+ \Cert_{\IsForm}(K_{\to}(P,Q))\big).
+\]
+After insertion, use the two earlier certificate lines by modus ponens, then rewrap.
+
+
+\subsection{Unary indices and the description tape}\label{sec:names}
+\subsubsection{Canonical names}
+Let $E(i)$ describe the name with $i$ ticks. Use the ordinary binary expansion of $i$ without leading zeros, with empty expansion at zero. Process the digits from the high end by the graph $D_b$ of Section~\ref{sec:patterns}. A new description has one occurrence of the preceding one and adds a fixed word depending only on $b$. The total size is $O(1+|i|)$.
+
+The two digit headers can have different lengths. Determine the number of each digit preceding a requested offset by the local count of Section~\ref{sec:count}. Indeed $|i|\le\ell$ for $i\le N$ and $\ell\le b$ in the large-block case. For $\ell<290$ a fixed finite count suffices. Multiply the two counts by the two fixed header lengths to recover the offset. In prefix notation each successive digit contributes a fixed header before the previous body. Hence its printed order is from the low digit upwards, with the fixed initial body last. Each token is sharply accessible.
+
+\subsubsection{Comparison proofs}
+For indices $i,j$ take $L=\max(|i|,|j|)$ and $x_s=i_{L-s}$, $y_s=j_{L-s}$ for $0\le s\le L$. Print type and zero-flag certificates at every row, and the digit equation by rewrapping at every actual digit step. When a prefix stays zero keep the canonical initial description. Otherwise $x_{s+1}=2x_s+b$ and the digit template derives the next certificate, with the new zero flag determined by the previous flag and $b$. The same holds for $y$.
+
+Whenever $x_s\ne y_s$, also print a proof of $\forall u(P(u)\to\neg Q(u))$ for their descriptions. If exactly one is zero use the flags. For positive values with different last digits use disjoint ranges. For equal last digits the preceding prefixes are different, so use the previous disjointness and injectivity of that digit step. These are fixed implications by the singleton reasoning. Equality needs no transport because equal indices have identical canonical descriptions. For any required fixed index $h$, a fixed proof identifies $E(h)$ with its numeral after $W$ is chosen.
+
+Allow $L+1$ rows of $c(L+1)$ cells each. This is $O(i+j+1)$ by the length estimate for squares in Section~\ref{sec:php}. The cases, prefixes and line offsets within a row are sharp. The argument covers arbitrary pairs and tests against $0,1,2,3,4$.
+
+\subsubsection{The second tape}
+For a key record occupying $[s,t)$ reserve $[cs,ct)$ for $E_B$ and padding. Read only earlier complete records when printing $K'_f$. Use the padding to locate the end of each child, with no need to parse it during generation. This is safe recursion, with truncation and defaults on unusable records. With the completed tape and its arity counts fixed, prove by sharp induction on record positions that every entry has the prescribed literal form, parses, and satisfies $\ntok{E_B}\le c\ntok B$. Indeed the fixed header cost is paid by the root token, name descriptions by their own unary operands and each formula child by its single occurrence. Choose $c$ also covering the default. This proves that truncation and defaults for malformed data never intervene.
+
+
+\subsection{Finite diagrams for guards and axioms}\label{sec:diagrams}
+Here is a general recipe for the finitely many block implications. It also explains why marking a fixed depth and replacing the other formulas does not change the final proof obligation.
+
+\subsubsection{Diagrams}
+For every displayed constructor in a fixed pattern introduce a unary letter for the code it describes and an equation to its operands. Use letters also for the name and formula holes, reusing a letter at repeated holes. Supply the singleton certificates for each sort, the required disjointness of name values, and the identifications of the finitely many literal names. An induction matrix receives its $\Zed$ certificate when requested. Write the premises as successive antecedents of one implication.
+
+In any model with arbitrary interpretations of the letters satisfying these antecedents, take each unique element. An equation makes the value at that node the actual constructor applied to the child values, since the children are singletons. Induction on the \emph{fixed pattern} therefore identifies the root value as the literal instance. No distinctness is required between different formula holes. Two of them may acquire the same default value. The above argument proves validity of the implication for the requested conclusion, so Section~\ref{sec:templates} supplies a fixed proof pattern.
+
+\subsubsection{Guard case}
+Consider $B=\forall x(G\to D)$ with $\Zed(B)$. The small diagram includes the root, the connecting implication, the entire guard with its literal fixed core, the operand names and a single hole for $D$. Section~\ref{sec:schedule} ensures that every required node has an equation. The parent equation is derived first and the proper subnodes already have their equations. Only $D$ needs the matrix certificate. Establish that the names are active by excluding $1,2,3,4$ and establish the stated input inequalities by the comparison proofs. These are sufficient even when the two input names coincide. The recovered guard at the described value is recognised literally, and the binder equation for $\Zed$ gives the claimed certificate. This argument covers each of the nine guards.
+
+\subsubsection{Axiom lines}
+For any logical pattern in Section~\ref{sec:patterns} use its diagram. Denotation and the $\bd$ scheme require the indicated inequalities. Atomic vacuity requires apartness from each name in the displayed atom. Coordinate congruence fixes the other name slots. In the induction case use the same matrix letter at all four occurrences. Its singleton satisfies $\Zed$, including the absence condition. Hence the root value passes $\AX$. For a finite basic axiom its whole tree is marked and its root value is the fixed axiom code. In all cases $\AX\Rightarrow\Prv$ proves
+\[
+ B^*=\forall v\big(E_B(v)\to\Prv(v)\big).
+\]
+
+\subsubsection{Cost}
+Every diagram has standard bounded size, even for length and MSP guards. The number of distinct printed name comparisons per diagram is thus bounded by a standard constant. Their unary lengths are charged to the containing word, plus a constant for the fixed names. Outside the digit rows the number of template instances per block is bounded by a standard constant. Each uses a fixed number of copies of descriptions of size $O(\ntok B)$. Thus a certificate block or axiom block fits $c'(1+\ntok B)$ cells. Proofs of the entire contents of formula holes are never recopied.
+
+
+\subsection{Compiling and checking the output proof}\label{sec:output}
+\subsubsection{Order of printing}
+First supply fixed identifications of the finitely many literal names. Use constant multiples of each key's interval for its name proofs, formation, constructor equation when marked, and requested matrix certificate, in that order except for internal premises of each block. An unmarked key uses its fixed default proofs. All formula children used by a row have earlier rows. For each input line use a separate block after all rows, in chronological order. Include any comparisons across different operands of an axiom in that line's block, for example the binder and atomic arguments in atomic vacuity. A block is charged to the interval of its own printed line including the separator.
+
+To derive $B^*$ at an axiom use the preceding diagrams. If $B=\forall x\,D$ comes from generalisation, the singleton certificates for $x,D,B$, the equation of $B$, and $D^*$ imply $B^*$ by the arithmetic generalisation theorem. This is another fixed auxiliary implication. For every nonfinal implication line $B=D\to F$, append after $B^*$ the line
+\[
+ D^*\to F^*
+\]
+with its derivation. Indeed let the singletons be $d,f,b$. The equation gives $b=\mathrm{Imp}(d,f)$ as a word code. Thus $\Prv(b)$ and $\Prv(d)$ imply $\Prv(f)$. Existence of the parent singleton is essential if one uses only the forward equation. This block costs $O(1+\ntok B)$, since the immediate children's descriptions are available. When the justification of a later line $F$ is modus ponens from $D,D\to F$, print just $F^*$ by modus ponens from $D^*$ and this earlier implication. In particular the cost at $F$ is independent of $\ntok D$. A cache for $F$ itself, if needed, is charged separately to $F$.
+
+\subsubsection{Sharp implementation}
+Here are precise conventions for reading this recipe as applications of Lemma~\ref{lem:rec}.
+\begin{enumerate}
+\item Within a block reserve a fixed number of tracks in consecutive order for the fixed list of possible subblocks. Each subblock is either a name grid or a fixed finite sequence of lines. Use padding at unused positions. A grid has the explicit row sizes in Section~\ref{sec:names}. In a fixed sequence each line is a fixed concatenation of words and intervals. Its length is a fixed sum of small lengths. Therefore a specified cell can be retrieved by comparisons with partial sums of a \emph{standard} list.
+\item The finite choices of template and source intervals use only the parsed input, key tape and description tape. A table lookup compares literal keys, without quantifying their codes. Digit rows use shifted prefixes of small indices. Each MP or generalisation step prints its conclusion directly. Premise references are used for verification only. These specifications give a sharp cell rule for the whole padded sequence.
+\item Apply Lemma~\ref{lem:count} to the nonpadding indicator. For the token at compacted position $s$ take the unique nonpadding cell whose preceding count is $s$. The increment law and sharp least search give existence and uniqueness for $s$ below the total. Copy by bits into low-first order and add the sentinel. Thus all ordinary line separators survive. No private delimiter or padding survives.
+\end{enumerate}
+
+
+\subsection{Verification of the compacted word}\label{sec:conclusion}
+\subsubsection{The last block}
+The root of the last line is the fixed $A$. Every one of its formula positions is marked. By external induction on $A$, the corresponding description is a fixed standard formula $E_A$, independent of all other lines. In every model it describes exactly $\cl A$. This follows by the standard name-digit computation and the constructor graph equations, since the wrapped standard contexts have no free variables other than $v$. Consequently completeness supplies a fixed Hilbert proof of $A^*\to\Boxc A$. Print this block and one final modus ponens after $A^*$, before compacting. There is no final cache. Literally, $\Prv(v_0)$ abbreviates $\forall v_2(v_2=v_0\to\exists v_3\,C)$, and $\Boxc A$ uses the numeral guard at $v_2$ followed by $\exists v_3\,C$.
+
+\subsubsection{Checking the completed result}
+Fix the actual output and its parser tables. For any designated line of any block we can express sharply that the corresponding compacted interval is a whole line, that it has the prescribed tokens, and that its axiom test or an earlier-premise test succeeds. Compare tokens by small offsets and witnesses for earlier occurrences by line endpoints. Validity of a prefix is the universal conjunction of these local tests over the positions in the prefix.
+
+One can therefore induct sharply on the key-tape position. At record boundaries require validity through the corresponding output block and occurrence there or earlier of each requested certificate and equation for every completed record. At intermediate positions use the preceding boundary. The induction step follows from the earlier-child property, the name grid (an inner sharp induction on row positions) and the fixed template checks. Next induct on input token position, using completed lines, requiring validity and occurrence of all their lifted lines and nonfinal caches. The three cases above prove the step. The final fixed block ends in exactly the required line. For example, the cache assertion quantifies over earlier input line intervals with implication tag and asks for an earlier output line interval whose tokens are the specified concatenation of constant pieces and description intervals for the two children. These inductions contain no quantification over new proofs, parsed words, interpretations or large tables. All these syntactic checks refer to fixed strings. Thus the compacted code $q$ satisfies $C(q,\cl{\Boxc A})$.

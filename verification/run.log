@@ -1,0 +1,2228 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Clean local build. 1537 files. Jobs: 4. Threads per process: 1.
+[1/1537] SIT.Coding
+[2/1537] Rank.UltraFilter
+[3/1537] Modal.System
+[4/1537] SIT.Logic
+[5/1537] SIT.Lines
+[6/1537] SIT.Modal
+[7/1537] SIT.SharpIntervals
+[8/1537] SIT.Replay
+[9/1537] SIT.Vacuity
+[10/1537] SIT.Syntax
+[11/1537] SIT.Labels
+[12/1537] SIT.RowStream
+[13/1537] SIT.Hilbert
+[14/1537] Rank.Gaps
+[15/1537] SIT.Names
+[16/1537] SIT.Classical
+[17/1537] SIT.Arithmetic
+[18/1537] SIT.Uniform
+[19/1537] SIT.Linear
+[20/1537] SIT.Words
+[21/1537] SIT.Checker
+[22/1537] SIT.Structural
+[23/1537] SIT.Semantics
+[24/1537] SIT.Template
+[25/1537] SIT.Bound
+[26/1537] SIT.Balance
+[27/1537] SIT.Diagonal
+[28/1537] Rank.Dyadic
+[29/1537] SIT.Internal
+[30/1537] SIT.Decode
+[31/1537] SIT.Marking
+[32/1537] SIT.Discrete
+[33/1537] SIT.Rewrap
+[34/1537] SIT.Validity
+[35/1537] SIT.Distribution
+[36/1537] SIT.AuxCode
+[37/1537] SIT.Patterns
+[38/1537] SIT.Transport
+[39/1537] SIT.World
+[40/1537] SIT.CodeCheck
+[41/1537] SIT.Numeral
+[42/1537] SIT.Stable
+[43/1537] Rank.Eliminate
+[44/1537] SIT.AuxSemantics
+[45/1537] SIT.Induct
+[46/1537] SIT.AuxWorld
+[47/1537] SIT.FragCalc
+[48/1537] SIT.ModelSound
+[49/1537] SIT.Linden
+[50/1537] SIT.Atomic
+[51/1537] SIT.Combine
+[52/1537] SIT.Header
+[53/1537] SIT.Functional
+[54/1537] SIT.Pruning
+[55/1537] SIT.Polynomial
+[56/1537] SIT.AuxAtomic
+[57/1537] SIT.AuxLinden
+[58/1537] SIT.FragCheck
+[59/1537] SIT.FragCalcFrame
+[60/1537] SIT.FragCalcSound
+[61/1537] SIT.Access
+[62/1537] SIT.FragFinite
+[63/1537] SIT.Reduction
+[64/1537] SIT.HeaderCert
+[65/1537] Equiv.Controls
+[66/1537] SIT.Standard
+[67/1537] SIT.AuxAccess
+[68/1537] Rank.Sparse
+[69/1537] SIT.StringArithmetic
+[70/1537] SIT.Henkin
+[71/1537] SIT.Rich
+[72/1537] SIT.Separation
+[73/1537] SIT.Iteration
+[74/1537] SIT.FragCalcCanonical
+[75/1537] SIT.Absoluteness
+[76/1537] SIT.Least
+[77/1537] SIT.AuxRich
+[78/1537] SIT.AuxHenkin
+[79/1537] SIT.Terms
+[80/1537] SIT.Canonical
+[81/1537] SIT.Main
+[82/1537] SIT.Grammar
+[83/1537] SIT.FragCalcTemplate
+[84/1537] SIT.AuxCanonical
+[85/1537] SIT.Def
+[86/1537] Rank.Obstruction
+[87/1537] SIT.Bounded
+[88/1537] SIT.Num
+[89/1537] SIT.Pred
+[90/1537] SIT.Graph
+[91/1537] SIT.Slots
+[92/1537] SIT.Semiring
+[93/1537] SIT.StringsDef
+[94/1537] Rank.Thick
+[95/1537] SIT.Order
+[96/1537] SIT.FiniteSets
+[97/1537] SIT.HeaderDSL
+[98/1537] SIT.Division
+[99/1537] Rank.Charge
+[100/1537] SIT.Schema
+[101/1537] SIT.Fixed
+[102/1537] SIT.Blocks
+[103/1537] SIT.SetParam
+[104/1537] SIT.Powers
+[105/1537] Rank.Binary
+[106/1537] SIT.Formulation
+[107/1537] SIT.Literals
+[108/1537] SIT.ProofGrammar
+[109/1537] SIT.RecRep
+[110/1537] SIT.GrammarDef
+[111/1537] SIT.PowerInd
+[112/1537] SIT.Extrema
+[113/1537] SIT.Radix
+[114/1537] SIT.SchemaDef
+[115/1537] SIT.FragCheckSchema
+[116/1537] SIT.ProofDef
+[117/1537] SIT.WordModel
+[118/1537] SIT.One
+[119/1537] SIT.Param
+[120/1537] SIT.DistributeModel
+[121/1537] SIT.StandardWords
+[122/1537] SIT.ParamPred
+[123/1537] SIT.ParamNum
+[124/1537] SIT.FragScale
+[125/1537] SIT.Local
+[126/1537] SIT.LongWords
+[127/1537] SIT.Anchors
+[128/1537] SIT.WordParam
+[129/1537] Rank.Metric
+[130/1537] SIT.LocalNum
+[131/1537] SIT.FragWordBase
+[132/1537] SIT.ModelPatterns
+[133/1537] SIT.FragRank
+[134/1537] SIT.ParamLines
+[135/1537] SIT.UniformB
+[136/1537] SIT.LocalPred
+[137/1537] SIT.FragTheory
+[138/1537] SIT.FragLength
+[139/1537] SIT.ModelSchema
+[140/1537] SIT.FragWordPower
+[141/1537] SIT.LocalWord
+[142/1537] Rank.Quiet
+[143/1537] Rank.Digits
+[144/1537] SIT.FragLengthPower
+[145/1537] SIT.FragWord
+[146/1537] SIT.FragCalcPruning
+[147/1537] SIT.FragBuss
+[148/1537] SIT.LocalCat
+[149/1537] SIT.SchemaIntro
+[150/1537] SIT.UniformWord
+[151/1537] SIT.LocalFrame
+[152/1537] SIT.FragLengthRadix
+[153/1537] SIT.FragWordStandard
+[154/1537] SIT.FragBussRing
+[155/1537] SIT.FragMSPPlain
+[156/1537] SIT.ModelNames
+[157/1537] SIT.FragWordSearch
+[158/1537] SIT.FragMSPGraph
+[159/1537] SIT.Locations
+[160/1537] SIT.UniformCat
+[161/1537] SIT.FragModalAnchors
+[162/1537] SIT.FragBussPower
+[163/1537] SIT.FragDef
+[164/1537] SIT.FragMSPTotal
+[165/1537] SIT.UniformName
+[166/1537] SIT.FragMonotone
+[167/1537] SIT.SharpBudget
+[168/1537] Rank.Product
+[169/1537] SIT.ScanCuts
+[170/1537] SIT.ModelMark
+[171/1537] SIT.UniformLines
+[172/1537] SIT.UniformPatterns
+[173/1537] SIT.UniformRows
+[174/1537] SIT.WordInduction
+[175/1537] SIT.FragBussRadix
+[176/1537] SIT.FragGuards
+[177/1537] SIT.FragDefBinary
+[178/1537] SIT.FragDefFun
+[179/1537] SIT.FragMSPValue
+[180/1537] SIT.NameDigits
+[181/1537] SIT.AuxCtor
+[182/1537] SIT.MatrixScan
+[183/1537] SIT.Varying
+[184/1537] SIT.FragPresentationBase
+[185/1537] SIT.UniformSchema
+[186/1537] SIT.ModelChild
+[187/1537] SIT.ModelTable
+[188/1537] Rank.Support
+[189/1537] SIT.ScanPairs
+[190/1537] SIT.ScanTable
+[191/1537] SIT.FragLengthDef
+[192/1537] SIT.FragAdmission
+[193/1537] SIT.FragMSPTerm
+[194/1537] SIT.FragWordName
+[195/1537] SIT.NameFormulas
+[196/1537] SIT.Within
+[197/1537] SIT.MatrixStandard
+[198/1537] SIT.MatrixLaws
+[199/1537] SIT.ModelBalance
+[200/1537] SIT.ScanDef
+[201/1537] Rank.Windows
+[202/1537] SIT.WordLast
+[203/1537] Rank.ClosedGrid
+[204/1537] SIT.ScanSize
+[205/1537] SIT.FragDefWord
+[206/1537] SIT.FragLengthSize
+[207/1537] SIT.FragLengthSquare
+[208/1537] SIT.FragMaskBit
+[209/1537] SIT.FragAdmissionSound
+[210/1537] SIT.FragPresentationDef
+[211/1537] SIT.FragCompileTerm
+[212/1537] SIT.FragMSPElim
+[213/1537] SIT.BalanceMin
+[214/1537] SIT.FragCalcGuards
+[215/1537] SIT.MatrixDef
+[216/1537] SIT.ScanRun
+[217/1537] SIT.SchemaMap
+[218/1537] SIT.ModelCredits
+[219/1537] Rank.Classification
+[220/1537] SIT.ScanSizeDef
+[221/1537] SIT.FragMask
+[222/1537] SIT.UniformInput
+[223/1537] SIT.FragWordLast
+[224/1537] Rank.Widths
+[225/1537] SIT.SchemaFixed
+[226/1537] SIT.CreditsDef
+[227/1537] Equiv.Graph
+[228/1537] SIT.FragCompile
+[229/1537] SIT.ReplayState
+[230/1537] SIT.BalanceWeight
+[231/1537] SIT.ScanStep
+[232/1537] SIT.NameTrace
+[233/1537] SIT.UniformCheck
+[234/1537] SIT.FragCountRows
+[235/1537] SIT.FragWordFirst
+[236/1537] SIT.FragWordLineScale
+[237/1537] SIT.CreditTable
+[238/1537] Rank.Allowed
+[239/1537] SIT.BalanceNames
+[240/1537] SIT.ReplayStep
+[241/1537] Equiv.Bounded
+[242/1537] SIT.ScanCount
+[243/1537] SIT.UniformFunctional
+[244/1537] SIT.UniformReplay
+[245/1537] Rank.Isolation
+[246/1537] SIT.NameDescriptions
+[247/1537] SIT.BalanceLiterals
+[248/1537] SIT.FragPos
+[249/1537] SIT.WordReplay
+[250/1537] SIT.UniformTree
+[251/1537] SIT.ScanSum
+[252/1537] SIT.UniformPolynomial
+[253/1537] SIT.TypedTree
+[254/1537] SIT.ReplayBlocks
+[255/1537] SIT.FragLetter
+[256/1537] SIT.FragPosLines
+[257/1537] SIT.LiftEnd
+[258/1537] SIT.ScanAdd
+[259/1537] SIT.FragModalCore
+[260/1537] SIT.MatrixTyped
+[261/1537] SIT.TypedDef
+[262/1537] SIT.ReplayPolynomial
+[263/1537] SIT.ArityScan
+[264/1537] Rank.Scales
+[265/1537] SIT.TypedIntro
+[266/1537] SIT.FragPosRows
+[267/1537] SIT.SchemaTyped
+[268/1537] SIT.FragModal
+[269/1537] SIT.OrdinaryChecker
+[270/1537] SIT.LiftGraph
+[271/1537] SIT.ModelPrint
+[272/1537] SIT.FragPosName
+[273/1537] SIT.BodyPass
+[274/1537] SIT.TypedAnchor
+[275/1537] SIT.FunctionalMatrix
+[276/1537] SIT.FragCalcPrint
+[277/1537] SIT.FragCheckModel
+[278/1537] SIT.OrdinaryLaws
+[279/1537] SIT.BodyRead
+[280/1537] SIT.FragModalReplayState
+[281/1537] SIT.FragCheckWindows
+[282/1537] SIT.BodyBuild
+[283/1537] SIT.AuxTypes
+[284/1537] SIT.NameTyped
+[285/1537] SIT.ModelTemplate
+[286/1537] SIT.OrdinaryUniform
+[287/1537] SIT.LiftSetup
+[288/1537] SIT.FragCheckIntro
+[289/1537] SIT.FragCheckDefCore
+[290/1537] SIT.FragPosFactor
+[291/1537] SIT.FragModalReplayStep
+[292/1537] SIT.FragCalcPrintForm
+[293/1537] SIT.ModelBlocks
+[294/1537] SIT.NameTemplates
+[295/1537] SIT.NodeLayout
+[296/1537] SIT.FragCheckDef
+[297/1537] SIT.FragCalcReplayBlocks
+[298/1537] SIT.FragModalReplay
+[299/1537] SIT.FragCalcModelTemplate
+[300/1537] SIT.AuxMP
+[301/1537] SIT.SharpFrameMap
+[302/1537] SIT.AuxGen
+[303/1537] SIT.FragSchemaMap
+[304/1537] SIT.NodeCert
+[305/1537] SIT.NodeEquation
+[306/1537] SIT.NameProof
+[307/1537] SIT.NodeTruth
+[308/1537] SIT.BodyTyped
+[309/1537] SIT.FragModalReplayDef
+[310/1537] SIT.SharpFrameFixed
+[311/1537] SIT.FragCalcModelBlocks
+[312/1537] SIT.NodeRead
+[313/1537] SIT.FragSchemaFixed
+[314/1537] SIT.NameLiteral
+[315/1537] SIT.NodeType
+[316/1537] SIT.CertDef
+[317/1537] SIT.FragCheckSig
+[318/1537] SIT.NodeEquationProof
+[319/1537] SIT.FragCountDef
+[320/1537] SIT.SharpFrameDepth
+[321/1537] SIT.FragModalReplayScan
+[322/1537] SIT.FragCalcLibrary
+[323/1537] SIT.FragTableMark
+[324/1537] SIT.FragSchemaDepth
+[325/1537] SIT.GenBlock
+[326/1537] SIT.NodePass
+[327/1537] SIT.NodeRules
+[328/1537] SIT.FragCountAPI
+[329/1537] SIT.NameInternal
+[330/1537] SIT.CertPass
+[331/1537] SIT.FragLengthTrace
+[332/1537] SIT.FragCheckStream
+[333/1537] SIT.FragScanCuts
+[334/1537] SIT.FragModalReplayInd
+[335/1537] SIT.FragCheckMemory
+[336/1537] SIT.FragCalcName
+[337/1537] SIT.GenTable
+[338/1537] SIT.FragTable
+[339/1537] SIT.NodeBasic
+[340/1537] SIT.FragU
+[341/1537] SIT.NodeInvert
+[342/1537] SIT.FragCountAdd
+[343/1537] SIT.NodeEntries
+[344/1537] SIT.FragCountUnique
+[345/1537] SIT.NodeProof
+[346/1537] SIT.VarTemplate
+[347/1537] SIT.FragLengthBuild
+[348/1537] SIT.NameCompare
+[349/1537] SIT.FragScanInd
+[350/1537] SIT.FragModalReplayResult
+[351/1537] SIT.FragMatrixScan
+[352/1537] SIT.GenComplete
+[353/1537] SIT.FragCheckMemoryUnique
+[354/1537] SIT.AuxAttach
+[355/1537] SIT.FragTableDef
+[356/1537] SIT.FragUBinary
+[357/1537] SIT.FragCalcNameTemplates
+[358/1537] SIT.NodeFallback
+[359/1537] SIT.NodeRate
+[360/1537] SIT.FragUCompileTerm
+[361/1537] SIT.FragCountBlocks
+[362/1537] SIT.AxiomFrame
+[363/1537] SIT.VarCert
+[364/1537] SIT.FragLengthCert
+[365/1537] SIT.FragScanCount
+[366/1537] SIT.FragModalPrint
+[367/1537] SIT.FragModalReplayLiteral
+[368/1537] SIT.FragModelBalance
+[369/1537] SIT.FragMatrixStandard
+[370/1537] SIT.NodeAttach
+[371/1537] SIT.FragMatrixLaws
+[372/1537] SIT.FragCheckFold
+[373/1537] SIT.FragTableCredit
+[374/1537] SIT.FragUCompile
+[375/1537] SIT.NodeCases
+[376/1537] SIT.FragCount
+[377/1537] SIT.AxiomIndex
+[378/1537] SIT.AxiomNodes
+[379/1537] SIT.NameBlocks
+[380/1537] SIT.FragCalcNamePrint
+[381/1537] SIT.AxiomLookup
+[382/1537] SIT.FragLengthGraph
+[383/1537] SIT.FragModalScript
+[384/1537] SIT.FragBalanceMin
+[385/1537] SIT.FragMatrixDef
+[386/1537] SIT.NodeJoint
+[387/1537] SIT.FragCheckFoldLocal
+[388/1537] SIT.FragTableBuild
+[389/1537] SIT.FragGuardWord
+[390/1537] SIT.NodeInput
+[391/1537] SIT.FragUBit
+[392/1537] SIT.AxiomReady
+[393/1537] SIT.AxiomSound
+[394/1537] SIT.FragModalLift
+[395/1537] SIT.FragBalanceWeight
+[396/1537] SIT.SharpGrammar
+[397/1537] SIT.FragCalcNameTrace
+[398/1537] SIT.FragWellBounds
+[399/1537] SIT.FragModelChild
+[400/1537] SIT.NodeFinish
+[401/1537] SIT.FragCheckUMemory
+[402/1537] SIT.FragCheckRankStep
+[403/1537] SIT.NodeApply
+[404/1537] SIT.FragUCount
+[405/1537] SIT.FragUWord
+[406/1537] SIT.FragBalanceNames
+[407/1537] SIT.FragModalPipeline
+[408/1537] SIT.FragCalcNameBuild
+[409/1537] SIT.NodeRates
+[410/1537] SIT.AxiomCases
+[411/1537] SIT.FragUExpr
+[412/1537] SIT.FragULines
+[413/1537] SIT.FragModalLabels
+[414/1537] SIT.FragTypedTree
+[415/1537] SIT.NodeComplete
+[416/1537] SIT.FragPresentation
+[417/1537] SIT.AxiomFamily
+[418/1537] SIT.FragCalcNameLibrary
+[419/1537] SIT.FragMatrixTyped
+[420/1537] SIT.FragModalAt
+[421/1537] SIT.FragCheckRank
+[422/1537] SIT.FragTypedDef
+[423/1537] SIT.FragUGuard
+[424/1537] SIT.FragTypedIntro
+[425/1537] SIT.FragMSPConservative
+[426/1537] Equiv.Arithmetic
+[427/1537] SIT.AxiomGuard
+[428/1537] SIT.FragUTag
+[429/1537] SIT.FragMSPRec
+[430/1537] SIT.FragCalcNameCert
+[431/1537] SIT.FragNat
+[432/1537] SIT.FragTypedAnchor
+[433/1537] SIT.AxiomUse
+[434/1537] SIT.FragUTyped
+[435/1537] SIT.SharpBitBase
+[436/1537] Equiv.Unbounded
+[437/1537] SIT.SharpDef
+[438/1537] SIT.FragTypedChild
+[439/1537] SIT.AxiomComplete
+[440/1537] SIT.FragCalcNameCompare
+[441/1537] SIT.SharpCarry
+[442/1537] SIT.SharpLaw
+[443/1537] SIT.SharpProducts
+[444/1537] SIT.FragCheckConcreteBase
+[445/1537] SIT.SharpSearch
+[446/1537] SIT.FragGuardFrame
+[447/1537] SIT.OrdinaryBounded
+[448/1537] SIT.FragCheckRankStandard
+[449/1537] SIT.SharpBits
+[450/1537] Rank.ShelfBounds
+[451/1537] SIT.SharpCapacity
+[452/1537] SIT.OrdinarySIT
+[453/1537] SIT.FragGuardDepth
+[454/1537] SIT.FragCheckUFold
+[455/1537] SIT.SharpLocalDef
+[456/1537] SIT.FragCheckGuard
+[457/1537] SIT.FragCalcNameLiteral
+[458/1537] SIT.SharpOneHot
+[459/1537] SIT.SharpRec
+[460/1537] SIT.SharpPad
+[461/1537] SIT.FragFiniteRank
+[462/1537] SIT.FragGuardMark
+[463/1537] SIT.FragCalcNameBlocks
+[464/1537] SIT.SharpLengthBits
+[465/1537] Rank.ShelfClosure
+[466/1537] SIT.SharpAdditivity
+[467/1537] SIT.SharpGlobal
+[468/1537] SIT.FragCheckGuardLaws
+[469/1537] SIT.SharpLocalField
+[470/1537] Rank.ShelfScale
+[471/1537] SIT.SharpRow
+[472/1537] SIT.FragGuardMarkDef
+[473/1537] SIT.FragFiniteFunctional
+[474/1537] SIT.SharpRadix
+[475/1537] SIT.SharpLength
+[476/1537] SIT.FragFiniteGuarded
+[477/1537] SIT.SharpVerify
+[478/1537] SIT.SharpSplit
+[479/1537] SIT.SharpLocalExist
+[480/1537] SIT.SharpFields
+[481/1537] Rank.ShelfSupport
+[482/1537] SIT.SharpTrace
+[483/1537] SIT.SharpNested
+[484/1537] SIT.SharpLocalPair
+[485/1537] SIT.SharpQueue
+[486/1537] SIT.SharpFill
+[487/1537] SIT.SharpLocal
+[488/1537] SIT.FragCheckGuardRank
+[489/1537] SIT.SharpQueueSource
+[490/1537] SIT.SharpQueueDef
+[491/1537] SIT.SharpQueueStep
+[492/1537] SIT.FragCheckGuardStandard
+[493/1537] SIT.SharpReader
+[494/1537] SIT.SharpCells
+[495/1537] SIT.SharpCount
+[496/1537] SIT.FragCheckUGuard
+[497/1537] SIT.FragGuardedConcrete
+[498/1537] SIT.FragCheckPreserve
+[499/1537] SIT.SharpRound
+[500/1537] SIT.SharpQueueGen
+[501/1537] SIT.FragCalcNameGuarded
+[502/1537] SIT.SharpRank
+[503/1537] SIT.FragModalGuarded
+[504/1537] SIT.FragCheckPreserveStep
+[505/1537] SIT.FragSchemaTyped
+[506/1537] SIT.FragUChecker
+[507/1537] SIT.SharpPrior
+[508/1537] SIT.SharpRoundDef
+[509/1537] SIT.FragModalTransfer
+[510/1537] SIT.FragCalcNameTests
+[511/1537] SIT.FragModalTail
+[512/1537] SIT.FragCheckPreserveAll
+[513/1537] SIT.FragUProof
+[514/1537] SIT.SharpMove
+[515/1537] SIT.FragUOrdinary
+[516/1537] SIT.SharpExecute
+[517/1537] SIT.FragUGraph
+[518/1537] SIT.SharpPHP
+[519/1537] SIT.FragPositive
+[520/1537] SIT.FragFiniteNat
+[521/1537] Blocks.Calculus
+[522/1537] SIT.SharpQueueSearch
+[523/1537] SIT.FragNodeGraph
+[524/1537] SIT.SharpWorld
+[525/1537] SIT.FragModalProvAt
+[526/1537] SIT.FragFiniteExact
+[527/1537] SIT.FragNodeTests
+[528/1537] Blocks.Arithmetic
+[529/1537] SIT.SharpSchedule
+[530/1537] SIT.SharpWorldLength
+[531/1537] SIT.FragNodeTruth
+[532/1537] SIT.FragFiniteCounter
+[533/1537] SIT.SharpUniform
+[534/1537] SIT.FragNodeCert
+[535/1537] Blocks.Compact
+[536/1537] Blocks.Domain
+[537/1537] SIT.SharpIndexed
+[538/1537] SIT.SharpCompile
+[539/1537] SIT.SharpCensusBase
+[540/1537] SIT.SharpUReader
+[541/1537] Rank.UltraRel
+[542/1537] SIT.FragNodeLayout
+[543/1537] SIT.FragModalBinary
+[544/1537] SIT.FragNodePass
+[545/1537] Blocks.Trace
+[546/1537] SIT.SharpGraph
+[547/1537] SIT.SharpDescribe
+[548/1537] SIT.SharpReports
+[549/1537] Blocks.Absolute
+[550/1537] SIT.SharpShift
+[551/1537] SIT.FragNodeEquation
+[552/1537] SIT.FragNodeDef
+[553/1537] SIT.FragCalcNameLayout
+[554/1537] SIT.FragCheckBinary
+[555/1537] SIT.FragModalBinaryPrint
+[556/1537] SIT.FragNodeFallback
+[557/1537] Blocks.Blocks
+[558/1537] SIT.SharpSlotInd
+[559/1537] SIT.SharpModal
+[560/1537] Blocks.Evaluation
+[561/1537] SIT.SharpCensusLaw
+[562/1537] SIT.FragCalcNameNodes
+[563/1537] SIT.FragCheckBinaryStable
+[564/1537] SIT.FragNodeBuild
+[565/1537] SIT.FragModalBinaryMatch
+[566/1537] SIT.FragNodeEquationProof
+[567/1537] SIT.FragNodeItems
+[568/1537] Blocks.SCheck
+[569/1537] SIT.FragModalEquation
+[570/1537] SIT.SharpFunctional
+[571/1537] SIT.SharpWord
+[572/1537] Blocks.Prune
+[573/1537] Blocks.Halving
+[574/1537] SIT.SharpCensus
+[575/1537] SIT.FragNodeBasicProof
+[576/1537] SIT.FragCheckBinaryRules
+[577/1537] SIT.FragNodeRead
+[578/1537] SIT.FragNodeStore
+[579/1537] Blocks.PindStream
+[580/1537] SIT.FragCalcNameType
+[581/1537] SIT.FragAxiomCases
+[582/1537] SIT.SharpUWord
+[583/1537] Blocks.Products
+[584/1537] SIT.FragCheckBinaryLibrary
+[585/1537] Blocks.Board
+[586/1537] Blocks.LengthSpec
+[587/1537] SIT.FragNodeBare
+[588/1537] SIT.FragNodeRowInd
+[589/1537] SIT.FragAxiomFrame
+[590/1537] SIT.SharpPattern
+[591/1537] SIT.FragCalcActive
+[592/1537] SIT.SharpNodeGraph
+[593/1537] SIT.SharpSize
+[594/1537] SIT.FragNodeExact
+[595/1537] SIT.SharpTally
+[596/1537] Blocks.Cuts
+[597/1537] SIT.FragCheckNeg
+[598/1537] Blocks.Transfers
+[599/1537] SIT.FragAxiomIndex
+[600/1537] Blocks.Cutoff
+[601/1537] SIT.FragCalcAtom
+[602/1537] SIT.SharpChecker
+[603/1537] SIT.FragNodePrinted
+[604/1537] SIT.SharpDigit
+[605/1537] SIT.SharpNameIndex
+[606/1537] SIT.SharpBasics
+[607/1537] SIT.FragGBindTree
+[608/1537] Blocks.Rebound
+[609/1537] SIT.SharpNodeLayout
+[610/1537] Blocks.Certificates
+[611/1537] SIT.FragCheckNegPrint
+[612/1537] Bound.Product
+[613/1537] SIT.FragAxiomSound
+[614/1537] Blocks.Pairing
+[615/1537] Blocks.Records
+[616/1537] SIT.FragCheckBinaryItems
+[617/1537] SIT.FragNodeCertify
+[618/1537] SIT.SharpLetters
+[619/1537] SIT.FragCalcAtomPrint
+[620/1537] SIT.SharpSlice
+[621/1537] SIT.SharpNameRows
+[622/1537] SIT.FragModalMatches
+[623/1537] SIT.SharpBalance
+[624/1537] SIT.SharpNameProof
+[625/1537] Blocks.Majorants
+[626/1537] SIT.FragGBindInputs
+[627/1537] SIT.SharpMatrixScan
+[628/1537] Blocks.LengthSupply
+[629/1537] SIT.FragGBindGuard
+[630/1537] Blocks.Growth
+[631/1537] Blocks.Pack
+[632/1537] SIT.FragAxiomKnown
+[633/1537] SIT.SharpTallies
+[634/1537] Bound.Arithmetic
+[635/1537] SIT.FragCheckBinaryGives
+[636/1537] SIT.SharpToken
+[637/1537] SIT.SharpNameCount
+[638/1537] SIT.FragCalcAtomEmit
+[639/1537] SIT.FragModalAll
+[640/1537] SIT.FragAxiomGuard
+[641/1537] SIT.FragModalReady
+[642/1537] SIT.FragNodeBasic
+[643/1537] Blocks.Intervals
+[644/1537] SIT.SharpTree
+[645/1537] SIT.FragGBindLiteral
+[646/1537] SIT.FragGBindKind
+[647/1537] SIT.SharpMatrixStandard
+[648/1537] SIT.FragGBindReadBase
+[649/1537] SIT.FragNodeBd
+[650/1537] SIT.FragGBindSem
+[651/1537] Rank.Face
+[652/1537] Blocks.Capacity
+[653/1537] Blocks.Size
+[654/1537] SIT.FragAxiomNodes
+[655/1537] SIT.SharpOutput
+[656/1537] SIT.FragCheckNegGives
+[657/1537] Bound.Induction
+[658/1537] SIT.SharpNamePrint
+[659/1537] SIT.FragModalAllBudget
+[660/1537] SIT.FragModalAllEmit
+[661/1537] Blocks.Inner
+[662/1537] SIT.FragCalcAtomRows
+[663/1537] SIT.FragPositiveReplay
+[664/1537] SIT.FragAxiomLookup
+[665/1537] SIT.FragGBindRead
+[666/1537] SIT.SharpWellBounds
+[667/1537] SIT.FragGBindSides
+[668/1537] SIT.SharpTyped
+[669/1537] SIT.FragGBindBlocks
+[670/1537] SIT.FragNodeBdProof
+[671/1537] SIT.FragGBindProof
+[672/1537] Blocks.Tape
+[673/1537] SIT.FragGBindWalk
+[674/1537] Blocks.Search
+[675/1537] SIT.SharpPrint
+[676/1537] SIT.SharpWordDef
+[677/1537] Rank.Submodel
+[678/1537] SIT.FragAxiomReady
+[679/1537] SIT.SharpNameShift
+[680/1537] SIT.FragGBindAccess
+[681/1537] Bound.Scale
+[682/1537] Blocks.Segment
+[683/1537] SIT.SharpTypedIntro
+[684/1537] SIT.FragModalAllGives
+[685/1537] SIT.FragGBindTail
+[686/1537] SIT.FragGBindEquates
+[687/1537] SIT.FragGBindLibrary
+[688/1537] SIT.FragGBindCollect
+[689/1537] Blocks.Directory
+[690/1537] SIT.SharpCompact
+[691/1537] Blocks.Decision
+[692/1537] SIT.FragNodeBdEmit
+[693/1537] SIT.SharpSlotLetters
+[694/1537] SIT.SharpWordCuts
+[695/1537] SIT.SharpNameBuild
+[696/1537] Rank.Printed
+[697/1537] SIT.FragAxiomUse
+[698/1537] Blocks.Interpretation
+[699/1537] Equiv.Bands
+[700/1537] Bound.Bounding
+[701/1537] SIT.SharpTypedAnchor
+[702/1537] SIT.SharpPadded
+[703/1537] SIT.FragGBindGives
+[704/1537] SIT.SharpCellRead
+[705/1537] SIT.SharpWordTests
+[706/1537] SIT.FragNodeCombine
+[707/1537] Blocks.Group
+[708/1537] SIT.SharpNames
+[709/1537] Blocks.Numerical
+[710/1537] SIT.SharpTypedDef
+[711/1537] SIT.SharpPaddedSlot
+[712/1537] Equiv.Slim
+[713/1537] SIT.SharpCellCompact
+[714/1537] Rank.Missing
+[715/1537] SIT.SharpCellWord
+[716/1537] Bound.Reduct
+[717/1537] SIT.SharpWordSlots
+[718/1537] SIT.SharpNameAccess
+[719/1537] Blocks.Anchors
+[720/1537] Blocks.Compiler
+[721/1537] SIT.FragNodeCombineRank
+[722/1537] SIT.SharpGuardWord
+[723/1537] SIT.SharpScript
+[724/1537] SIT.SharpBuild
+[725/1537] Bound.Queries
+[726/1537] Blocks.Checkpoint
+[727/1537] SIT.FragPositiveBlocks
+[728/1537] Blocks.Presentation
+[729/1537] SIT.SharpWordGuards
+[730/1537] SIT.SharpWordIntervals
+[731/1537] Equiv.NoGeometric
+[732/1537] SIT.SharpBuildTape
+[733/1537] SIT.FragPositiveGuard
+[734/1537] Blocks.Relative
+[735/1537] Rank.NoNet
+[736/1537] Blocks.Witness
+[737/1537] Blocks.Banks
+[738/1537] SIT.FragPositiveSIT
+[739/1537] SIT.SharpWordSplit
+[740/1537] Blocks.Mixed
+[741/1537] Blocks.Supplied
+[742/1537] Bound.Unary
+[743/1537] Blocks.Balance
+[744/1537] Equiv.MSP
+[745/1537] Blocks.Language
+[746/1537] SIT.SharpPassLaws
+[747/1537] Bound.Total
+[748/1537] Blocks.Export
+[749/1537] SIT.SharpPassDef
+[750/1537] Bound.Payload
+[751/1537] Bound.Ordinary
+[752/1537] SIT.SharpSyntax
+[753/1537] Blocks.Streams
+[754/1537] SIT.SharpNodeTests
+[755/1537] SIT.SharpTemplates
+[756/1537] SIT.SharpMinimum
+[757/1537] Blocks.Obligations
+[758/1537] Bound.Graph
+[759/1537] SIT.SharpNodeTruth
+[760/1537] SIT.SharpNodeCert
+[761/1537] SIT.SharpEmit
+[762/1537] Blocks.Graph
+[763/1537] SIT.SharpLiteral
+[764/1537] SIT.SharpMatrixLaws
+[765/1537] Blocks.Network
+[766/1537] SIT.SharpOrdinary
+[767/1537] SIT.SharpCounted
+[768/1537] SIT.SharpConsequences
+[769/1537] SIT.SharpProvAt
+[770/1537] Blocks.Layout
+[771/1537] SIT.SharpNodeEquation
+[772/1537] SIT.SharpCountedCuts
+[773/1537] SIT.SharpInvariant
+[774/1537] SIT.SharpNodeRule
+[775/1537] Blocks.Composition
+[776/1537] SIT.SharpWordMatcher
+[777/1537] SIT.SharpBinary
+[778/1537] SIT.SharpSlotLines
+[779/1537] SIT.SharpCountedForm
+[780/1537] SIT.SharpNodeBatch
+[781/1537] SIT.SharpWordProof
+[782/1537] SIT.SharpSlots
+[783/1537] SIT.SharpBindTree
+[784/1537] SIT.SharpNodePlain
+[785/1537] SIT.SharpCountedSyntax
+[786/1537] SIT.SharpGridTape
+[787/1537] Blocks.Nets
+[788/1537] SIT.SharpBindUnique
+[789/1537] SIT.SharpBindSem
+[790/1537] SIT.SharpIntervalChecker
+[791/1537] SIT.SharpGridDynamic
+[792/1537] SIT.SharpChildren
+[793/1537] SIT.SharpGridRun
+[794/1537] SIT.SharpScriptGrid
+[795/1537] SIT.SharpLineInduction
+[796/1537] Blocks.Runs
+[797/1537] SIT.SharpNameRaw
+[798/1537] SIT.SharpBindProof
+[799/1537] SIT.SharpPaths
+[800/1537] SIT.SharpBands
+[801/1537] SIT.SharpCoupled
+[802/1537] SIT.SharpBinaryPrint
+[803/1537] SIT.SharpNameForm
+[804/1537] SIT.SharpNodePrograms
+[805/1537] Blocks.Seed
+[806/1537] SIT.SharpPool
+[807/1537] SIT.SharpBandRun
+[808/1537] SIT.SharpGuardDepth
+[809/1537] SIT.SharpCoverage
+[810/1537] SIT.SharpNameGraph
+[811/1537] SIT.SharpMarks
+[812/1537] Blocks.Channels
+[813/1537] Bridge.BuildLayout
+[814/1537] SIT.SharpReplayStep
+[815/1537] SIT.SharpBuildLayout
+[816/1537] SIT.SharpFactors
+[817/1537] SIT.SharpNameTemplates
+[818/1537] SIT.SharpFirstTape
+[819/1537] Blocks.Inputs
+[820/1537] Blocks.Pieces
+[821/1537] SIT.SharpChronological
+[822/1537] SIT.SharpSelect
+[823/1537] Bridge.Pieces
+[824/1537] Rank.Pieces
+[825/1537] SIT.SharpPrune
+[826/1537] SIT.SharpBindRun
+[827/1537] SIT.SharpNameEmit
+[828/1537] SIT.SharpPieces
+[829/1537] SIT.SharpNodeProjection
+[830/1537] Bridge.Lookup
+[831/1537] Blocks.Rows
+[832/1537] SIT.SharpLookup
+[833/1537] SIT.SharpChronologicalLinear
+[834/1537] SIT.SharpBinaryBlocks
+[835/1537] SIT.SharpFrameSyntax
+[836/1537] Blocks.LocalRanks
+[837/1537] SIT.SharpNameAction
+[838/1537] SIT.SharpNodeInputs
+[839/1537] Bridge.BuildPrior
+[840/1537] Blocks.Totals
+[841/1537] Bridge.BuildDef
+[842/1537] SIT.SharpBuildPrior
+[843/1537] SIT.SharpBuildDef
+[844/1537] SIT.SharpConstructible
+[845/1537] SIT.SharpChronologicalTail
+[846/1537] SIT.SharpNamePlan
+[847/1537] Rank.Heights
+[848/1537] SIT.SharpNodeLibrary
+[849/1537] Blocks.DirectoryTest
+[850/1537] Blocks.Suffix
+[851/1537] SIT.SharpBuildNames
+[852/1537] Bridge.Make
+[853/1537] SIT.SharpMake
+[854/1537] SIT.SharpReplayPad
+[855/1537] Blocks.Spans
+[856/1537] SIT.SharpNameRead
+[857/1537] Blocks.Census
+[858/1537] SIT.SharpDescriptionData
+[859/1537] SIT.SharpExactNode
+[860/1537] Blocks.Heads
+[861/1537] Rank.Divergence
+[862/1537] Blocks.Grid
+[863/1537] SIT.SharpDataRead
+[864/1537] SIT.SharpBuildForm
+[865/1537] SIT.SharpDescriptions
+[866/1537] Blocks.States
+[867/1537] SIT.SharpBuildExact
+[868/1537] Blocks.Trailing
+[869/1537] SIT.SharpCertPass
+[870/1537] SIT.SharpTermEq
+[871/1537] SIT.SharpCertTape
+[872/1537] Blocks.Schemes
+[873/1537] SIT.SharpDataForm
+[874/1537] SIT.SharpDataExact
+[875/1537] Rank.Absorb
+[876/1537] SIT.SharpCertFacts
+[877/1537] Blocks.Lanes
+[878/1537] SIT.SharpEachRow
+[879/1537] Blocks.Lines
+[880/1537] SIT.SharpDataRaw
+[881/1537] Blocks.PindQuery
+[882/1537] SIT.SharpReplayRun
+[883/1537] SIT.SharpCertRun
+[884/1537] Blocks.Ordinary
+[885/1537] Blocks.Formula
+[886/1537] Rank.Atlas
+[887/1537] SIT.SharpReplayRanges
+[888/1537] SIT.SharpBindSites
+[889/1537] Blocks.Correlate
+[890/1537] Rank.Literal
+[891/1537] SIT.SharpReplayReader
+[892/1537] SIT.SharpReplayWidth
+[893/1537] Blocks.CorrConnect
+[894/1537] Blocks.Changes
+[895/1537] SIT.SharpAxiomCases
+[896/1537] SIT.SharpCertLocal
+[897/1537] SIT.SharpReplayRows
+[898/1537] Blocks.CorrBase
+[899/1537] SIT.SharpNameCost
+[900/1537] SIT.SharpAxiomFrame
+[901/1537] Blocks.Unbroken
+[902/1537] SIT.SharpCertNames
+[903/1537] SIT.SharpCertArgs
+[904/1537] Rank.Transition
+[905/1537] SIT.SharpReplayBind
+[906/1537] Blocks.CorrArrays
+[907/1537] SIT.SharpReplaySelect
+[908/1537] SIT.SharpRequest
+[909/1537] SIT.SharpNameShort
+[910/1537] SIT.SharpAxiomIndex
+[911/1537] Blocks.Price
+[912/1537] SIT.SharpCertRead
+[913/1537] SIT.SharpReplayAssembly
+[914/1537] SIT.SharpReplayFixed
+[915/1537] Blocks.CorrRows
+[916/1537] SIT.SharpGenRequest
+[917/1537] SIT.SharpIssue
+[918/1537] Blocks.Segments
+[919/1537] SIT.SharpNameProject
+[920/1537] Rank.Row
+[921/1537] SIT.SharpAxiomSound
+[922/1537] SIT.SharpReplayUnion
+[923/1537] SIT.SharpAnswers
+[924/1537] SIT.SharpIssueRun
+[925/1537] Blocks.Filter
+[926/1537] SIT.SharpCertDeliver
+[927/1537] Blocks.CorrTotals
+[928/1537] SIT.SharpAxiomScripts
+[929/1537] SIT.SharpReplayResult
+[930/1537] SIT.SharpCertJobs
+[931/1537] SIT.SharpBatch
+[932/1537] Blocks.Interface
+[933/1537] SIT.SharpCertComparisons
+[934/1537] Blocks.CorrSpans
+[935/1537] Bridge.Label
+[936/1537] Rank.Long
+[937/1537] SIT.SharpCertProject
+[938/1537] Blocks.CorrStates
+[939/1537] SIT.SharpAxiomSites
+[940/1537] Bridge.Constructible
+[941/1537] Bridge.LineInduction
+[942/1537] Bridge.Branches
+[943/1537] SIT.SharpCertProjectRead
+[944/1537] Bridge.View
+[945/1537] Bridge.Coupled
+[946/1537] Blocks.CorrProof
+[947/1537] SIT.SharpAxiomNodes
+[948/1537] Bridge.Literal
+[949/1537] Bridge.Nest
+[950/1537] Bridge.Coverage
+[951/1537] Bridge.NodeTests
+[952/1537] Rank.Dimensions
+[953/1537] Blocks.Direct
+[954/1537] SIT.SharpAxiomFill
+[955/1537] Bridge.Tower
+[956/1537] Bridge.NodeCert
+[957/1537] Bridge.ReplayStep
+[958/1537] Bridge.QNames
+[959/1537] Blocks.Ticket
+[960/1537] Blocks.Flat
+[961/1537] SIT.SharpGather
+[962/1537] Rank.Threshold
+[963/1537] Bridge.Chronological
+[964/1537] SIT.SharpAxiomBlocks
+[965/1537] Bridge.Select
+[966/1537] Bridge.Digit
+[967/1537] SIT.SharpBindMatch
+[968/1537] SIT.SharpAxiomMatch
+[969/1537] Bridge.ChronologicalLinear
+Bridge/NodeLayout.lean:60:8: warning: automatically included section variable(s) unused in theorem '_private.Bridge.NodeLayout.0.SIT.Sharp.Recast.Node.form_no_sep':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[970/1537] Bridge.NodeLayout
+[971/1537] SIT.SharpAxiomLeaf
+[972/1537] SIT.SharpBindInfo
+[973/1537] Bridge.NameProof
+[974/1537] SIT.SharpAxiomRead
+[975/1537] SIT.SharpBindSelect
+[976/1537] Rank.Page
+[977/1537] SIT.SharpBindExact
+[978/1537] SIT.SharpAxiomReady
+[979/1537] Bridge.Names
+[980/1537] Bridge.NodeTruth
+[981/1537] SIT.SharpAxiomArgs
+Bridge/NodeEquation.lean:150:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.forward':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[982/1537] Bridge.NodeEquation
+[983/1537] SIT.SharpBindFirst
+[984/1537] SIT.SharpBindValues
+[985/1537] SIT.SharpAxiomProgram
+[986/1537] SIT.SharpAxiomRows
+[987/1537] Bridge.NameRaw
+[988/1537] Rank.Run
+[989/1537] SIT.SharpBindRowBase
+[990/1537] SIT.SharpAxiomRequests
+Bridge/NameForm.lean:36:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Names.Valid.wrap':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[991/1537] Bridge.NameForm
+[992/1537] SIT.SharpBindLocal
+[993/1537] Bridge.AxiomCases
+[994/1537] SIT.SharpBindReader
+[995/1537] SIT.SharpAxiomProofs
+[996/1537] SIT.SharpCertPlain
+[997/1537] Bridge.NameGraph
+[998/1537] Bridge.ProvAt
+[999/1537] SIT.SharpBindRows
+[1000/1537] Bridge.BuildNames
+[1001/1537] SIT.SharpAxiomKit
+[1002/1537] Rank.Reading
+[1003/1537] Bridge.AxiomFrame
+[1004/1537] Bridge.NodeRule
+Bridge/NameTemplates.lean:85:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Names.print_different':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1005/1537] Bridge.NameTemplates
+[1006/1537] SIT.SharpCertBlock
+[1007/1537] Bridge.Binary
+[1008/1537] Bridge.DescriptionData
+[1009/1537] SIT.SharpBindJobs
+[1010/1537] Bridge.ExactNode
+[1011/1537] Bridge.AxiomIndex
+[1012/1537] Bridge.NodeBatch
+[1013/1537] Rank.Remainder
+[1014/1537] Rank.Footprint
+[1015/1537] Bridge.NameEmit
+[1016/1537] Bridge.BindTree
+Bridge/NodePlain.lean:145:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Plain.valid':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1017/1537] Bridge.NodePlain
+Bridge/NodeProjection.lean:116:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Projection.print_last':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1018/1537] Bridge.NodeProjection
+[1019/1537] Bridge.BinaryPrint
+[1020/1537] Bridge.Descriptions
+[1021/1537] SIT.SharpBindParts
+[1022/1537] Bridge.DataRead
+[1023/1537] SIT.SharpRequests
+[1024/1537] Bridge.BuildForm
+[1025/1537] Bridge.BuildExact
+[1026/1537] Bridge.AxiomSound
+[1027/1537] Bridge.NameAction
+Bridge/BindUnique.lean:42:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.unique':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1028/1537] Bridge.BindUnique
+[1029/1537] Rank.Deletion
+[1030/1537] Rank.Source
+[1031/1537] Bridge.BindSem
+[1032/1537] Bridge.NodeInputs
+[1033/1537] Bridge.NodePrograms
+[1034/1537] Bridge.BinaryBlocks
+[1035/1537] SIT.SharpBindProjected
+[1036/1537] Bridge.ChronologicalTail
+[1037/1537] Bridge.TermEq
+[1038/1537] Bridge.CertPass
+[1039/1537] Bridge.CertTape
+[1040/1537] SIT.SharpLocalPrint
+[1041/1537] Bridge.DataExact
+[1042/1537] Bridge.AxiomScripts
+[1043/1537] Bridge.DataForm
+[1044/1537] Bridge.NamePlan
+[1045/1537] Bridge.BindProof
+[1046/1537] SIT.SharpBindProject
+[1047/1537] Bridge.CertFacts
+[1048/1537] Bridge.ReplayPad
+[1049/1537] Bridge.EachRow
+[1050/1537] SIT.SharpCertStep
+[1051/1537] Rank.Placement
+[1052/1537] Bridge.DataRaw
+[1053/1537] SIT.SharpLocalReady
+[1054/1537] Bridge.BindRun
+[1055/1537] Bridge.NameRead
+[1056/1537] Bridge.CertRun
+[1057/1537] Bridge.AxiomSites
+[1058/1537] Bridge.ReplayRun
+[1059/1537] SIT.SharpCertBand
+[1060/1537] Bridge.NodeLibrary
+Bridge/ReplayRanges.lean:85:8: warning: automatically included section variable(s) unused in theorem '_private.Bridge.ReplayRanges.0.SIT.Sharp.Recast.Padded.within':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1061/1537] Bridge.ReplayRanges
+[1062/1537] Bridge.AxiomNodes
+[1063/1537] SIT.SharpCertify
+[1064/1537] Rank.Exclude
+Bridge/ReplayReader.lean:48:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Padded.tape_reader':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1065/1537] Bridge.ReplayReader
+[1066/1537] Bridge.AxiomFill
+Bridge/ReplayWidth.lean:37:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Padded.block_size':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1067/1537] Bridge.ReplayWidth
+[1068/1537] Bridge.BindSites
+[1069/1537] SIT.SharpSIT
+[1070/1537] Bridge.Gather
+[1071/1537] Bridge.NameCost
+[1072/1537] Rank.Separation
+[1073/1537] Bridge.AxiomBlocks
+[1074/1537] Bridge.CertLocal
+[1075/1537] Bridge.ReplayRows
+[1076/1537] Bridge.AxiomMatch
+Bridge/BindMatch.lean:17:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Matches.binder':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1077/1537] Bridge.BindMatch
+[1078/1537] Bridge.Request
+[1079/1537] Rank.Engine
+Bridge/AxiomLeaf.lean:34:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Axiom.print_cert':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/AxiomLeaf.lean:44:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Axiom.print_apart':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1080/1537] Bridge.AxiomLeaf
+[1081/1537] Bridge.NameShort
+[1082/1537] Bridge.CertNames
+[1083/1537] Bridge.ReplayBind
+[1084/1537] Bridge.CertArgs
+[1085/1537] Bridge.AxiomRead
+[1086/1537] Bridge.ReplaySelect
+Bridge/BindInfo.lean:24:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.matches_exists':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindInfo.lean:48:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.info':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1087/1537] Bridge.BindInfo
+Bridge/BindSelect.lean:43:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Matches.bind':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1088/1537] Bridge.BindSelect
+[1089/1537] Bridge.Issue
+[1090/1537] Bridge.AxiomReady
+[1091/1537] Rank.Local
+[1092/1537] Bridge.GenRequest
+[1093/1537] Bridge.ReplayAssembly
+[1094/1537] Bridge.NameProject
+[1095/1537] Bridge.CertRead
+[1096/1537] Rank.Signed
+[1097/1537] Bridge.AxiomArgs
+[1098/1537] Bridge.ReplayFixed
+[1099/1537] Bridge.BindExact
+[1100/1537] Bridge.IssueRun
+[1101/1537] Bridge.BindFirst
+[1102/1537] Bridge.AxiomProgram
+[1103/1537] Bridge.Answers
+[1104/1537] Bridge.CertDeliver
+[1105/1537] Bridge.ReplayUnion
+[1106/1537] Rank.Scan
+[1107/1537] Bridge.BindValues
+[1108/1537] Bridge.Batch
+[1109/1537] Bridge.CertJobs
+[1110/1537] Bridge.ReplayResult
+[1111/1537] Bridge.AxiomRows
+[1112/1537] Rank.Ordered
+[1113/1537] Bridge.CertComparisons
+[1114/1537] Bridge.BindRowBase
+[1115/1537] Bridge.AxiomRequests
+[1116/1537] Bridge.CertProject
+[1117/1537] Bridge.BindLocal
+[1118/1537] Bridge.BindReader
+[1119/1537] Rank.Scanning
+[1120/1537] Rank.Calc
+[1121/1537] Bridge.AxiomProofs
+[1122/1537] Bridge.BindRows
+[1123/1537] Bridge.CertProjectRead
+[1124/1537] Bridge.CertPlain
+[1125/1537] Bridge.AxiomKit
+[1126/1537] Bridge.CertBlock
+Bridge/BindJobs.lean:49:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Need.valid':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1127/1537] Bridge.BindJobs
+[1128/1537] Bridge.Requests
+Bridge/BindParts.lean:14:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Need.small':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+[1129/1537] Bridge.BindParts
+[1130/1537] Bridge.BindProjected
+[1131/1537] Bridge.LocalPrint
+[1132/1537] Bridge.CertStep
+[1133/1537] Bridge.BindProject
+[1134/1537] Rank.Evaluate
+[1135/1537] Bridge.CertBand
+[1136/1537] Bridge.LocalReady
+[1137/1537] Bridge.Certify
+[1138/1537] Bridge.Linear
+[1139/1537] Bridge.Mixed
+[1140/1537] Bridge.Reflected
+[1141/1537] Rank.ScanningTools
+[1142/1537] Bridge.Levels
+[1143/1537] Bridge.Minimum
+[1144/1537] Bridge.Joint
+[1145/1537] Bridge.Intersection
+[1146/1537] Rank.Divisions
+[1147/1537] Rank.ModelLength
+[1148/1537] Rank.Jump
+[1149/1537] Rank.Boxed
+[1150/1537] Rank.Algebraic
+[1151/1537] Rank.Glue
+[1152/1537] Rank.Bounded
+[1153/1537] Rank.Field
+[1154/1537] Equiv.WeakPowers
+[1155/1537] Rank.Satisfaction
+[1156/1537] Rank.Powers
+[1157/1537] Rank.NaturalOps
+[1158/1537] Rank.Paint
+[1159/1537] Rank.Ledger
+[1160/1537] Rank.Carrier
+[1161/1537] Equiv.WeakSound
+[1162/1537] Rank.Quotients
+[1163/1537] Rank.Region
+[1164/1537] Rank.FractionOrder
+[1165/1537] Rank.Setup
+[1166/1537] Rank.RatTerms
+[1167/1537] Rank.InterpretField
+[1168/1537] Rank.Recent
+[1169/1537] Rank.Spacing
+[1170/1537] Rank.Pair
+[1171/1537] Rank.KeyScan
+[1172/1537] Rank.KeyRead
+[1173/1537] Rank.KeyBuild
+[1174/1537] Rank.KeyUnique
+[1175/1537] Rank.Delta
+[1176/1537] Rank.Chunks
+[1177/1537] Rank.Reverse
+[1178/1537] Rank.Entries
+[1179/1537] Rank.Table
+[1180/1537] Rank.RowRead
+[1181/1537] Rank.AtTotal
+[1182/1537] Rank.Group
+[1183/1537] Rank.Running
+[1184/1537] Rank.Accumulate
+[1185/1537] Rank.Cells
+[1186/1537] Rank.Tiers
+[1187/1537] Rank.Next
+[1188/1537] Rank.Decode
+[1189/1537] Rank.CheckedTiers
+[1190/1537] Rank.Queries
+[1191/1537] Rank.CounterProof
+[1192/1537] Rank.Alphabetic
+[1193/1537] Rank.Nibble
+[1194/1537] Rank.Locations
+[1195/1537] Rank.Portions
+[1196/1537] Rank.Compare
+[1197/1537] Rank.LiteralTest
+[1198/1537] Rank.UnaryNames
+[1199/1537] Rank.Vacancy
+[1200/1537] Rank.Guards
+[1201/1537] Rank.Binders
+[1202/1537] Rank.OldCounts
+[1203/1537] Pair.Base
+[1204/1537] Rank.BalanceTest
+[1205/1537] Pair.RowsPrefix
+[1206/1537] Pair.TapeRec
+[1207/1537] Rank.Candidates
+[1208/1537] Rank.Atomic
+[1209/1537] Pair.Unary
+[1210/1537] Pair.TapeEmit
+[1211/1537] Rank.Typed
+[1212/1537] Pair.DefineBits
+[1213/1537] Pair.RowsStep
+[1214/1537] Pair.DefineRows
+[1215/1537] Rank.Parsed
+[1216/1537] Pair.Rows
+[1217/1537] Pair.Define
+[1218/1537] Pair.TapeSafe
+[1219/1537] Pair.Letters
+[1220/1537] Rank.Rating
+[1221/1537] Rank.Quantified
+[1222/1537] Rank.Propagate
+[1223/1537] Pair.Tape
+[1224/1537] Rank.Forms
+[1225/1537] Rank.Assemble
+[1226/1537] Pair.Answer
+[1227/1537] Pair.Tally
+[1228/1537] Rank.Ideal
+[1229/1537] Pair.Parser
+[1230/1537] Rank.Unique
+[1231/1537] Rank.ZeroFlags
+[1232/1537] Rank.Tester
+[1233/1537] Rank.Bar
+[1234/1537] Rank.SegmentTest
+[1235/1537] Rank.Premises
+[1236/1537] Rank.LineCheck
+[1237/1537] Rank.Numbers
+[1238/1537] Rank.Endpoints
+[1239/1537] Rank.LineNumbers
+[1240/1537] Rank.Outside
+[1241/1537] Rank.Segmentation
+[1242/1537] Rank.ReadProof
+[1243/1537] Rank.Alphabet
+[1244/1537] Rank.Honest
+[1245/1537] Rank.Load
+[1246/1537] Rank.Submit
+[1247/1537] Rank.Exact
+[1248/1537] Rank.Zero
+[1249/1537] Rank.Whole
+[1250/1537] Rank.Agreement
+[1251/1537] Rank.Pind
+[1252/1537] Rank.Cross
+[1253/1537] Rank.WholeRead
+[1254/1537] Rank.BothForms
+[1255/1537] Rank.Embed
+[1256/1537] Rank.Signs
+[1257/1537] Pair.Positive
+[1258/1537] Rank.WholeExact
+[1259/1537] Pair.Check
+[1260/1537] Pair.Compare
+[1261/1537] Rank.Compound
+[1262/1537] Rank.LiftDigits
+[1263/1537] Pair.Result
+[1264/1537] Rank.Polarity
+[1265/1537] Rank.LiftKeys
+[1266/1537] Pair.Bound
+[1267/1537] Rank.ReadPositive
+[1268/1537] Bound.Fragments
+[1269/1537] Rank.Upper
+[1270/1537] Rank.WholeUpper
+[1271/1537] Rank.LiftLast
+[1272/1537] Rank.WholeCross
+[1273/1537] Bound.Segmented
+[1274/1537] Pair.Directory
+[1275/1537] Bound.Derivations
+[1276/1537] Rank.LitFields
+[1277/1537] Bound.Exact
+[1278/1537] Rank.Fields
+[1279/1537] Rank.Zones
+[1280/1537] Rank.ZoneLines
+[1281/1537] Rank.PartitionOf
+[1282/1537] Rank.ShortZones
+[1283/1537] Rank.Retained
+[1284/1537] Rank.Filtered
+[1285/1537] Rank.CopyLines
+[1286/1537] Rank.CopyBack
+[1287/1537] Rank.Subproof
+[1288/1537] Rank.ShortTail
+[1289/1537] Rank.Refusal
+[1290/1537] Rank.Aligned
+[1291/1537] Rank.Samples
+[1292/1537] Rank.UniformKeys
+[1293/1537] Rank.SourceTag
+[1294/1537] Rank.Landscape
+[1295/1537] Rank.QuietPages
+[1296/1537] Rank.MarkedBits
+[1297/1537] Rank.RawPlace
+[1298/1537] Rank.DirPlace
+[1299/1537] Rank.AllTapes
+[1300/1537] Rank.Admission
+[1301/1537] Rank.WholeAdmit
+[1302/1537] Rank.Unshared
+[1303/1537] Rank.MapSize
+[1304/1537] Rank.Geography
+[1305/1537] Rank.Coordinates
+[1306/1537] Rank.Transport
+[1307/1537] Rank.ShiftRows
+[1308/1537] Rank.ShiftTotals
+[1309/1537] Rank.ShiftFields
+[1310/1537] Rank.ShiftQueries
+[1311/1537] Rank.Copy
+[1312/1537] Rank.CopyTests
+[1313/1537] Rank.CopyGuard
+[1314/1537] Rank.CopySide
+[1315/1537] Rank.CopyForm
+[1316/1537] Rank.CopyConnect
+[1317/1537] Rank.CopyBind
+[1318/1537] Rank.CopyParse
+[1319/1537] Rank.CopyAxioms
+[1320/1537] Rank.Ink
+[1321/1537] Rank.Exposed
+[1322/1537] Rank.Moves
+[1323/1537] Rank.Bundle
+[1324/1537] Rank.FormalEnds
+[1325/1537] Rank.Rebased
+[1326/1537] Rank.DigitJoin
+[1327/1537] Rank.Bands
+[1328/1537] Rank.Assigned
+[1329/1537] Rank.IncludeFlatMask
+[1330/1537] Rank.Says
+[1331/1537] Rank.IncludeFlatLines
+[1332/1537] Rank.Joined
+[1333/1537] Rank.Waiting
+[1334/1537] Rank.IncludeFlatPacket
+[1335/1537] Rank.IncludeFlat
+[1336/1537] Rank.Standby
+[1337/1537] Rank.OnPaper
+[1338/1537] Rank.Shortest
+[1339/1537] Rank.ExactNames
+[1340/1537] Rank.TextBase
+[1341/1537] Rank.WholeDeny
+[1342/1537] Rank.Given
+[1343/1537] Rank.WholeModest
+[1344/1537] Rank.TextGraph
+[1345/1537] Rank.Extend
+[1346/1537] Rank.TextTests
+[1347/1537] Rank.Closure
+[1348/1537] Rank.TextSearch
+[1349/1537] Rank.Radii
+[1350/1537] Rank.Ticks
+[1351/1537] Rank.Distance
+[1352/1537] Rank.Stretch
+[1353/1537] Rank.Packing
+[1354/1537] Rank.Tameness
+[1355/1537] Rank.Pairing
+[1356/1537] Rank.Columns
+[1357/1537] Rank.ColRead
+[1358/1537] Rank.Recipe
+[1359/1537] Rank.Solve
+[1360/1537] Rank.Frame
+[1361/1537] Rank.Choices
+[1362/1537] Rank.Actions
+[1363/1537] Rank.RuleGraph
+[1364/1537] Rank.Cost
+[1365/1537] Rank.Translate
+[1366/1537] Rank.Equations
+[1367/1537] Rank.Formation
+[1368/1537] Rank.Sorted
+[1369/1537] Rank.RadiusBound
+[1370/1537] Rank.Stationary
+[1371/1537] Rank.Margins
+[1372/1537] Rank.ShortHeads
+[1373/1537] Rank.Diagrams
+[1374/1537] Rank.GuardMap
+[1375/1537] Rank.AtomicMat
+[1376/1537] Rank.Matrix
+[1377/1537] Rank.Allowance
+[1378/1537] Rank.Tax
+[1379/1537] Rank.CountBars
+[1380/1537] Rank.Cash
+[1381/1537] Rank.Paid
+[1382/1537] Rank.Statements
+[1383/1537] Rank.PropSteps
+[1384/1537] Rank.Transported
+[1385/1537] Rank.Shield
+[1386/1537] Rank.Bridges
+[1387/1537] Rank.DiagramLinks
+[1388/1537] Rank.SlotBridge
+[1389/1537] Rank.AxiomImages
+[1390/1537] Rank.OnAxioms
+[1391/1537] Rank.EveryAxiom
+[1392/1537] Rank.Added
+[1393/1537] Rank.Predecessor
+[1394/1537] Rank.PayLine
+[1395/1537] Rank.Evidence
+[1396/1537] Rank.ReplayAll
+[1397/1537] Rank.Ultra
+[1398/1537] Rank.LeastBudget
+[1399/1537] Rank.SliceLines
+[1400/1537] Rank.TranslatedProof
+[1401/1537] Rank.SliceBudget
+[1402/1537] Rank.Filler
+[1403/1537] Rank.Slice
+[1404/1537] Rank.Pairs
+[1405/1537] Rank.TrimBuilt
+[1406/1537] Rank.SpaceProof
+[1407/1537] Rank.TrimPool
+[1408/1537] Rank.Staged
+[1409/1537] Rank.TrimSolve
+[1410/1537] Rank.Stack
+[1411/1537] Rank.TrimRules
+[1412/1537] Rank.LocalSites
+[1413/1537] Rank.TrimGuard
+[1414/1537] Rank.TrimMatrix
+[1415/1537] Rank.TrimAssemble
+[1416/1537] Rank.Phases
+[1417/1537] Rank.TrimSlots
+[1418/1537] Rank.Trim
+[1419/1537] Rank.ExactPages
+[1420/1537] Rank.WholeReduction
+[1421/1537] Rank.Scale
+[1422/1537] Rank.Split
+[1423/1537] Rank.Brief
+[1424/1537] Rank.IncludeFlatStrict
+[1425/1537] Pair.Separation
+[1426/1537] Pair.Independence
+[1427/1537] Rank.Cascade
+[1428/1537] Pair.Trace
+[1429/1537] Rank.InkBudget
+[1430/1537] Rank.RuleBudget
+[1431/1537] Rank.LetterRange
+[1432/1537] Rank.Binaries
+[1433/1537] Rank.BinaryColumns
+[1434/1537] Rank.BinaryList
+[1435/1537] Rank.BinaryCost
+[1436/1537] Rank.RelativeProof
+[1437/1537] Rank.AddedCost
+[1438/1537] Rank.BinaryVac
+[1439/1537] Rank.Singleton
+[1440/1537] Rank.Certificate
+[1441/1537] Rank.GroundTerms
+[1442/1537] Rank.ShortFacts
+[1443/1537] Rank.Display
+[1444/1537] Rank.ChainFacts
+[1445/1537] Rank.ArithmeticRows
+[1446/1537] Rank.Successor
+[1447/1537] Rank.SumFacts
+[1448/1537] Rank.ProdFacts
+[1449/1537] Rank.LengthFacts
+[1450/1537] Rank.CoverFacts
+[1451/1537] Rank.Projection
+[1452/1537] Rank.BoundDisplay
+[1453/1537] Rank.TermFacts
+[1454/1537] Rank.SharpFacts
+[1455/1537] Rank.ParserFacts
+[1456/1537] Rank.Frames
+[1457/1537] Rank.PackFrame
+[1458/1537] Rank.CheckBinders
+[1459/1537] Rank.GraphSlots
+[1460/1537] Rank.CheckGraphs
+[1461/1537] Rank.CheckCore
+[1462/1537] Rank.CheckSpec
+[1463/1537] Rank.CheckProjections
+[1464/1537] Rank.CheckOperations
+[1465/1537] Rank.CheckTests
+[1466/1537] Rank.CheckLogic
+[1467/1537] Rank.CheckLoops
+[1468/1537] Rank.CheckExist
+[1469/1537] Rank.CheckApply
+[1470/1537] Rank.CheckRules
+[1471/1537] Rank.CheckFunction
+[1472/1537] Rank.CheckWords
+[1473/1537] Rank.CheckNumerals
+[1474/1537] Rank.CheckRun
+[1475/1537] Rank.CheckScheme
+[1476/1537] Rank.CheckBound
+[1477/1537] Rank.CheckGoal
+[1478/1537] Rank.CheckDiagonal
+[1479/1537] Rank.CheckRefute
+[1480/1537] Rank.WinCompact
+[1481/1537] Rank.LedgerCore
+[1482/1537] Rank.WinScale
+[1483/1537] Rank.StockCore
+[1484/1537] Rank.ShelfStd
+[1485/1537] Rank.LedgerAsk
+[1486/1537] Rank.WinCut
+[1487/1537] Rank.LedgerPass
+[1488/1537] Rank.StockPlan
+[1489/1537] Equiv.SeparateLength
+[1490/1537] Rank.LedgerAx
+[1491/1537] Rank.ShelfTape
+[1492/1537] Rank.Shelf
+[1493/1537] Rank.WinDeny
+[1494/1537] Rank.ShelfPrepareWords
+[1495/1537] Rank.StockRead
+[1496/1537] Equiv.Comparison
+[1497/1537] Rank.LedgerGuard
+[1498/1537] Rank.TrimReplayScan
+[1499/1537] Rank.StockSigned
+[1500/1537] Rank.LedgerExact
+[1501/1537] Rank.ShelfMarks
+[1502/1537] Rank.ShelfPrepareHigh
+[1503/1537] Rank.TrimReplaySteps
+[1504/1537] Rank.Win
+[1505/1537] Rank.LedgerRules
+[1506/1537] Rank.TrimReplay
+[1507/1537] Rank.ShelfStock
+[1508/1537] Rank.StockPositive
+[1509/1537] Rank.ShelfPrepare
+[1510/1537] Rank.LedgerCertified
+[1511/1537] Rank.Segmented
+[1512/1537] Rank.StockDecode
+[1513/1537] Rank.SourceLawsBasis
+[1514/1537] Rank.Stock
+[1515/1537] Rank.SourceLawsSyntax
+[1516/1537] Rank.LedgerScan
+[1517/1537] Rank.LedgerAtomic
+[1518/1537] Rank.SourceLawsProof
+[1519/1537] Rank.SourceLaws
+[1520/1537] Rank.LedgerTypes
+[1521/1537] Rank.LedgerAccept
+[1522/1537] Rank.SegmentedResult
+[1523/1537] Rank.SegmentedLogic
+[1524/1537] Rank.TwinStock
+[1525/1537] Rank.TwinLists
+[1526/1537] Rank.TwinFinite
+[1527/1537] Rank.TwinTrace
+[1528/1537] Rank.TwinLogic
+[1529/1537] Rank.TwinInstances
+[1530/1537] Rank.TwinSeparation
+[1531/1537] Rank.TwinOutcomes
+[1532/1537] Modal.Literal
+[1533/1537] Modal.Truth
+[1534/1537] Modal.Fragments
+[1535/1537] Modal.Global
+[1536/1537] Delivery
+SIT.IDelta0_proves_SIT_H : SIT.IDelta0Proves (SIT.SITFormula SIT.OrdinaryH.checker)
+Rank.PairScan.structural {D : Type} {R : SIT.FragBuss.Ops D} {i : ℕ} (H : R.Models i) :
+  SIT.FragBuss.DefinesTwo R (Rank.PairScan.algorithm i H) (Rank.PairScan.arithmetic i)
+Rank.PairScan.uniform_replay (i : ℕ) (A : SIT.Fm) :
+  ∃ d,
+    (SIT.FragPositive.T i).Proves (SIT.UniformB.replaySentence (Rank.PairScan.test i) A d) ∧
+      (Rank.PairScan.Functional.matrix i A d).bounded = true ∧
+        (∀ {D : Type} {R : SIT.FragBuss.Ops D},
+            R.Models i →
+              ∀ (σ : SIT.Semantics.Val D),
+                R.sat σ (SIT.FragBuss.Formula.all 3 (Rank.PairScan.Functional.matrix i A d))) ∧
+          (∀ {D : Type} {R : SIT.FragBuss.Ops D} (H : R.Models i) (σ : SIT.Semantics.Val D) (p : D),
+              Rank.PairScan.Functional.Prf H σ p A →
+                ∃ q,
+                  R.le q (SIT.FragModal.power H.ring (H.ring.addFn p (H.ring.emb 2)) d) ∧
+                    Rank.PairScan.Functional.Prf H σ q (SIT.Sharp.box (Rank.PairScan.test i) A)) ∧
+            ∀ (p : ℕ),
+              SIT.FragPositive.checkCode i p (SIT.Words.code A) = true →
+                ∃ q ≤ (p + 2) ^ d,
+                  SIT.FragPositive.checkCode i q (SIT.Words.code (SIT.Sharp.box (Rank.PairScan.test i) A)) = true
+Rank.PairScan.T_compare (i : ℕ) :
+  (SIT.FragPositive.T i).Proves
+    (SIT.Form.all 3 (SIT.Form.all 2 (SIT.Form.iff (Rank.PairScan.test i).check (Rank.PairScan.previous i).check)))
+Rank.PairScan.T_sit (i : ℕ) :
+  (SIT.FragPositive.T i).Proves
+    (SIT.Form.imp (SIT.Sharp.Con (Rank.PairScan.test i))
+      (SIT.Form.neg (SIT.Sharp.box (Rank.PairScan.test i) (SIT.Sharp.Con (Rank.PairScan.test i)))))
+Rank.PairScan.fixed_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind)
+Rank.PairScan.test_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) Rank.PairScan.sameChecks ∧ ¬Blocks.Proves Blocks.S Rank.PairScan.sameChecks
+Rank.Face.whole_counter :
+  ∃ D,
+    ∃ (_ : Nonempty D),
+      ∃ M,
+        Blocks.RelModels M ∧
+          M.Valid (Blocks.Parser.Flat.consistency Blocks.Parser.Theory.pind) ∧
+            M.Valid
+              (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind
+                (Blocks.Parser.Flat.consistency Blocks.Parser.Theory.pind))
+Rank.Face.flat_not_d2 {a : SIT.Fm} (n : a ≠ SIT.Form.bot) :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Form.imp (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind (SIT.Form.imp a SIT.Form.bot))
+        (SIT.Form.imp (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind a)
+          (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind SIT.Form.bot)))
+Rank.PairScan.lower_with_d3 {Γ : List SIT.Fm} (ok : ∀ a ∈ Γ, Rank.PairScan.Extra a) :
+  ¬∃ p, SIT.Replay.Derivation Blocks.S Γ (p ++ [Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind])
+Rank.Whole.flat_to_segmented_check :
+  Blocks.Proves Blocks.S
+    (SIT.Form.all 3
+      (SIT.Form.all 2
+        (SIT.Form.imp (Blocks.Parser.Flat.printed Blocks.Parser.Theory.pind).check
+          (Blocks.Parser.printed Blocks.Parser.Theory.pind).check)))
+Rank.Whole.segmented_not_flat :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Form.imp (Blocks.Parser.box Blocks.Parser.Theory.pind SIT.Form.bot)
+        (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind SIT.Form.bot))
+Rank.Segmented.fixed_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.Parser.goal Blocks.Parser.Theory.pind) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.Parser.goal Blocks.Parser.Theory.pind)
+Rank.Segmented.d3_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.d3 Rank.Segmented.D Rank.Segmented.C) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.d3 Rank.Segmented.D Rank.Segmented.C)
+Rank.Segmented.traces (Γ : SIT.Fm → Prop) :
+  (∃ X, ∃ (_ : Nonempty X), ∃ M, Blocks.RelModels M ∧ Blocks.IsTrace M Rank.Segmented.D Γ) ↔ Blocks.Closed Γ
+Rank.Segmented.imp_iff (a b : SIT.Fm) :
+  Blocks.Proves Blocks.S (SIT.Form.imp (Rank.Segmented.D a) (Rank.Segmented.D b)) ↔ Rank.Segmented.available [a] b
+Rank.Joint.traces (X Y : SIT.Fm → Prop) :
+  (∃ Z,
+      ∃ (_ : Nonempty Z),
+        ∃ M, Blocks.RelModels M ∧ Blocks.IsTrace M Rank.Joint.F X ∧ Blocks.IsTrace M Rank.Segmented.D Y) ↔
+    Rank.Joint.Admissible X Y
+Rank.Joint.boolean_iff (t : Rank.Joint.Test) :
+  Blocks.Proves Blocks.S t.sentence ↔ ∀ (X Y : SIT.Fm → Prop), Rank.Joint.Admissible X Y → Rank.Joint.Test.holds X Y t
+Rank.Joint.common_countermodel :
+  ∃ Z,
+    ∃ (_ : Nonempty Z), ∃ M, Blocks.RelModels M ∧ Rank.Joint.Fails M Rank.Joint.F ∧ Rank.Joint.Fails M Rank.Segmented.D
+Rank.Joint.incomparable_safe :
+  ¬Blocks.Proves Blocks.S
+        ((Blocks.Con Rank.Segmented.D).imp ((Blocks.sit Rank.Joint.F).imp (Blocks.sit Rank.Segmented.D))) ∧
+    ¬Blocks.Proves Blocks.S
+        ((Blocks.Con Rank.Segmented.D).imp ((Blocks.sit Rank.Segmented.D).imp (Blocks.sit Rank.Joint.F)))
+Rank.Joint.consistency_strict :
+  Blocks.Proves Blocks.S ((Blocks.Con Rank.Segmented.D).imp (Blocks.Con Rank.Joint.F)) ∧
+    ¬Blocks.Proves Blocks.S ((Blocks.Con Rank.Joint.F).imp (Blocks.Con Rank.Segmented.D))
+Rank.Joint.four_outcomes (u v : Bool) :
+  ∃ Z,
+    ∃ (_ : Nonempty Z),
+      ∃ M,
+        Blocks.RelModels M ∧
+          Rank.Joint.Safe M ∧
+            M.Valid (Rank.Joint.polarity u (Blocks.sit Rank.Joint.F)) ∧
+              M.Valid (Rank.Joint.polarity v (Blocks.sit Rank.Segmented.D))
+SIT.Modal.uniform (a : SIT.Modal.Form) : SIT.Modal.L a ↔ Blocks.Proves Blocks.S (SIT.Modal.star a)
+SIT.Modal.joint_logic (a : SIT.Modal.Form) : SIT.Modal.PL a ↔ SIT.Modal.L a
+SIT.Modal.flat_logic (a : SIT.Modal.Mono) : SIT.Modal.PL (SIT.Modal.embed SIT.Modal.Op.flat a) ↔ SIT.Modal.N a
+SIT.Modal.segmented_logic (a : SIT.Modal.Mono) : SIT.Modal.PL (SIT.Modal.embed SIT.Modal.Op.seg a) ↔ SIT.Modal.K a
+SIT.Modal.simultaneous (a b : SIT.Modal.Mono) :
+  (SIT.Modal.N a ↔ Blocks.Proves Blocks.S (SIT.Modal.star (SIT.Modal.embed SIT.Modal.Op.flat a))) ∧
+    (SIT.Modal.K b ↔ Blocks.Proves Blocks.S (SIT.Modal.star (SIT.Modal.embed SIT.Modal.Op.seg b)))
+SIT.Modal.global_realisation (w : SIT.Modal.World) :
+  ∃ Z,
+    ∃ (_ : Nonempty Z),
+      ∃ M,
+        Blocks.RelModels M ∧
+          (∀ (i : ℕ), M.Valid (SIT.Modal.delta i)) ∧
+            ∀ (a : SIT.Modal.Form) (σ : SIT.Semantics.Val Z), M.sat σ (SIT.Modal.star a) ↔ w.has a
+SIT.Parikh.parikh {C : SIT.Parikh.Theory} {P : SIT.Parikh.Relation} (c : SIT.Parikh.Stable fun {D} => C)
+  (h : SIT.Parikh.Transfers fun {D} => P) (t : SIT.Parikh.Total (fun {D} => C) fun {D} => P) :
+  ∃ d, SIT.Parikh.Bounded (fun {D} => C) (fun {D} => P) d
+SIT.Parikh.H_local_derivation (A : SIT.Fm)
+  (h :
+    SIT.Provable SIT.Arithmetic.base
+      (SIT.Form.imp (SIT.OrdinaryH.theory.box A) (SIT.OrdinaryH.theory.box (SIT.OrdinaryH.theory.box A)))) :
+  ∃ d, SIT.Provable SIT.Arithmetic.base (SIT.UniformB.replaySentence SIT.OrdinaryH.checker A d)
+SIT.Parikh.T_local_d3_bound (i : ℕ) (A : SIT.Fm)
+  (h :
+    (SIT.FragPositive.T i).Proves
+      (SIT.Form.imp (Blocks.B (Rank.PairScan.test i) A)
+        (Blocks.B (Rank.PairScan.test i) (Blocks.B (Rank.PairScan.test i) A)))) :
+  ∃ d, (SIT.FragPositive.T i).Proves (SIT.UniformB.replaySentence (Rank.PairScan.test i) A d)
+SIT.Parikh.linear_bits {p q d : ℕ} (h : q ≤ (p + 2) ^ d) :
+  SIT.FragBuss.standard.len q ≤ (SIT.FragBuss.standard.len p + 2) * d + 1
+SIT.Parikh.quote_length (a : ℕ) : SIT.Form.len (SIT.Numeral.num 2 a) = 23 * a + 14
+SIT.Parikh.H_no_total (G : SIT.Fm) (f : SIT.Functional.Formula) (j : ℕ) (g : SIT.Parikh.SigmaH f)
+  (rep :
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete → R.Induction → SIT.Parikh.AtGraph R.graphs G fun a b => R.sat (SIT.Parikh.slots j a b) f)
+  (sound :
+    ∀ (n b : ℕ),
+      SIT.FragBuss.standard.sat (SIT.Parikh.slots j (SIT.Words.code (SIT.Parikh.kLine n)) b) f →
+        b = SIT.Words.code (SIT.OrdinaryH.theory.box (SIT.Parikh.kLine n))) :
+  ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker G)
+SIT.Parikh.H_obstruction (f : SIT.Functional.Formula) (j : ℕ) (g : SIT.Parikh.SigmaH f)
+  (sound :
+    ∀ (n b : ℕ),
+      SIT.FragBuss.standard.sat (SIT.Parikh.slots j (SIT.Words.code (SIT.Parikh.kLine n)) b) f →
+        b = SIT.Words.code (SIT.OrdinaryH.theory.box (SIT.Parikh.kLine n))) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ {D : Type} (R : SIT.Functional.Ops D),
+          R.Discrete → SIT.Parikh.AtGraph R.graphs G fun a b => R.sat (SIT.Parikh.slots j a b) f) ∧
+        ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker G)
+SIT.Parikh.T_obstruction (i : ℕ) (f : SIT.FragBuss.Formula) (j : ℕ) (g : SIT.Parikh.Sigma f)
+  (sound : SIT.Parikh.NamesBox (Rank.PairScan.test i) f j) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ (k : ℕ), SIT.Parikh.Represents (fun {D} => SIT.Parikh.successor k) G f j) ∧
+        ¬(SIT.FragPositive.T i).Proves (SIT.Parikh.totalSentence (Rank.PairScan.test i) G)
+SIT.Parikh.S_obstruction {P : SIT.FragBuss.Formula} {t : SIT.Graph.Test} (e : Blocks.Calibrated P Blocks.S)
+  (h : P.bounded = true) (u : Blocks.Reads P t.check) (f : SIT.FragBuss.Formula) (j : ℕ) (g : SIT.Parikh.Sigma f)
+  (sound : SIT.Parikh.NamesBox t f j) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ (k : ℕ), SIT.Parikh.Represents (fun {D} => SIT.Parikh.successor k) G f j) ∧
+        ¬Blocks.Proves Blocks.S (SIT.Parikh.totalSentence t G) ∧
+          ∀ (i : ℕ), ¬(SIT.FragPositive.T i).Proves (SIT.Parikh.totalSentence t G)
+SIT.Parikh.BoxGraph.standard_graph (s : SIT.Graph.Test) (a b : ℕ) :
+  SIT.FragBuss.standard.sat (SIT.Parikh.slots 4 a b) (SIT.Parikh.BoxGraph.graph s) ↔
+    b = SIT.Words.code (SIT.Parikh.BoxGraph.boxed s a)
+SIT.Parikh.BoxGraph.H_actual :
+  ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker SIT.Parikh.BoxGraph.H_code)
+SIT.Parikh.BoxGraph.T_actual (i : ℕ) :
+  ¬(SIT.FragPositive.T i).Proves
+      (SIT.Parikh.totalSentence (Rank.PairScan.test i) (SIT.Parikh.BoxGraph.MSP_code (Rank.PairScan.test i)))
+SIT.Parikh.BoxGraph.D_actual :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+        (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Parikh.H_sigma1_bounding {A B : SIT.Functional.Formula} (h : A.bounded = true) (g : SIT.Parikh.SigmaH B)
+  (e :
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete →
+        R.Induction → ∀ (x y : D), ∃ v w, R.sat (SIT.Parikh.four x y v w) A → R.sat (SIT.Parikh.four x y v w) B) :
+  ∃ d,
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete →
+        R.Induction →
+          ∀ (x y : D),
+            ∃ v w,
+              R.le v (SIT.Parikh.quota R (R.add x y) d) ∧
+                R.le w (SIT.Parikh.quota R (R.add x y) d) ∧
+                  (R.sat (SIT.Parikh.four x y v w) A → R.sat (SIT.Parikh.four x y v w) B)
+SIT.Parikh.graph_only_obstruction {C : SIT.Parikh.Theory} (c : SIT.Parikh.Stable fun {D} => C)
+  (m : C SIT.FragBuss.standard) (t : SIT.Graph.Test) {P G : SIT.FragBuss.Formula} {k j : ℕ} (h : P.bounded = true)
+  (g : SIT.Parikh.Sigma G)
+  (cert :
+    ∀ (n : ℕ),
+      SIT.Parikh.reads SIT.FragBuss.standard P k (SIT.Words.proofCode [SIT.Parikh.kLine n])
+        (SIT.Words.code (SIT.Parikh.kLine n)))
+  (sound : SIT.Parikh.NamesBox t G j) :
+  ¬∀ {D : Type} (R : SIT.FragBuss.Ops D),
+      C R → ∀ (p x : D), SIT.Parikh.reads R P k p x → ∃ b, SIT.Parikh.reads R G j x b
+SIT.Parikh.BoxGraph.H_independent :
+  SIT.Parikh.BoxGraph.Independent (SIT.Provable SIT.Arithmetic.base)
+    (SIT.Parikh.totalSentence SIT.OrdinaryH.checker SIT.Parikh.BoxGraph.H_code)
+SIT.Parikh.BoxGraph.T_independent (i : ℕ) :
+  SIT.Parikh.BoxGraph.Independent (SIT.FragPositive.T i).Proves
+    (SIT.Parikh.totalSentence (Rank.PairScan.test i) (SIT.Parikh.BoxGraph.MSP_code (Rank.PairScan.test i)))
+SIT.Parikh.BoxGraph.D_independent :
+  SIT.Parikh.BoxGraph.Independent (Blocks.Proves Blocks.S)
+    (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+      (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Parikh.BoxGraph.T_D_independent (i : ℕ) :
+  SIT.Parikh.BoxGraph.Independent (SIT.FragPositive.T i).Proves
+    (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+      (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Presentation.h_provable_iff {a : SIT.Fm} (hw : SIT.Form.WF a) :
+  SIT.Provable SIT.Arithmetic.base a ↔
+    ∀ {X : Type} (R : SIT.Functional.Ops X),
+      R.Discrete → R.Induction → ∀ (σ : SIT.Semantics.Val X), R.sat σ (SIT.Functional.translate a)
+SIT.Presentation.h_functional (a : SIT.Functional.Formula) :
+  ∃ b,
+    SIT.Form.WF b ∧
+      (SIT.Provable SIT.Arithmetic.base b ↔
+        ∀ {D : Type} (R : SIT.Functional.Ops D), R.Discrete → R.Induction → ∀ (σ : SIT.Semantics.Val D), R.sat σ a)
+SIT.Presentation.MSP.functional (a : SIT.FragBuss.Formula) :
+  ∃ b,
+    SIT.Form.WF b ∧
+      (Blocks.Proves Blocks.S b ↔
+          ∀ {D : Type} (R : SIT.FragBuss.Ops D),
+            R.Basic →
+              Blocks.PInduction R →
+                SIT.FragPresentation.Means R SIT.FragLengthGraph.lengthF → ∀ (σ : SIT.Semantics.Val D), R.sat σ a) ∧
+        ∀ (i : ℕ),
+          Blocks.Proves (Blocks.T i) b ↔
+            ∀ {D : Type} (R : SIT.FragBuss.Ops D), R.Models i → ∀ (σ : SIT.Semantics.Val D), R.sat σ a
+SIT.Presentation.s_exact {a : SIT.Fm} (hw : SIT.Form.WF a) :
+  Blocks.Proves Blocks.S a ↔
+    ∀ {D : Type} (R : SIT.FragBuss.Ops D),
+      R.Basic →
+        Blocks.PInduction R →
+          (∀ (σ : SIT.Semantics.Val D), R.sat σ (SIT.FragBuss.translate SIT.Presentation.totalLength)) →
+            ∀ (σ : SIT.Semantics.Val D), R.sat σ (SIT.FragBuss.translate a)
+SIT.Presentation.strict_comparison :
+  Blocks.Proves Blocks.S SIT.Presentation.totalLength ∧
+    ∃ D R,
+      R.Basic ∧
+        Blocks.PInduction R ∧
+          ∀ (σ : SIT.Semantics.Val D), ¬R.sat σ (SIT.FragBuss.translate SIT.Presentation.totalLength)
+Passed SIT.Parikh.BoxGraph.H_independent with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Parikh.BoxGraph.H_true, SIT.Parikh.BoxGraph.H_actual]
+Passed SIT.Parikh.BoxGraph.T_D_independent with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.BoxGraph.D_true, SIT.Parikh.BoxGraph.T_segmented]
+Passed SIT.Parikh.BoxGraph.H_actual with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Parikh.BoxGraph.standard_graph, SIT.Parikh.H_no_total, SIT.Parikh.parikh]
+Passed SIT.Parikh.BoxGraph.T_segmented with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.T_on_S_no_total,
+ SIT.Parikh.BoxGraph.MSP_means,
+ SIT.Parikh.BoxGraph.literal_MSP]
+Passed SIT.Modal.joint_logic with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.realise,
+ SIT.Modal.canonical,
+ SIT.Modal.truth_lemma,
+ SIT.Modal.star_injective,
+ SIT.Modal.delta_unprovable,
+ SIT.Modal.nextY,
+ Rank.Joint.traces,
+ Rank.Face.distinguish]
+Passed SIT.Modal.global_realisation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.realise, Blocks.Compact.compactness]
+Passed SIT.Modal.simultaneous with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.uniform, SIT.Modal.downFlat, SIT.Modal.downSeg]
+Passed SIT.Presentation.h_provable_iff with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Presentation.induction_iff,
+ SIT.Presentation.interval_matrix,
+ SIT.Presentation.matrix_sat]
+Passed SIT.Presentation.strict_comparison with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Presentation.counterexample,
+ SIT.Presentation.means_iff_total,
+ SIT.Presentation.sound_length,
+ Rank.Face.no_large_field]
+Passed SIT.Presentation.s_exact with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Presentation.MSP.s_iff, SIT.Presentation.means_iff_total]
+Passed SIT.Parikh.H_local_derivation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.parikh,
+ SIT.Parikh.local_bounding,
+ SIT.Presentation.h_provable_iff]
+Passed SIT.Parikh.T_local_d3_bound with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.parikh, SIT.Parikh.local_bounding]
+Passed SIT.Parikh.H_obstruction with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.H_graph,
+ SIT.Parikh.H_no_total,
+ SIT.Parikh.unary_gap,
+ SIT.Parikh.quote_length,
+ SIT.Parikh.parikh]
+Passed SIT.Parikh.S_obstruction with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.MSP_graph, SIT.Parikh.unary_obstruction, SIT.Parikh.parikh]
+Passed SIT.IDelta0_proves_SIT_H with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.OrdinaryH.sit, SIT.OrdinaryH.polynomial]
+Passed Rank.PairScan.T_sit with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.PairScan.test,
+ Rank.PairScan.Zero.rep,
+ Rank.PairScan.posRep,
+ Rank.PairScan.Positive.representsDirect,
+ Rank.PairScan.Positive.forms_def,
+ Rank.PairScan.Positive.invariant,
+ Rank.PairScan.census,
+ Rank.PairScan.read,
+ Rank.PairScan.value_def,
+ Rank.PairScan.value_bounds,
+ Rank.PairScan.value_iff,
+ Rank.PairScan.make_tape,
+ Rank.PairScan.make_answer,
+ Rank.PairScan.totals,
+ SIT.Sharp.bitRec,
+ SIT.Sharp.Ordinary.invariant,
+ SIT.Sharp.Replay.supply,
+ SIT.FragPositive.T,
+ Rank.PairScan.Positive.polynomial]
+Passed Rank.PairScan.fixed_separation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Whole.T_on_S,
+ Rank.Face.whole_lower,
+ Rank.Face.whole_counter,
+ Rank.Print.witness,
+ Rank.Print.shortest,
+ Rank.Face.supply,
+ Rank.Face.flat_necessary,
+ Rank.Face.whole_export,
+ SIT.Sharp.Recast.Direct.ambient]
+Passed Rank.Segmented.fixed_separation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Print.T_on_S,
+ Rank.Face.s_negative,
+ Rank.Segmented.obstruction,
+ Rank.Gap.Check.ObstructionReady.supply,
+ Rank.Face.supply,
+ Rank.Gap.Check.stock,
+ Rank.Gap.Check.standard_spec,
+ Rank.Gap.Check.specCertified,
+ Rank.Gap.Check.accepts_spec,
+ Rank.Gap.Check.label_words,
+ Rank.Gap.Check.win,
+ Rank.Gap.Check.Diagonal.refute,
+ Rank.Gap.Check.finite_challenges,
+ Rank.Ultra.clean,
+ Rank.Gap.Check.catalog,
+ Rank.Gap.Check.prepare,
+ Rank.Gap.Check.no_short_from,
+ Rank.Print.slice,
+ Rank.Warp.Trim.prune,
+ Rank.Face.short_tail]
+Passed Rank.Joint.traces with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Joint.twin,
+ Rank.Joint.simultaneous,
+ Rank.Joint.extend,
+ Rank.Whole.flat_to_segmented,
+ Rank.Face.flat_modest,
+ Rank.Face.Landscape.admit_flat,
+ Rank.Print.from_nil,
+ Rank.Engine.laws,
+ Rank.Gap.Check.win,
+ Rank.Gap.Check.no_short_from,
+ Rank.Face.short_tail]
+Passed Rank.Joint.incomparable_safe with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Joint.flat_only,
+ Rank.Joint.segmented_only,
+ Rank.Face.distinguish,
+ Rank.Joint.realize]
+Passed Rank.PairScan.test_separation with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [Rank.Face.distinguish, Rank.PairScan.T_compare_pind]
+Combined audit of 184 targets passed with [propext, Quot.sound, Classical.choice]
+Verified [SIT.Modal.soundness,
+ SIT.Modal.extend,
+ SIT.Modal.every,
+ SIT.Modal.canonical,
+ SIT.Modal.witness_sentences,
+ SIT.Modal.arithmetic,
+ SIT.Modal.different,
+ SIT.Modal.recoverBox,
+ SIT.Modal.noTheta,
+ SIT.Modal.noDelta,
+ SIT.Modal.star_injective,
+ SIT.Modal.theta_unprovable,
+ SIT.Modal.delta_unprovable,
+ SIT.Modal.truth_lemma,
+ SIT.Modal.build,
+ SIT.Modal.nextY,
+ SIT.Modal.reflect_next,
+ SIT.Modal.realise,
+ SIT.Modal.uniform,
+ SIT.Modal.joint_logic,
+ SIT.Modal.flat_logic,
+ SIT.Modal.segmented_logic,
+ SIT.Modal.simultaneous,
+ SIT.Modal.global_realisation,
+ SIT.Presentation.matrix_sat,
+ SIT.Presentation.interval_matrix,
+ SIT.Presentation.induction_iff,
+ SIT.Presentation.h_expansion,
+ SIT.Presentation.h_provable_iff,
+ SIT.Presentation.h_functional,
+ SIT.Presentation.MSP.s_iff,
+ SIT.Presentation.MSP.t_iff,
+ SIT.Presentation.MSP.functional,
+ SIT.Presentation.sound_length,
+ SIT.Presentation.means_iff_total,
+ SIT.Presentation.total_iff_rel,
+ SIT.Presentation.counterexample,
+ SIT.Presentation.pind_separation,
+ SIT.Presentation.s_exact,
+ SIT.Presentation.strict_comparison,
+ SIT.Parikh.parikh,
+ SIT.Parikh.successor_stable,
+ SIT.Parikh.polynomial_stable,
+ SIT.Parikh.full_stable,
+ SIT.Parikh.local_bounding,
+ SIT.Parikh.total_bounding,
+ SIT.Parikh.quote_length,
+ SIT.Parikh.unary_gap,
+ SIT.Parikh.linear_bits,
+ SIT.Parikh.unary_obstruction,
+ SIT.Parikh.H_local_d3_bound,
+ SIT.Parikh.H_local_derivation,
+ SIT.Parikh.H_no_uniform,
+ SIT.Parikh.H_no_total,
+ SIT.Parikh.H_graph,
+ SIT.Parikh.H_obstruction,
+ SIT.Parikh.T_local_d3_bound,
+ SIT.Parikh.T_no_uniform,
+ SIT.Parikh.T_no_total,
+ SIT.Parikh.T_obstruction,
+ SIT.Parikh.S_obstruction,
+ SIT.Parikh.F_no_total,
+ SIT.Parikh.D_no_total,
+ SIT.Parikh.T_on_S_no_total,
+ SIT.Parikh.BoxGraph.sigma,
+ SIT.Parikh.BoxGraph.standard_graph,
+ SIT.Parikh.BoxGraph.literal_graph,
+ SIT.Parikh.BoxGraph.literal_MSP,
+ SIT.Parikh.MSP_compilation,
+ SIT.Parikh.BoxGraph.H_standard,
+ SIT.Parikh.BoxGraph.MSP_standard,
+ SIT.Parikh.BoxGraph.H_actual,
+ SIT.Parikh.BoxGraph.T_actual,
+ SIT.Parikh.BoxGraph.F_actual,
+ SIT.Parikh.BoxGraph.D_actual,
+ SIT.Parikh.BoxGraph.T_flat,
+ SIT.Parikh.BoxGraph.T_segmented,
+ SIT.Parikh.BoxGraph.H_true,
+ SIT.Parikh.BoxGraph.T_true,
+ SIT.Parikh.BoxGraph.F_true,
+ SIT.Parikh.BoxGraph.D_true,
+ SIT.Parikh.BoxGraph.H_independent,
+ SIT.Parikh.BoxGraph.T_independent,
+ SIT.Parikh.BoxGraph.F_independent,
+ SIT.Parikh.BoxGraph.D_independent,
+ SIT.Parikh.BoxGraph.T_F_independent,
+ SIT.Parikh.BoxGraph.T_D_independent,
+ SIT.Parikh.sigma1_bounding,
+ SIT.Parikh.H_sigma1_bounding,
+ SIT.Parikh.graph_only_obstruction,
+ SIT.OrdinaryH.functional,
+ SIT.OrdinaryH.check_iff,
+ SIT.OrdinaryH.fixed_point,
+ SIT.OrdinaryH.arbitrary_words,
+ SIT.OrdinaryH.uniform_sit,
+ SIT.OrdinaryH.checked,
+ SIT.OrdinaryH.consistency_unprovable,
+ SIT.Sharp.php,
+ SIT.Sharp.compressedCount,
+ Rank.Segmented.traces,
+ Rank.Segmented.fixed_separation,
+ Rank.Segmented.d3_separation,
+ Rank.Segmented.countermodel,
+ Rank.Segmented.negative,
+ Rank.Segmented.S_sit_independent,
+ Rank.Segmented.S_con_independent,
+ Rank.Segmented.S_d3_independent,
+ Rank.Segmented.boolean_iff,
+ Rank.Segmented.imp_iff,
+ Rank.Segmented.d3_iff,
+ Rank.Segmented.con_no_box,
+ Rank.Whole.flat_to_segmented_check,
+ Rank.Whole.flat_to_segmented,
+ Rank.Whole.segmented_not_flat_check,
+ Rank.Whole.segmented_not_flat,
+ Rank.Joint.traces,
+ Rank.Joint.flat_traces,
+ Rank.Joint.boolean_iff,
+ Rank.Joint.flat_imp_flat,
+ Rank.Joint.segmented_imp_flat,
+ Rank.Joint.flat_imp_segmented,
+ Rank.Joint.flat_d3_iff,
+ Rank.Joint.flat_gen_iff,
+ Rank.Joint.common_countermodel,
+ Rank.Joint.flat_d3_independent,
+ Rank.Joint.flat_only,
+ Rank.Joint.segmented_only,
+ Rank.Joint.incomparable,
+ Rank.Joint.incomparable_safe,
+ Rank.Joint.consistency_strict,
+ Rank.Joint.four_outcomes,
+ Rank.Engine.d2,
+ Rank.Engine.generalization,
+ Rank.Print.T_on_S_d3,
+ Rank.PairScan.trace_with_d3,
+ Rank.PairScan.lower_with_d3,
+ SIT.OrdinaryH.polynomial,
+ SIT.OrdinaryH.d3,
+ SIT.OrdinaryH.bounded_functional,
+ Rank.PairScan.make_tape,
+ Rank.PairScan.totals,
+ Rank.PairScan.make_answer,
+ Rank.PairScan.value_iff,
+ Rank.PairScan.value_def,
+ Rank.PairScan.count_eq,
+ Rank.PairScan.bounded,
+ Rank.PairScan.structural,
+ Rank.PairScan.relational,
+ Rank.PairScan.agree,
+ Rank.PairScan.standard_codes,
+ Rank.PairScan.implements,
+ Rank.PairScan.transfer,
+ Rank.PairScan.T_replay,
+ Rank.PairScan.T_d1,
+ Rank.PairScan.T_d2,
+ Rank.PairScan.T_d3,
+ Rank.PairScan.T_sit,
+ Rank.PairScan.T_checked,
+ Rank.PairScan.T_compare,
+ Rank.PairScan.uniform_replay,
+ Rank.PairScan.functional_sit,
+ Rank.PairScan.T_compare_whole,
+ Rank.PairScan.T_compare_segmented,
+ Rank.PairScan.T_compare_pind,
+ Rank.PairScan.different_model,
+ Rank.PairScan.fixed_separation,
+ Rank.PairScan.test_separation,
+ Rank.Whole.T_sit,
+ Rank.Positive.T_sit,
+ Rank.Whole.T_on_S,
+ Rank.Whole.T_on_S_d3,
+ Rank.Print.T_on_S,
+ Rank.Whole.calibrated,
+ Rank.Whole.d1,
+ Rank.Face.whole_lower,
+ Rank.Face.whole_counter,
+ Rank.Face.flat_trace,
+ Rank.Face.flat_not_d2,
+ Rank.Face.distinguish,
+ Rank.Engine.laws,
+ Rank.PairScan.S_sit_independent,
+ Rank.PairScan.S_con_independent,
+ Rank.PairScan.S_comparison_independent,
+ Rank.PairScan.T_con_independent]
+'Rank.PairScan.T_sit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.uniform_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.fixed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.test_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Segmented.fixed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Segmented.d3_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.boolean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.common_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.incomparable_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.four_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.H_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.T_D_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.H_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.T_segmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.joint_logic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.global_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.h_provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.strict_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.s_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.H_local_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.T_local_d3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.H_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.S_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+[1537/1537] Audit
+Module warnings: 18
+Local modules including Delivery: 1536. No safe local axioms. Unsafe compiler records (axiomInfo): 244.
+Theorem constants including auxiliary theorems: 26954. Joint axiom dependencies: [propext, Classical.choice, Quot.sound]
+All passed.
+Index passed.
+Locations passed.
+Source verification and audits passed.

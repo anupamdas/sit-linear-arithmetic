@@ -1,0 +1,90 @@
+Bridge/NodeLayout.lean:60:8: warning: automatically included section variable(s) unused in theorem '_private.Bridge.NodeLayout.0.SIT.Sharp.Recast.Node.form_no_sep':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/NodeEquation.lean:150:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.forward':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/NameForm.lean:36:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Names.Valid.wrap':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/NameTemplates.lean:85:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Names.print_different':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/NodePlain.lean:145:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Plain.valid':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/NodeProjection.lean:116:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Projection.print_last':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindUnique.lean:42:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.unique':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReplayRanges.lean:85:8: warning: automatically included section variable(s) unused in theorem '_private.Bridge.ReplayRanges.0.SIT.Sharp.Recast.Padded.within':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReplayReader.lean:48:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Padded.tape_reader':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReplayWidth.lean:37:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Padded.block_size':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindMatch.lean:17:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Matches.binder':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/AxiomLeaf.lean:34:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Axiom.print_cert':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/AxiomLeaf.lean:44:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Axiom.print_apart':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindInfo.lean:24:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.matches_exists':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindInfo.lean:48:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.info':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindSelect.lean:43:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Matches.bind':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindJobs.lean:49:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Need.valid':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/BindParts.lean:14:0: warning: automatically included section variable(s) unused in theorem 'SIT.Sharp.Recast.Node.Bind.Need.small':
+  [View]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [View] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`

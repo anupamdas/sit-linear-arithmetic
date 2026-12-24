@@ -1,0 +1,342 @@
+\section{The cost forced by bounding and the limit of uniformity}
+\label{parikh:sec}
+
+The order of the quantifiers in Theorem~\ref{intro:main} is essential.
+We first show that for each fixed target its polynomial bound is forced
+by the unbounded derivability condition. We then let the target vary,
+keeping the syntax of \eqref{words:box}. Even the cost of printing the
+new conclusion now obstructs one natural assertion of totality.
+
+\subsection{A bounding lemma for the functional languages}
+
+Here $\Sigma_1$ means a finite, possibly empty, prefix of unrestricted
+existential quantifiers followed by a bounded formula. In particular it
+is different from the bounded hierarchy notation $\Sigma^b_i$.
+Use ordinary term bounds with the bound variable absent from its
+bound. A formula may be replaced by one equivalent in every model under
+consideration. Mere agreement in $\N$ would be insufficient.
+
+\begin{lemma}[Parikh bounding]\label{parikh:bound}
+Let $U$ be functional $\I$, any of the functional successor theories of
+Section~\ref{present:basic}, or $\mathsf{S}^{\rm fun}_0$. Suppose
+\[
+ U\models\forall x\,\forall y\,\exists v\,\exists w\,
+                 R(x,y,v,w)
+\]
+where $R$ is $\Sigma_1$. Then for some standard $d$,
+\[
+ U\models\forall x\,\forall y\,
+     \exists v\le (x+y+2)^d\,\exists w\le (x+y+2)^d\,R(x,y,v,w).
+\]
+The same conclusion holds for an implication with bounded antecedent
+and $\Sigma_1$ consequent. Unused inputs may be set to zero.
+\end{lemma}
+
+\begin{proof}
+We give the model argument for this form of Parikh's principle
+\cite{parikh}. It will identify the hypotheses used at the bottom of
+the hierarchy. We need closure under countable ultraproducts and
+under passage to the particular initial substructures described below.
+
+For the first closure fix a nonprincipal ultrafilter on $\N$. Take
+sequences of elements of the factors modulo agreement on a set in
+the ultrafilter. Apply the functions coordinatewise and read a relation
+as holding if its truth set belongs to the ultrafilter. Term evaluation
+commutes with this construction. Formula satisfaction agrees with
+membership of the truth set by induction. Complements and intersections
+give the Boolean steps. For an existential true on a set in the
+ultrafilter choose one witness at each such coordinate and use zero
+elsewhere. In the converse direction a witnessing sequence suffices.
+Universal and bounded quantifiers follow at once. In particular each
+fixed induction instance is preserved.
+
+For $M\models U$ and $z\in M$, form the external initial segment
+\[
+ I_z=\{u\in M : u\le (z+2)^k\text{ for some }k\in\N\}.
+\]
+It contains $0,1,z$. For addition take one more than the maximum of
+the two exponents, for multiplication their sum. The differences
+witnessing the natural order belong to the segment since a difference
+is bounded by the larger input. In the binary language all three
+extra operations are bounded by their first argument. For $\MS$ this
+follows from \eqref{present:shift}, since the divisor in the second
+case is positive. For length use sharp polynomial induction on
+$|u|\le u$, observing that $u>0$ implies
+$|u|=|\half(u)|+1$ and $\half(u)+1\le u$.
+Sharp successor induction also gives this instance of polynomial
+induction by Lemma~\ref{present:bits}. The defining equations restrict
+to $I_z$. In particular the witnesses $p$ and $p-1$ in the second
+case of \eqref{present:shift} are at most the dividend. This checks
+the finite basis.
+
+Bounded formulas with parameters in $I_z$ are absolute, by induction
+on the formula. Each term value is in the segment and every element up
+to that value belongs to it. To transfer an induction instance with
+matrix $B(u)$, assume its base and step in $I_z$ and fix $c\in I_z$.
+Use in $M$ the matrix
+\[
+                       u\le c\ \longrightarrow\ B(u),
+\]
+taking a fresh parameter slot for $c$. This has the same admissible
+rank. If $u+1\le c$, the successor step follows in the segment and
+transfers back by absoluteness. In the polynomial case, if $u\le c$
+the hypothesis applies at $\half(u)\le c$, and the segment supplies
+the step to $u$. In either case all other steps have vacuous
+conclusion. Induction in $M$ gives $B(c)$, hence induction in $I_z$.
+This argument uses no definability of $I_z$ inside $M$.
+
+If every exponent fails, choose for each $m$ a model $M_m$ and inputs
+$x_m,y_m$ with no successful pair below the inclusive bound of
+exponent $m$. In their ultraproduct let $x,y$ be the represented
+inputs and take $z=x+y$. Both inputs belong to $I_z$. Totality there
+gives witnesses $v,w\in I_z$. Truth of $R$ passes upwards to the
+product by keeping the existential witnesses and using bounded
+absoluteness, also for the antecedent in the implication version.
+Both witnesses are bounded by $(z+2)^k$ for a common standard $k$.
+Thus on a set in the ultrafilter the representing sequences are
+successful and satisfy this bound. Intersect with the cofinite set
+$m\ge k$. Any index in the intersection contradicts the choice of
+$M_m$.
+\end{proof}
+
+All powers in this proof use fixed terms. The ultrafilter and choices
+are external. The proof does not give a procedure computing an exponent
+from a witness. In the binary case the bounding lemma for polynomial
+induction was stated for the bare functional theory. We have made no
+closure assumption for its extension by $\mathsf{Tot}_L$.
+
+\begin{corollary}[Local equivalence]\label{parikh:local}
+For $(U,P)$ as in Theorem~\ref{intro:main}, and any fixed $A$, the
+following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $U\vdash\Box_P A\to\Box_P\Box_P A$.
+\item For some standard $d$ the derivation \eqref{intro:replay} exists.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By the comparison theorems and the semantics of \eqref{words:box},
+the first assertion gives in every functional model
+\[
+ \forall p\,\exists q\,
+  \big(P(p,\cl A)\to P(q,\cl{\Box_P A})\big).
+\]
+Indeed an input satisfying the antecedent witnesses the first box.
+When the antecedent fails take $q=0$. The two targets are fixed
+natural numbers, denoted by fixed terms. Use the bounded functional
+equivalent of the proof check throughout. Lemma~\ref{parikh:bound}
+with second input zero and a dummy witness gives the same assertion
+with $q\le(p+2)^d$. Replace the bound by its relational graph.
+This sentence is regular since the target formulas enter it only
+through codes. Theorems~\ref{present:h} and~\ref{present:binary} give
+the required derivation. Conversely use the witness to the first
+box in the bounded assertion and forget the bound.
+\end{proof}
+
+On standard numbers $q\le(p+2)^d$ gives
+$|q|\le (|p|+2)d+1$ since $p+2\le 2^{|p|+2}$.
+For proof words the identity $|[w]|=4\ell(w)+1$ now gives a linear
+token bound. This is a necessary bound on the size of \emph{some}
+witness. It need not bound a particular transformation, or its
+running time. The replay proof constructed witnesses inside each model
+and so gave a sufficient bound independently of this argument.
+
+\subsection{Returning the code of the literal box}
+
+For the printed checker $t$ put
+\[
+ b_t(a)=
+ \cl{\forall v_2\big(\mathrm{Num}_2(a)\to\exists v_3\,t\big)}.
+\]
+Write $P$ for the proof predicate and $G$ for a candidate graph.
+Consider the single sentence
+\begin{equation}\label{parikh:total}
+ \forall p\,\forall a\,
+ \big(P(p,a)\to
+    \exists b\,\exists q\,(G(a,b)\land P(q,b))\big).
+\end{equation}
+For precision, in the relational language slots $3,2$ hold $p,a$.
+Bind $b$ in slot $4$, then reuse slot $3$ for $q$. The graph has
+only $2,4$ free, and the final conjunct is
+$\forall v_2(v_2=v_4\to t)$. This expresses the displayed condition
+without any substitution rule.
+
+\begin{theorem}[Unary obstruction]\label{parikh:obstruction}
+For $H$ with $P_H$ or $T_i$ with $P_i$, suppose that $G$ has a
+$\Sigma_1$ functional definition, uniformly over the corresponding
+functional models. Suppose also that on standard formula codes $G$
+is sound for $b_t$. Then \eqref{parikh:total} is unprovable. It
+suffices to require this soundness on the codes of the closed logical
+axioms
+\[
+          K_m=\bot\to\big((\forall v_m\,\bot)\to\bot\big)
+           \qquad(m\in\N).
+\]
+The same conclusion holds for either checker $F,D$ of $S$ in
+Part~II, both in $S$ and in each $T_i$, keeping the checker and
+sentence fixed. For the assertion about $S$ it suffices to have the
+functional definitions over the models of $T_0$.
+\end{theorem}
+
+\begin{proof}
+Assume the sentence provable. For $S$ evaluate the proof in all
+models of $T_0$, which model $S$ by the comparison in
+Section~\ref{present:arithmetic}. In every case the functional
+proof test is bounded, and the class of models now in use is covered
+by Lemma~\ref{parikh:bound}. Move the existentials outside the
+implication, using zeros on rejected inputs. Thus for some fixed
+$d$, on every standard accepted input one may take both outputs
+at most $(p+a+2)^d$.
+
+The $K_m$ have one-line proofs. Put $n=\ell(K_m)$, $a=\cl{K_m}$
+and let $p$ code this single formula followed by its separator.
+Since the variable name is unary, $n\ge m$. The sentinel convention
+gives
+\[
+ 2^{4n}\le a<2^{4n+1},\qquad p<2^{4n+5}\le32a,\qquad
+ p+a+2\le2^{4n+7}.
+\]
+On the other hand $N_0$ costs two tokens, each successor wrapper
+in $N_{j+1}$ adds $23$, and passing from $N_a$ to $\mathrm{Num}_2(a)$
+adds $12$. Hence
+\[
+ \ell(\mathrm{Num}_2(a))=23a+14,\qquad b_t(a)\ge16^{23a}.
+\]
+Take $m=d$. Using $n+1\le 2^n$ gives
+\[
+ (4n+7)d\le 7(n+1)^2\le 7a < 4\cdot 23a .
+\]
+Thus $(p+a+2)^d<b_t(a)$. Standard soundness of $G$ on this one input
+excludes every bounded output. The proof for $F,D$ needs just their
+bounded definitions in the indicated models and acceptance of the
+standard one-line proofs, verified in Part~II.
+\end{proof}
+
+The argument does not need functionality on nonstandard inputs or
+even the converse implication on standard inputs. In fact it uses
+only the bound for $b$. It would still apply if $q$ and the final
+proof test were omitted from \eqref{parikh:total}.
+
+\subsection{A concrete graph and the truth of the total sentence}
+
+Here is a graph meeting the hypotheses and giving the correct answer
+on \emph{every} standard input. We include the details because an
+arbitrary numeralwise representation of a recursive function need
+not lie in the class to which the bounding lemma applies.
+
+\begin{lemma}\label{parikh:graph}
+For each fixed checker $t$ the function $b_t$ has a $\Sigma_1$ graph
+in the functional language of $\I$. The same definition works on
+standard numbers in the binary language.
+\end{lemma}
+
+\begin{proof}
+Write $\rho(W)=[W]-s(W)$, with $s(W)=16^{\ell(W)}$. The packed
+concatenation law is $[UV]=\rho(U)+s(U)[V]$. Use registers
+\[
+   r_i=\rho(N_i),\qquad t_i=s(N_i).
+\]
+The word $N_{i+1}$ is $L N_i R$ for two fixed words $L,R$. Hence
+$r_0=19$, $t_0=256$, and
+\[
+ r_{i+1}=\rho(L)+s(L)(r_i+t_i\rho(R)),\qquad
+ t_{i+1}=s(L)t_i s(R).
+\]
+For $b_t(a)$ split the word of the boxed formula immediately before
+and after $N_a$, obtaining fixed words $U,V_t$ on the sides.
+It follows that
+\begin{equation}\label{parikh:join}
+ b_t(a)=\rho(U)+s(U)\big(r_a+t_a[V_t]\big).
+\end{equation}
+
+We spell out the computation certificate used also for the diagonal
+prefix. For the latter the two fixed words $U',V'$ are the prefix
+and suffix about $N_a$ in the header
+$\forall v_4(\mathrm{Num}_4(a)\to\,\cdot\,)$, stopping just before
+the hole. Put
+\[
+ J(a,u,v)=\rho(U')+s(U')\big(u+v(\rho(V')+s(V')a)\big).
+\]
+The suffix contains a nonzero digit. A bounded predicate
+$\Cert(a,z,w)$ will give
+\begin{equation}\label{parikh:cert}
+                 \exists w\,\Cert(a,z,w)
+                 \quad\longleftrightarrow\quad z=J(a,r_a,t_a)
+                 \qquad\text{in }\N .
+\end{equation}
+
+Choose a radix $h>1$, an upper place $e>0$ and three tables
+$T_1,T_2,T_3$, all at most $w$. Call $p$ marked if $p\mid e$
+and $p=1+(h-1)y$ for some $y$. The latter test uses $y\le p$
+and can be written $p+y=1+hy$. A table $T$ holds digit $d$ at
+$p$ if $d<h$ and
+\[
+          \exists q,r\le T\quad
+          r<p\ \land\ T=(hq+d)p+r.
+\]
+Require the row $(0,19,256)$ at place $1$. For every marked
+$p\le e$ and row $(i,u,v)$ read there, testing $i,u,v\le h$,
+impose two conditions. If $i=a$, require $z=J(a,u,v)$. If $i<a$,
+require a marked $p'=hp\le e$ holding the row obtained by
+incrementing $i$ and performing the two updates above. These tests
+are all bounded. In any certificate, place $1$ is marked and
+ordinary external induction forces the intended rows up to index
+$a$, proving soundness.
+
+For existence choose $h=2^k$ large enough for all entries, $k>0$,
+take $e=h^a$ and write the three actual digit tables in radix $h$.
+Each marked place is $2^j$ with $j\le ka$. The congruence
+$2^j\equiv1\bmod(2^k-1)$ forces $k\mid j$ by reducing $j$ modulo
+$k$. This includes $k=1$. Conversely each $h^i$, $0\le i\le a$,
+is marked. Uniqueness of quotient and remainder gives exactly the
+prescribed rows. Taking $w$ large enough proves \eqref{parikh:cert}.
+
+To reuse this very certificate guess $w,z,u,v$ existentially.
+Require $\Cert(a,z,w)$, $u<v$, $v$ a positive power of two,
+$z=J(a,u,v)$ and $b=\rho(U)+s(U)(u+v[V_t])$.
+The power test is bounded by requiring positivity and no odd divisor
+other than one. In $\N$ its correctness follows by removing factors
+of two. To see uniqueness of the recovered registers put
+$c=\rho(V')+s(V')a>0$. After cancelling the fixed offset and
+positive multiplier in $J$, a proposed pair gives a number in
+$[vc,v(c+1))$. Two different binary powers give disjoint intervals
+since $v(c+1)\le 2vc$. As $r_a<t_a$ and $t_a$ is a binary power,
+we must have $v=t_a$ and then $u=r_a$. Conversely those registers
+satisfy all the tests with the genuine certificate. Equation
+\eqref{parikh:join} proves the assertion. This construction establishes
+standard correctness and uses no internal totality for the tables.
+\end{proof}
+
+Compile this graph to the relational language by the translations of
+Section~\ref{present:arithmetic}, using equality guards to put the
+two arguments in slots $2,4$ and universally closing the remaining
+free variables. The binary translation works throughout
+$\mathsf{Basic}$ with the intended interpretation of the printed
+length graph, in particular on all the printed $S$ and $T_i$ models.
+
+\begin{corollary}\label{parikh:independence}
+For the graph just given the total sentence is true in $\N$ and
+independent in each case of Theorem~\ref{parikh:obstruction}.
+\end{corollary}
+\begin{proof}
+A standard accepted $p$ ends in a formula $A$ of code $a$. By D1
+there is an ordinary proof of $\Box_P A$ in the calculus whose proofs
+are being checked. Take its code for $q$ and $b_t(a)$ for $b$.
+Standard correctness of the check and graph gives both conjuncts.
+In particular for $F,D$ the proof supplied by D1 is an $S$-proof
+even when the ambient theory is $T_i$. Standard soundness excludes
+a proof of the negation. The other direction is
+Theorem~\ref{parikh:obstruction}.
+\end{proof}
+
+This separation is specific to returning a literal code. For instance
+\[
+ \forall p,a,b\,
+  \big(P(p,a)\land G(a,b)\to\exists q\,P(q,b)\big)
+\]
+supplies $b$ as an input and gives no totality assertion for the
+graph. The size calculation above cannot refute it. With a binary
+quotation of length $O(|a|+1)$ even the output formula code would
+be polynomially bounded in $a+2$. That observation supplies no
+replay algorithm. For local D3 the entire printed numeral is a fixed
+cost, however large, and the exponent may depend on the target.
+

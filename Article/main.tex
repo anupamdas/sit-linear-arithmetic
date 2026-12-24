@@ -1,0 +1,86 @@
+\input{setup}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\division}[2]{\clearpage\phantomsection
+\addcontentsline{toc}{section}{Part #1. #2}
+\begin{center}\color{blueink}\large\bfseries Part #1\par\medskip
+{\Large #2\par}\end{center}\bigskip}
+\setcounter{tocdepth}{1}
+\newcommand{\repobase}{https://github.com/anupamdas/sit-linear-arithmetic}
+\newcommand{\repolink}[2]{\href{\repobase/blob/main/#1}{#2}}
+\newcommand{\repofile}[1]{\repolink{#1}{\code{#1}}}
+% Declaration links use Lean's source ranges for the version 1.2 files.
+\newcommand{\leandecl}[3]{\repolink{#1\#L#2}{\code{#3}}}
+\hypersetup{unicode=true,
+ pdftitle={I\unichar{916}\unichar{8320} proves second incompleteness: Internal Incompleteness and the Complexity of Proof Checking},
+ pdfauthor={Prepared for Anupam Das by ChatGPT},
+ pdfsubject={Proof theory, bounded arithmetic and provability logic. Version 1.2},
+ pdfkeywords={bounded arithmetic, second incompleteness, provability logic, Lean, v1.2}}
+\title[Internal incompleteness and proof checking]{$I\Delta_0$ proves second incompleteness:}
+\newcommand{\papersubtitle}{Internal Incompleteness and the Complexity of Proof Checking}
+\author[]{Prepared for Anupam Das by ChatGPT}
+\date{Research manuscript, version 1.2}
+% Keep normal case in the title and byline, with the subtitle on its own line.
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begingroup\centering
+  {\LARGE\bfseries\boldmath\@title\par}%
+  \vspace{5pt}%
+  {\large\itshape\color{blueink}\papersubtitle\par}%
+  \endgroup}
+\renewcommand{\@setauthors}{%
+  \vspace{10pt}%
+  {\centering\normalsize\authors\par}%
+  \vspace{6pt}%
+  {\centering\footnotesize
+    \url{https://github.com/anupamdas/sit-linear-arithmetic}\par
+    \vspace{2pt}%
+    \repolink{Delivery.lean}{Lean sources}\enspace\textperiodcentered\enspace
+    \repolink{THEOREMS.md}{Theorem map}\enspace\textperiodcentered\enspace
+    \repolink{REPRODUCING.md}{Replication instructions}\enspace\textperiodcentered\enspace
+    \repolink{verification/README.md}{Verification logs}\par}%
+  \vspace{1pt}}
+\makeatother
+\begin{document}
+\begin{abstract}
+We give a positive answer to Buss's question about the third
+Hilbert--Bernays--L\"ob condition in $I\Delta_0$, read as a scheme for
+a specified ordinary proof system. For each fixed formula $A$, a
+substitution-free Hilbert proof of $A$ can internally be turned into
+one of its provability with linear cost in bits. The construction
+extends to smash-free successor induction down to sharply bounded
+matrices. We separate this from total replay with a variable input
+formula and unary quotation.
+
+For a polynomial-induction presentation we classify the simultaneous
+traces of two bounded algorithms checking the same standard proofs.
+They are exactly the pairs $X\subseteq Y$ extending the theorems, with
+$Y$ closed under modus ponens and generalisation. Segmented checking
+satisfies distribution, yet its internal second incompleteness sentence
+is independent and is proved by the successor theory. The joint
+provability logic has just classical logic, two necessitations,
+distribution for the segmented box and inclusion from the flat box.
+One substitution suffices for completeness. We determine the role of
+a relational length definition in these comparisons. The proofs are
+accompanied by a Lean formalisation.
+\end{abstract}
+\maketitle
+\input{intro}
+\tableofcontents
+\division{I}{The Third Derivability Condition in Bounded Arithmetic}
+\input{calculus}
+\input{presentation}
+\input{words}
+\input{sharp}
+\input{replay}
+\input{bounds}
+\division{II}{Proof Checking and Provability Logic in Weak Arithmetic}
+\input{second}
+\input{modal}
+\input{conclusion}
+\clearpage
+\appendix
+\input{bands}
+\input{verification}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

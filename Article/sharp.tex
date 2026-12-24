@@ -1,0 +1,318 @@
+\section{Sharp induction and the two halving tapes}\label{sharp:main}
+Work in an arbitrary model of $T_0$. An index is small if it is bounded
+by the length of an available parameter. Quantify over small tuples with
+separate length bounds and restrict their ranges by guards. Prefix and
+suffix versions of sharp formulas remain sharp. Hence sharp induction
+gives least search, strong induction and reverse induction on these ranges.
+Large parameters may be held fixed.
+\subsection{Binary arithmetic and safe recursion}\label{sec:rec}
+\begin{lemma}[Binary estimates]\label{sharp:binary}
+Write $x_j=\MS(x,j)$. Then $x_0=x$, $x_{j+1}=\half(x_j)$, and the bits $\bit_j(x)=x_j-2x_{j+1}$ determine $x$. For $x,y>0$,
+\[
+  |x|+|y|-1\ \le |xy|\ \le |x|+|y|.
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{present:bits} for the recursion and the bits. In particular all comparisons with bit values can be expressed without subtraction.
+
+For $j<|y|$ prove
+\[
+ |x y_j|+j+1\ge |x|+|y|,\qquad
+ |x(y_j+1)|+j\le |x|+|y|.
+\]
+Start at $y_{|y|-1}=1$. Descend using $y_j\ge 2y_{j+1}$ and $y_j+1\le2(y_{j+1}+1)$. Take $j=0$ and use monotonicity.
+\end{proof}
+In particular $|(2z+1)^c|\ge c|z|+1$ for each standard $c\ge1$. Hence constant multiples of length bounds and a constant amount of slack can always be covered by a length term. We freely quantify small differences, quotients and remainders via their defining equations and inequalities. For a positive small divisor, existence for small dividends follows by sharp induction on the dividend, keeping quotient and remainder below the common small bound. Products used only in comparisons can be arbitrary terms.
+
+\begin{lemma}[Safe recursion]\label{lem:rec}
+For $L\le |a|$, a fixed sharp rule prescribing a bit at each of $L$ positions from parameters and the strictly earlier bits has a unique $L$-bit solution, allowing leading zeros.
+\end{lemma}
+\begin{proof}
+Read from high to low. At low-end index $j<L$ each query to position $h$ means $j<h<L\land\bit_h(w)=1$. The rule uses $w$ only through such queries, whose indices are independent of $w$. For candidate $w$ let $D(w)$ mean $|w|\le L$ and that the most significant discrepancy has actual bit $0$ and required bit $1$. This is sharp, including the test that every earlier bit agrees. Assume no solution. Then $D(0)$. Increment flips the rightmost zero and clears the lower bits. This carry law follows by sharp induction on the offset $j$ using the half equations. Indeed $(w+1)_j=w_j+1$ exactly while all lower bits of $w$ are ones, and otherwise $(w+1)_j=w_j$. Under $D(w)$ a zero occurs, so there is no overflow.
+If the discrepancy precedes the flipped bit it persists. Otherwise it is the flipped bit itself. That bit is corrected and every lower bit is now zero. By the assumption of no solution another discrepancy exists and again has the required direction. Thus $D(w)\to D(w+1)$. Sharp induction on the \emph{number} $w$ contradicts $\neg D(2a+1)$. Two solutions cannot have a first difference.
+\end{proof}
+
+
+\subsection{Counting with short local witnesses}\label{sec:count}
+In the counting argument only, the single letter $\ell$ stands for the
+length of $N$, with $\ell(B)$ still reserved for the token length of a word.
+
+Lemma~\ref{lem:rec} adapts the safe bit recursion of Je\v r\'abek~\cite[Lemma~4.2]{jerabek} to lengths available without smash. In particular a fixed finite alphabet can be encoded in constant-width cells. For a new cell consult only earlier whole cells. Give a fixed default answer on malformed earlier data. A fixed number of successive applications is legitimate. For a varying number of stages one must specify a single such string and bound its entire length.
+
+\begin{lemma}[Prefix counts]\label{lem:count}
+Let $1\le N=|z|$, $m\le N$, $\ell=|N|$, and let $F(i)$ be sharp, with parameters. There is a string of $R$ bits with $R\ell\le 289^2N$ from which a sharp formula with the string as parameter reads a unique $c(s)\le N$ at every $s\le m$, with
+\[
+ c(0)=0,\qquad c(s+1)=c(s)+[F(s)]\quad(s<m).
+\]
+Here $[F]$ denotes the bit reporting whether $F$ holds. The string can itself be produced by safe recursion from the given parameters.
+\end{lemma}
+
+\subsubsection{Local counts}
+For $\ell<290$ use block length $b=1$ and the direct one-bit test. For $\ell\ge290$ choose the largest $r$ with $r^2<\ell$, and put $b=r^4$. Then $r\ge17$ and
+\[
+ |r^4|\le r,\qquad \ell^2\le 16b,\qquad b<N .
+\]
+The first inequality follows by open induction from $17$ using $(r+1)^4\le2r^4$. The second uses $\ell\le(r+1)^2\le4r^2$. For the last, $r<\ell=|N|$. Thus every local total fits in $r$ bits.
+
+For any interval of $b$ positions padded by zeros, we need a sharp formula for its count, including after restricting to any prefix. Define formulas for lengths $1,r,r^2,r^3,r^4$ by \emph{four standard expansions}. At a node of length $r^{h+1}$ use $r$ consecutive children of length $r^h$. A witness $V$ prints the successive running totals $s_1,\ldots,s_r$ in $r$-bit fields, with $s_0=0$ implicit. Require
+\[
+ s_{j+1}=s_j+d_j\quad(j<r),
+\]
+where $d_j$ passes the preceding formula for child $j$. The requested result is $s_r$. Read a field by comparing its bits with those of a number $\le N$. Check all bit positions $<r$ and the candidate's length. There are no quantifiers over arrays of large words.
+
+\subsubsection{Existence within the sharp class}
+Induct on $k\le r$ asserting that a $V\le N$ exists for the first $k$ fields, with $|V|\le kr$ and $s_k\le kr^h$. The child statement supplies the next count, bounded by $r^h$. With $V$ and $s_{k+1}$ fixed, use Lemma~\ref{lem:rec} to copy the old $kr$ bits (including leading zeros) and append the $r$ bits of $s_{k+1}$. For the result $V'$ we have $|V'|\le(k+1)r\le r^2<\ell$. Hence $V'<N$. This proves the induction step with a sharply bounded witness. Uniqueness of the running totals follows by comparing two fixed witnesses field by field.
+
+
+\subsection{Global counts and a pigeonhole bound}\label{sec:php}
+\subsubsection{Local increments}
+Compare two local inputs differing by the change of one zero to one. At a leaf the count increases by one if affected and is unchanged otherwise. At a node, sharp induction on $k$ compares the running totals. The difference is one precisely once the affected child is included, by the preceding level. The all-zero count is zero by the same induction. This proves the prefix increment rule locally. Positions beyond the actual end are set to zero, so no evaluation of an out-of-domain input is required.
+
+\subsubsection{Global table}
+Let $J=\lfloor m/b\rfloor$. Print the totals after blocks $1,\ldots,J$, each in $\ell$ bits, omitting the initial zero. Each field is determined by the preceding field and the locally computed block count. Decode by sharp bit comparison with a candidate $\le N$, with a default on failure. A bit of the new field is determined without reading that field. With the tape fixed, sharp induction on $j\le J$ shows that the $j$th total is defined and $\le jb$, so the default is never needed. Read the count at $s=jb+t$, $0\le t<b$, by adding the boundary total to the local count on the first $t$ positions of the next block. At a boundary the full block update gives exactly the required increment. Sharp induction now yields $c(s)\le s$.
+For $R=J\ell$,
+\[
+ R\ell=J\ell^2\le
+ \begin{cases}289^2 N&\ell<290,\\ 16N&\ell\ge290.\end{cases}
+\]
+This proves Lemma~\ref{lem:count}. Additivity for disjoint predicates follows from the increment law by sharp induction on $s$ with all three tables fixed. If a predicate holds at most once, the same induction gives $c(s)=[\exists i<s\,F(i)]$.
+
+\begin{lemma}[Pigeonhole for small intervals]\label{lem:php}
+Given $M,K\le N=|z|$ and $M>K$, a sharp graph, total and single-valued from $[0,M)$ into $[0,K)$, cannot be injective. Arbitrary fixed parameters are allowed.
+\end{lemma}
+\begin{proof}
+For $K=0$ this is immediate. Begin with $I_0=[0,K)$ of preimage count $M$. Split the current interval $[a,b)$ at $\half(a+b)$, compute \emph{both} preimage tables over $[0,M)$, and choose the left half if its total exceeds its width, otherwise the right half. A crowded singleton is kept by this rule, since its left half is empty. Store the endpoints, both tables and the branch bit in this order, for $\ell$ rounds. The initial count at a prefix $s$ is $s$. Subsequent current counts are read from the preceding round's selected table. At the final stage the endpoints are computed from the last stored split and branch.
+
+This is one safe recursion. Table queries use earlier endpoints and earlier fields of their own table. The last bit uses the two completed tables. The $2J\ell^2+O(\ell^2)$ bits fit in $O(N)$, since $\ell^2=O(N)$ by $|u^2|\le u$ for $u\ge5$ (open induction using $(u+1)^2\le 2u^2$) and $|2N+1|=\ell+1$.
+
+Fix the trace. At stage $t$ maintain endpoints within $[0,K]$, positive width $w_t\le1+K_t$ (here $K_t=\msp(K,t)$), the current prefix count law and a total exceeding $w_t$. This is sharp. Local table correctness and additivity show that one half is crowded and the selected half is crowded. Its width is at most $\lceil w_t/2\rceil\le1+K_{t+1}$. At $t=\ell$ the interval is a crowded singleton, contrary to the at-most-one count under injectivity.
+\end{proof}
+
+\subsection{The parser used by the final checker}
+Fix a word of $n$ tokens and a hit predicate $P$ on token positions.
+Put $w_i=\MS(n,i)$ and $r=|n|$. Then $w_0=n$, $w_r=0$ and each
+$w_i$ is twice $w_{i+1}$ or one more. $H_{ij}$ denotes a high bit,
+$C_{ij}$ a carry. In arithmetic equations we identify bits with $0,1$.
+Set $H_{0j}=[P(j)]$ and $C_{i0}=0$. For $i<r$, $j<w_{i+1}$ require
+\[
+ 2H_{i+1,j}+C_{i+1,j+1}
+       =H_{i,2j}+H_{i,2j+1}+C_{i+1,j}.
+\]
+The right side lies between zero and three. The two bits are the quotient
+and remainder on division by two.
+
+\subsubsection{A concrete example}
+For five hits and misses the computation looks as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cclccc@{}}
+\toprule
+$i$ & $w_i$ & High bits in order & Final carry into row & Odd tail & Count $K_i$\\
+\midrule
+0 & 5 & $1\,0\,1\,1\,1$ & --- & 1 & 4\\
+1 & 2 & $0\,1$ & 1 & 0 & 1\\
+2 & 1 & $0$ & 1 & 0 & 0\\
+3 & 0 & empty & 0 & --- & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $K_0=2K_1+1+1=4$. The carry and the unpaired hit have separate
+contributions. In general write $E_i=H_{i,2w_{i+1}}$ for an odd row
+and zero otherwise. The answer test requires
+\[
+ K_r=0,\quad K_i=2K_{i+1}+C_{i+1,w_{i+1}}+E_i,\quad 0\le K_i\le w_i .
+\]
+
+\subsubsection{Storage with explicit bounds}
+The cell for $(i,j)$ is indexed by $k$ with $k+j+1=2w_i$. Nonempty
+rows occupy disjoint intervals $[w_i,2w_i)$ in reverse order. Tape $u$
+stores $H_{ij}$ at bit $2k$ and $C_{i,j+1}$ at bit $2k+1$. The unused
+initial carries do not affect the answer. Tape $v$ stores $[j<K_i]$ at
+bit $k$. Require $|u|\le4n$ and $|v|\le2n$. Both witnesses are bounded by
+the word code, even when $n=0$. The graph returns $K_0$.
+
+For the recurrence require, at each step, the numbers read from the
+two adjacent fields, with the empty field read as zero. Each such
+quantifier is small. This avoids a separate history of numerical
+values.
+\begin{lemma}[Halving in the sharp model]\label{sharp:tapes}
+The two existentially bounded tapes always exist and determine exactly
+the count given by the increment law.
+\end{lemma}
+\begin{proof}
+The output of row $i+1$ reads only cells in row $i$, and the carry
+in the preceding cell of row $i+1$. The row intervals are disjoint
+since $2w_{i+1}\le w_i$. The order by decreasing physical bit position
+puts the input row first and the preceding carry strictly before either
+new bit. A rule for each bit can recompute the two-bit sum, independently
+of its partner. Prescribe zero for unused bits. Lemma~\ref{lem:rec}
+therefore supplies $u$ within the $4n$ allowance.
+
+Fix $u$ before inducting. Obtain one sharp prefix-count reader for its
+even bits on the $2n$ cell positions. Differences of reader values on two
+endpoints give row counts. Let $R_i(t)$ count the first $t$ high bits of
+row $i$ in logical order. For $j\le w_{i+1}$ prove
+\[
+             R_i(2j)=2R_{i+1}(j)+C_{i+1,j}.
+\]
+The base uses initial carry zero. The successor step adds the next pair
+and invokes the tape equation. The last case, including the odd tail,
+gives the recurrence above for $K_i=R_i(w_i)$. A second reader
+for the original predicate identifies $K_0$ with its total.
+
+
+The predicate $j<K_i$ is sharply readable from the fixed reader. Bit
+comprehension supplies $v$. Conversely, each unary field determines at most
+one number. Reverse sharp induction from the empty row forces every field
+of any accepted $v$ to have the intended value. Thus the answer is unique
+even though redundant tape bits need not be. No induction here has as its
+induction formula the existence of a new long tape at every stage.
+\end{proof}
+
+\subsection{The complete tests at the successor levels}\label{sharp:tests}
+Over the binary language one may work with intervals of small
+indices. Read the digits of a code by $\MS$ at offsets $4j,\ldots,4j+3$,
+check its length $4n+1$ and its high sentinel. Extract any interval
+or concatenate given words by bit copying, by Lemma~\ref{lem:rec}.
+For each of the three sets in Section~\ref{sec:test} use the two tapes
+of Lemma~\ref{sharp:tapes} to read a count, with both witnesses
+bounded by the word code. An assertion about a returned value can be
+written $\exists k\le n\,(\mathrm{Value}(J,n,k)\land\cdots)$.
+The tests inside this graph use just bit tests and small indices. In
+particular, the larger quantifiers in the definition of a proof test
+have no bearing on the class of induction used in its verification.
+Additivity follows from the increment law, by induction with all
+three compressed readers for the pieces and their concatenation
+fixed. The interval proof in Section~\ref{sec:test} now applies.
+
+Check regularity and absence of $v_1$ on all argument slots in the
+matrix. The remaining matrix test is as follows.
+
+\begin{description}[leftmargin=1em]
+\item[Level zero.]
+Call an occurrence bad if its formula starts with $\bd$ or starts
+with $\forall$ without being a recognised guarded binding
+$\forall z(G\to B)$ of Section~\ref{present:grammar}. Require that
+each bad occurrence be inside the guard interval of a recognised
+binding in the matrix. Containment here includes the whole guard.
+This test accepts every atom and commutes with the Boolean
+constructors as conjunction of child tests. A bad root cannot be
+covered. At a recognised binding all bad occurrences in $G$ are
+covered, the arrow is harmless and tests in $B$ are exactly those
+in $B$ alone. Indeed a guard covering an occurrence in $B$ must
+lie inside $B$ by noncrossing and the unique parse of the binding.
+This proves the required equations by interval reasoning, without
+iterating a rule for passing over nested guards.
+\item[Positive levels.]
+At fixed $k$ use two bit fields indexed by suffix length, one for
+each polarity. An entry at the start of a formula answers whether
+the corresponding rank is at most $k$. Treat a failed parse as
+false. Use true for atoms, flip at negation, require the opposite
+sign on the left of an implication and the same sign on the right,
+and test both arrows at a biconditional. For an unrestricted
+universal accept only the literal guard pattern and pass the sign
+to $B$. For $\bd$ pass a negative request at $k$ to a negative
+request on the child at $k$ provided $k\ge1$. Pass a positive
+request to a negative request at $k-1$ provided $k\ge2$.
+A failed proviso gives false. These are precisely the two inequalities
+for $(\max(1,r^-)+1,\max(1,r^-))$. At smaller levels use this same
+procedure down to level zero with both provisos false there. The
+positive-level test reads the positive root bit.
+\end{description}
+
+For precision, in an ambient word $w=l a r$ at a start whose
+remaining length is $j=\ell(ar)$, use the unique formula prefix
+$a$. An immediate child $b$ followed in $a$ by $s$ refers to the
+smaller index $\ell(bsr)$. Calls to a lower level may recompute on
+the actual child word. All memory equations therefore use earlier
+fields of the same memory or a lower standard level. The memory
+uses $O(1+\ell(w))$ bits. Existence follows by extending a partial
+bit table at successive small indices with a bounded existential
+table witness, using first-level induction. Uniqueness of readings
+follows by the first difference argument. To compare a substring
+with its copy in a new word, compare fields for starts whose formula
+ends in that substring, by induction from right to left. Child
+requests stay in the substring and lower-level tests are local by
+external induction on $k$. This suffices even if other fields outside
+the substring differ.
+
+Here are details on the complexity of this induction. Call a test
+two-sided if both answers have $\Sigma^b_1$ definitions. Uniquely
+readable total bounded tables with $\Sigma^b_1$ validation give such
+tests by asking for the respective answer. Two-sided tests admit
+Boolean combinations and scans over small tuples, since sharp
+universal and existential quantification preserve $\Sigma^b_1$.
+This last assertion concerns the non-prenex convention and uses no
+collection. Intervals can be passed as words by existentially
+extracting the corresponding code under a polynomial bound and
+checking its bits. Uniqueness and existence permit this on either
+side. With prefix readers fixed, formation and name recognition
+use sharp searches. Hence, inductively on the standard level,
+the positive and negative outcomes of each memory update have
+first-level definitions. Validating a table means checking all
+the indicated equations over small indices. This proves the claimed
+induction bound.
+
+Use exactly the proof-line tests of Section~\ref{words:axioms} with
+the appropriate basis and matrix test. Denote the resulting pair
+halving implementation by $P_i$. Every call of formation, even in
+a guard or memory update, uses this parser. The finite number of
+lower-level expansions, word operations, and bounded searches
+gives a bounded functional formula. Translation by graphs yields
+a regular relational test. For both, the specification quantifies
+over all assignments of every model of $T_i$. In particular
+Lemma~\ref{words:laws} holds for these tests by the same proof.
+On standard inputs all interval scans and validated bit readings
+give the finite prefix parser by the equations just proved. This
+also holds in an arbitrary model on embedded standard inputs.
+
+\subsection{Comparison with the intermediate tests}
+There is a reason for keeping three counting methods separate.
+$P_H$ uses decreasing words and unary tallies entirely in the
+language of ordered semirings. The $P_i$ keep the same pairing
+identity but explicitly address rows by binary operations. Earlier
+tests $B_i$ for the same $T_i$ calculus are convenient for proving
+the replay theorem.
+
+\begin{itemize}
+\item $B_0$ existentially presents the compressed reader of
+Lemma~\ref{lem:count}. Bound block parameters by $N$ and the
+tape by an available fixed power, taking $N$ the length of a padded
+parameter dominating the range. Require a unique reading $\le s$
+at every $s\le n$, the initial zero and the increment equations.
+Those requirements determine the answer even for unexpected choices
+of block parameters.
+\item For $i>0$ the earlier reader uses $N=|t|$ for a host $t$
+and width $w=|N|$. For $d=qw+r\le N$, $r<w$, store the $q+1$
+boundary sums in fields of width $w$. At each full block require a
+local table of $w+1$ successive sums starting and ending at its
+two boundary values. Use the same rule with $r+1$ fields for the
+last piece. Take zero separately if $N=0$. Each field value is
+at most $N$. The sizes $(q+1)w$ and $(w+1)w$ are $O(N+1)$ by the
+square estimate of Lemma~\ref{lem:php}. First-level induction
+extends a local trace by a field, then a boundary table by one
+block. Local witnesses are inside a sharp universal quantifier.
+No list of the local tables is required. Comparison of two fixed
+traces, first locally and then at boundaries, proves the increment
+law and uniqueness. Both tests on a returned value are first-level
+by totality and uniqueness.
+\end{itemize}
+
+\begin{proposition}[Internal comparison]\label{sharp:compare}
+For every $i$, $T_i\vdash\forall p,a\,(P_i(p,a)\leftrightarrow B_i(p,a))$.
+\end{proposition}
+\begin{proof}
+With readers fixed the two counts agree by induction on the prefix
+using their increment laws. At positive levels this comparison is
+two-sided in the preceding sense. It gives the same complete intervals,
+then the same formation tests. At each level substitute these equal
+relations throughout the memory rule, including the recursive calls
+at the preceding standard level. Thus the validating relations
+themselves agree. The finite line matcher uses exactly these tests.
+Failures of decoding also agree. Use Lemma~\ref{calc:canonical}.
+\end{proof}
+The direct halving test has especially transparent bounds on parser
+witnesses. The compressed method makes many later queries sharp with
+a single fixed parameter. An internal comparison permits either method
+for the upper bound. It gives no such permission in a weaker theory.
+

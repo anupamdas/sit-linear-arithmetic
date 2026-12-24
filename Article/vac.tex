@@ -1,0 +1,41 @@
+\begin{lemma}[Stability of the slots]\label{replay:slots}
+For $E=[W]R$, $x,y,z\in W\cup\{v\}$, the implications
+\[
+ x=y\to(E[x]\to E[y]),\qquad E[x]\to\forall z\,E[x]\quad(z\ne x)
+\]
+have fixed proof patterns with $R$ only in arbitrary formula positions.
+\end{lemma}
+\begin{proof}
+Write $V_z(A)$ for availability of $A\to\forall z A$. By the
+positive introspection axiom and commutation $V_z([W]R)$ holds for
+$z\in W$. Indeed it holds starting at the binder for $z$ and passes
+out through any preceding binder by distribution and commutation.
+$V_z(A)$ entails $V_z(\neg A)$ by
+\[
+ \neg A\to\neg\forall z A\to\forall z\neg\forall z A
+   \to\forall z\neg A
+\]
+where the arrows denote successive implications, the last by
+contraposition of the given implication under the quantifier.
+$V_z(A),V_z(B)$ give $V_z(A\to B)$ by cases $\neg A$ or $B$,
+using the two propositional introduction implications under $\forall z$.
+These constructions prove the slot vacuity claim for $z\ne v$,
+using atomic vacuity on $v=x$ where necessary. For $z=v\ne x$ use
+positive introspection on the outer quantifier of $E[x]$.
+
+For congruence with neither argument $v$, lift
+$x=y\to(v=y\to v=x)$ over $v$ and distribute, using vacuity of
+$x=y$. For $x=v\ne y$, combine $V_y(E)$ with the two-quantifier
+equality scheme. For $y=v\ne x$, use symmetry and elimination at the
+same variable. For $x=y=v$ use identity. Only atomic equality has
+occurred in an explicit atomic side condition. Each step is made of
+propositional tautologies, the displayed logical patterns and the two
+rules. Fixed propositional tautologies here can be expanded using the
+first three schemes, treating whole formulas as letters.
+\end{proof}
+The same construction propagates vacuity through equivalence using
+its two implications, and through $\bd$ by its regular expansion.
+In the latter case the comparison atom has the required freshness
+unless we are at the binder itself, where introspection applies to
+the expanded universal. Equivalence is transported through a fixed
+context by the Boolean laws and distribution in both directions.

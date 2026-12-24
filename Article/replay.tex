@@ -1,0 +1,353 @@
+\section{Internal polynomial replay}\label{replay:main}
+
+A proof of $A$ can include entirely irrelevant formulas. Even relevant
+formulas can be larger than any standard word. A verifier which
+repeats a check of every subformula of every such formula would
+charge a chain of nested negations quadratically. Reprinting the
+reason why a long major premise transmits provability every time
+that premise is used can be equally costly. We give the construction
+in detail for sharp successor induction. Then we give the different
+induction and space arguments used over $\I$ and at positive ranks.
+All three use the same local proof principles.
+
+\begin{lemma}[Marking estimate]\label{replay:charging}
+At fixed target and level one can retain a set of literal formula
+keys $\mathcal M$ including all line roots, all explicitly matched
+constructors, and their immediate formula children, such that
+\[
+  \sum_{B\in\mathcal M} (1+\ell(B))\le c(1+\ell(p)).
+\]
+Admissibility certificates at the retained keys can use a fixed
+default at the unmarked frontier.
+\end{lemma}
+\begin{proof}
+For standard words allocate one copy of each line with its separator
+to each of a fixed finite set of paths. Use the bounded-depth and
+guard enlargement below. Each key has an original occurrence at a
+line and path and that pair determines just one key. The separator
+pays for the extra unit. No descent starts afresh on transferring
+a mark to an equal word. To see the point, in $B\to(C\to B)$ a
+mark originating elsewhere inside an occurrence of $B$ can be used
+in both copies. Only its original source need pay. Unmarked words
+may all be replaced by $v_0=v_0$. This has both ranks zero, is
+bounded and avoids $v_1$. The diagrams below prove the assertion
+about certificates. For arbitrary model proofs the meaning of this
+sum estimate is the capacity bound in Section~\ref{sec:schedule} or
+the reserve inequality of Section~\ref{replay:reserve}. We give both
+internal arguments.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},
+ word/.style={draw=blueink,fill=blueink!4,minimum height=7mm,text=blueink},
+ note/.style={text=accent,align=center}]
+\node[word,minimum width=24mm] (p) at (0,0) {input lines};
+\node[word,minimum width=29mm] (k) at (4.65,0) {distinct keys};
+\node[word,minimum width=34mm] (d) at (9.6,0) {descriptions};
+\node[word] (c) at (9.6,-1.55) {type proofs};
+\node[word,minimum width=36mm] (r) at (4.65,-1.55) {lifted lines and caches};
+\node[word] (q) at (0,-1.55) {proof of $\Box_C A$};
+\draw[->] (p)--node[above=1mm,note]{mark}(k);
+\draw[->] (k)--node[above=1mm,note]{compose}(d);
+\draw[->] (d)--(c);
+\draw[->] (c)--(r);
+\draw[->] (r)--(q);
+\draw[->,accent] (p.south) -- ++(0,-.39) -| (r.north);
+\end{tikzpicture}
+\caption{Construction order. The green arrow supplies the chronological
+order and the witnesses to each use of a rule. The output contains
+ordinary formulas and separators only.}\label{fig:replay}
+\end{figure}
+
+\input{rmain}
+The key tape has at most $|\mathcal P|n+1$ cells. The description
+tape, certificate and chronological regions, the fixed terminal
+derivation and the compacted word therefore have at most $c(n+1)$
+bits each for a standard $c$. The auxiliary readers have the same
+kind of bound. Since $|p|=4n+1$, Lemma~\ref{sharp:binary} gives
+$|(p+2)^d|>c(n+1)$ for some fixed $d$. Thus $q<(p+2)^d$.
+The construction used only sharp induction, notably on a \emph{candidate
+number} in the proof of safe recursion. It never postulated the
+existence of a trace of arbitrary length for a space-bounded machine.
+
+\subsection{The scale reserve in the absence of length}\label{replay:reserve}
+
+We return to $H$. There are no MSP guards. Use all formula paths of
+length at most $d_0$ for marks, and at most $d_0+1$ for keys. As before
+$d_0$ covers the finite list, the schemes and $A$. Use the construction
+of Sections~\ref{sec:templates}--\ref{sec:diagrams} with $C=P_H$.
+The two additional affirmative tests are now boundedness and absence
+of $v_1$. Each is preserved by the default. For $\bd$ the first
+requires distinct names and a bounded child, the second tests both
+names as well as the child. For $\forall$ request no boundedness
+conclusion. These are all the changes to the type diagrams. We must
+replace the sharp production of the strings, including name proofs.
+
+\begin{lemma}[Name computation with scales]\label{replay:names}
+On an arbitrary model name $X$ the canonical description and an
+accepted proof of its type and zero flag exist with scales at most
+$s(X)^e$ for a fixed $e$. For unequal names $X,Y$ the separation
+proof has scale at most $\max(s(X),s(Y))^{e'}$. These constructions
+have bounded verification conditions.
+\end{lemma}
+\begin{proof}
+A name is a tick block and terminator. For a nonempty tick block
+$K$ its predecessor tick block $J$ and low digit $b$ are specified by
+$s(K)=s(J)^2 16^b$. Pairing proves existence and the scale gap proves
+uniqueness. Store records consisting of the name followed by the
+accumulated digit headers and a separator. A nonzero record requires
+an earlier predecessor record and prefixes just the header for $b$.
+At zero require an empty header string. Attach the fixed initial
+body at the end. Parsing a record requires only the first terminator
+and the separator. Induction on the name scale, with fixed upper
+bound, produces these traces and shows that any two accepted readings
+agree, since their last prerequisites agree. The description itself
+has scale at most $s(X)^c$ for $c$ covering the two header lengths
+and the initial body. Each step adds a header and strictly increases
+the printed name length.
+
+More precisely, if $Y$ is the predecessor of $X$, then
+$s(Y)^3\le s(X)^2$. In token notation
+$3(j+1)\le 2(2j+b+1)$ for $2j+b>0$, which follows directly by
+multiplication of scales, separating $j=0$. A single appended
+record or a fixed proof block and its MP lines has scale at most
+$s(X)^k$ for a constant $k$, by the description bound. In the
+induction take $e\ge3k$ covering zero. Then
+\[
+             s(Y)^e s(X)^k\le s(X)^e .
+\]
+This handles both the trace and the proof, with separate constants.
+The proof block uses the previous zero flag and the digit equation.
+For two names stop at unlike low digits or at zero against nonzero,
+using these already bounded type proofs. With equal digits and
+nonzero names the parents differ. Apply the induction hypothesis
+at the maximum parent scale, followed by the injectivity template.
+The same inequality absorbs the additional block. All inductions
+can be made with the original scale bound fixed and a common power
+of it for all witnesses and for validation of the proof checker.
+For instance to compare readings one quantifies over tables up to
+an ambient cap, and to produce the separating proof one existentially
+bounds the proof by the local power and universally bounds the given
+descriptions by the ambient cap. Enlarging the ambient cap beforehand
+covers any proposed pair. This avoids induction on an assertion of
+unbounded proof existence.
+\end{proof}
+
+\begin{lemma}[Paying for a distinct key]\label{replay:delete}
+Let $\mathcal P$ be the fixed set of eligible paths, $P$ the source
+word and $w(B)=16s(B)$. Suppose one local extension for key $B$
+multiplies a growing object's scale by at most $w(B)^c$. A bounded
+invariant with initial allowance $s(P)^{c|\mathcal P|}$ pays for
+one such extension for each distinct key in any order.
+\end{lemma}
+\begin{proof}
+For pending keys keep, existentially, one stream $R_j$ per path.
+Every pending key must still be found by its corresponding path
+in at least one such stream. For the growing object $U$ impose
+\begin{equation}\label{replay:budget}
+      s(U)\prod_{j\in\mathcal P}s(R_j)^c\le s(P)^{c|\mathcal P|}.
+\end{equation}
+Initially each $R_j=P$. To consume $B$, take any witnessing path
+and delete its entire source line, with separator, from just that
+stream. This releases a factor at least $w(B)^c$. Another pending
+key cannot have depended on that line for the same path, since
+a line and path determine one word. All its other occurrences
+persist by locality. The streams here witness coverage only and
+need not be proofs. Their number is standard. Canonicity of the
+choice of a witnessing path is unnecessary. The product and the
+coverage test are bounded, since all pending keys are subwords of
+$P$ and all the factors are at least one. Use independent copies of
+the invariant for independent growing objects.
+\end{proof}
+
+\subsection{Two bounded inductions with growing witnesses}
+Let $p=[P]$. Choose common bounds by increasing a standard exponent
+of $p+2$. In particular a separate fixed power of the bound for an
+output suffices to check that output, by Section~\ref{words:count}.
+This auxiliary bound is a parameter of the induction. There is no
+requirement that the bound for checking a word equal the bound on
+the word.
+
+For the first induction, at numerical stage $j$ require a table $T$
+and a partial output $Q$ with the following properties.
+\begin{enumerate}
+\item The completed keys are precisely the retained words with
+code below $j$. Print each once as a delimited pair $(B,E_B)$,
+with the two actual words. Require fresh keys and the local row
+equation with lookups in the strict table prefix. For the unmarked
+case require the fixed default. For the marked case use the bounded
+name tests of Lemma~\ref{replay:names}. Require the local linear
+bound $s(E_B)\le s(B)^a$ for a fixed sufficiently large $a$.
+\item $Q$ is empty or a valid proof prefix. For each completed entry
+it contains the requested type conclusions and, where used, the
+constructor equation. Require occurrences of the literal printed
+conclusions, obtained by concatenation from the data in the row
+and the earlier lookups. The induction hypothesis refers to the
+occurrence of a formula in a proof. It never asserts the truth of
+a nonstandard formula.
+\item For $T,Q$ require the bounds with reserves of
+Lemma~\ref{replay:delete} for all unprocessed keys.
+\end{enumerate}
+Initially take both words empty. At stage $j$ either there is no
+key of that code or there is just one. In the first case do nothing.
+In the second, each required child has strictly smaller scale, hence
+smaller code, and is present. Construct the parent description. The
+root token pays a constant and the printed name arguments cover
+their own descriptions. Each formula operand occurs once. Multiplying
+the child estimates thus proves the local row bound, taking $a$ large
+enough also for the default. Append the type blocks proved above.
+Because only a fixed number of earlier descriptions or comparisons
+is used, the scale of the extension in each stream is bounded by
+$w(B)^c$ for one constant $c$, enlarged for delimiters. Apply the
+reserve lemma separately to both streams. Earlier local checks
+continue to hold because they inspect only the strict prefix and
+their own row. This is a bounded induction. The universal quantifier
+over completed keys can be restricted to words of scale $\le s(P)$,
+and the table, output, witnesses to the reserve and all their
+subwords are bounded. At $2s(P)$ every key is present.
+
+Fix the resulting table. Induct over input prefixes ending at a
+separator, including the empty prefix. Require a bounded output
+extending the certificate proof, passing the proof test through its
+last line, containing the lifts for all completed input lines and
+the caches for their implication lines whenever another line follows.
+Require the output scale to be at most the initial scale times the
+$c'$th power of the processed input scale, leaving a separate fixed
+factor for the terminal block. The test for each requested occurrence
+is a bounded lookup as above. At the next complete line choose one
+witness to its accepted justification, with no simultaneous list
+of choices. Append exactly the indicated blocks of
+Section~\ref{sec:output}. In particular the major premise of any
+modus ponens is earlier and so has a cache. Multiplication by
+$w(B)^{c'}$ suffices for this step. This induction can be carried
+out by the least failing prefix scale. Every nonempty such prefix
+has a last line, obtained by bounded search for the preceding
+separator. For the final line end with its lift and the fixed
+terminal proof. This gives
+\[
+ [Q_{\rm final}]< 2s(Q_{\rm final})
+   \le 2c''s(P)^{c'''}\le(p+2)^d
+\]
+after increasing the standard exponent. This is an argument over
+the whole model of $H$, including at nonstandard line lengths.
+
+\subsection{Positive ranks}
+For $T_i$ with $i>0$ run the same growing-witness argument with
+$C=B_i$. We give the changes since an unrestricted bounded induction
+at this point would be too strong.
+
+First, the table must support a finite family of affirmative
+properties. In addition to regularity and absence, request each
+successful sign test through level $i$ needed by a matrix.
+One may package each sign with regularity and absence and request it
+only when their conjunction holds. At a Boolean node the child
+requests are exactly the tests of Section~\ref{sharp:tests}. At a
+bounded binder require the distinct and allowed names and the
+appropriate negative child test, one level down for a positive
+request. At a recognised guard use the finite diagram with the
+same sign and level on the continuation. There are finitely many
+such diagrams since $i$ is fixed. Recognition of the guard places
+no demand for an induction-rank certificate on the inside of its
+length or shift formula. The one guard enlargement supplies its
+constructor equations. One may retain extra keys to the enlarged
+depth, using the default on any that are unmarked. Safety of using
+the default follows from the two zero ranks and the positive form
+of all these tests. The proof of the axiom block uses the positive
+certificate at $i$.
+
+Second, all tests referring to keys are scans over intervals of
+specified words. The apparently large universal condition on the
+completed set can be expressed by absence of a missing key
+\emph{inside the input}. Every key has such a source. The two-sided
+closure proved in Section~\ref{sharp:tests} applies to this scan, to
+absence of duplicates, and to validation of a proposed output.
+For a row equation use prescribed string concatenations, or bounded
+existential witnesses to the name computation. Its positive check is
+all that is required under the sharp universal over rows. Likewise
+the reserve can be witnessed by a fixed tuple of bounded words followed
+by two-sided scans for coverage. Thus existence of the partial table
+and output has a $\Sigma^b_1$ definition. More explicitly, new large
+variables here are existential, and searches for earlier lines, rows,
+cuts, digits and occurrences inside a given word use small positions.
+Given such positions a required substring has a unique code by bit
+copying. The two outcomes of a test on that code can therefore be
+expressed by the corresponding existential extractions. Guard
+comparisons use a fixed number of these operations. The name
+subinduction can use the unary index bounded by the containing word
+length, reading predecessors by shifts, scanning positions for any
+second index and quantifying only existentially over the constructed
+proof. The same applies to the second pass at each input endpoint.
+This justifies both inductions at level one, hence at all positive
+levels. The reserve and terminal estimates are unchanged.
+
+
+\subsection{The literal conclusion and the fixed point}
+\begin{proof}[Proof of Theorem~\ref{intro:main}]
+We have proved \eqref{intro:replay} in arbitrary models with $P_H$
+and the intermediate $B_i$. The corresponding arithmetic assertions
+are regular, so completeness gives Hilbert proofs. To change to
+$P_i$, use Proposition~\ref{sharp:compare} on the input. The output
+thus obtained ends in $\Box_{B_i} A$. Append an ordinary fixed proof
+of $\Box_{B_i} A\to\Box_{P_i} A$ from the same comparison and apply
+MP. Only a fixed factor in code size has been added. Use the
+comparison again on this new proof word and its actual last formula.
+This proves \eqref{intro:replay} for exactly the announced pair.
+The same reasoning allows any other implementation proved to realise
+the corresponding line test on all assignments of the models in
+question.
+
+For the remainder write $\Box$ for the selected box of $U$. The
+three derivability conditions are
+\begin{align*}
+ \mathrm{D1}&\quad U\vdash A\ \Longrightarrow\ U\vdash\Box A,\\
+ \mathrm{D2}&\quad U\vdash\Box(A\to B)\to(\Box A\to\Box B),\\
+ \mathrm{D3}&\quad U\vdash\Box A\to\Box\Box A .
+\end{align*}
+For D1 use the fixed finite proof, accepted in every model. For D2
+use Lemma~\ref{words:laws}. D3 follows by forgetting the bound and
+existentially quantifying the input.
+
+We give the diagonalisation to specify exactly how much computation
+is needed here. Let $j(a)$ prefix to the word with code $a$ the
+header of $\forall v_4(\mathrm{Num}_4(a)\to\cdot)$. On arbitrary
+numbers use the same arithmetic expression for prefixing. There is
+a bounded numerical certificate $R(a,z,t)$ verifying $z=j(a)$ with
+workspace bound $t$, complete and sound on standard arguments. The
+full digit construction is given in \eqref{parikh:cert} below.
+Take the formula $J(a,z)$
+\[
+ \exists u\big(z\le u\ \land\ (\exists t\le u\,R(a,z,t))\ \land\
+  \forall z',t\le u\,(R(a,z',t)\to z'=z)\big).
+\]
+Here $a,z,u,t,z'$ use slots $4,2,5,6,8$. For a fixed standard $a$
+a standard $u_0$ includes the correct answer and some certificate.
+All elements below a standard numeral are standard, by discreteness
+and an external induction. Bounded correctness at standard arguments
+therefore gives $J(a,j(a))$ in every model. A proposed $u<u_0$
+has only standard candidates. A proposed $u\ge u_0$ includes the
+known correct candidate. In either case $J(a,z)$ forces $z=j(a)$.
+This avoids any assumption of totality of $j$ in the model.
+
+Write
+\[
+ E=\big(\forall v_2(J(v_4,v_2)\to\Prv(v_2))\big)\to\bot,
+ \qquad G=\forall v_4(\mathrm{Num}_4(\cl E)\to E).
+\]
+Then $j(\cl E)=\cl G$ literally. Applying the fixed-input equivalence
+just proved and completeness yields
+$U\vdash G\leftrightarrow(\Box G\to\bot)$.
+By D1 and D2 on its forward direction,
+$\Box G\to\Box(\Box G\to\bot)$. A second D2 and D3 just at $G$
+give $\Box G\to\Box\bot$. Consequently $C_P\to\neg\Box G$, and
+the reverse direction of the fixed point gives $C_P\to G$. Apply
+D1 and D2 to get $\Box C_P\to\Box G$, hence
+$\Box C_P\to\Box\bot$. Contraposition gives $\sit(P)$.
+\end{proof}
+
+All these arguments also yield the usual external unprovability
+of consistency. If $U$ proved $C_P$, D1 and the internal implication
+would contradict consistency. Standard soundness and agreement of
+the test with the finite checker give consistency and exclude a proof
+of its negation. The next section explains why the order of the
+external and internal quantifiers above cannot simply be interchanged.

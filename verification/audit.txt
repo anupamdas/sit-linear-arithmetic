@@ -1,0 +1,592 @@
+SIT.IDelta0_proves_SIT_H : SIT.IDelta0Proves (SIT.SITFormula SIT.OrdinaryH.checker)
+Rank.PairScan.structural {D : Type} {R : SIT.FragBuss.Ops D} {i : ℕ} (H : R.Models i) :
+  SIT.FragBuss.DefinesTwo R (Rank.PairScan.algorithm i H) (Rank.PairScan.arithmetic i)
+Rank.PairScan.uniform_replay (i : ℕ) (A : SIT.Fm) :
+  ∃ d,
+    (SIT.FragPositive.T i).Proves (SIT.UniformB.replaySentence (Rank.PairScan.test i) A d) ∧
+      (Rank.PairScan.Functional.matrix i A d).bounded = true ∧
+        (∀ {D : Type} {R : SIT.FragBuss.Ops D},
+            R.Models i →
+              ∀ (σ : SIT.Semantics.Val D),
+                R.sat σ (SIT.FragBuss.Formula.all 3 (Rank.PairScan.Functional.matrix i A d))) ∧
+          (∀ {D : Type} {R : SIT.FragBuss.Ops D} (H : R.Models i) (σ : SIT.Semantics.Val D) (p : D),
+              Rank.PairScan.Functional.Prf H σ p A →
+                ∃ q,
+                  R.le q (SIT.FragModal.power H.ring (H.ring.addFn p (H.ring.emb 2)) d) ∧
+                    Rank.PairScan.Functional.Prf H σ q (SIT.Sharp.box (Rank.PairScan.test i) A)) ∧
+            ∀ (p : ℕ),
+              SIT.FragPositive.checkCode i p (SIT.Words.code A) = true →
+                ∃ q ≤ (p + 2) ^ d,
+                  SIT.FragPositive.checkCode i q (SIT.Words.code (SIT.Sharp.box (Rank.PairScan.test i) A)) = true
+Rank.PairScan.T_compare (i : ℕ) :
+  (SIT.FragPositive.T i).Proves
+    (SIT.Form.all 3 (SIT.Form.all 2 (SIT.Form.iff (Rank.PairScan.test i).check (Rank.PairScan.previous i).check)))
+Rank.PairScan.T_sit (i : ℕ) :
+  (SIT.FragPositive.T i).Proves
+    (SIT.Form.imp (SIT.Sharp.Con (Rank.PairScan.test i))
+      (SIT.Form.neg (SIT.Sharp.box (Rank.PairScan.test i) (SIT.Sharp.Con (Rank.PairScan.test i)))))
+Rank.PairScan.fixed_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind)
+Rank.PairScan.test_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) Rank.PairScan.sameChecks ∧ ¬Blocks.Proves Blocks.S Rank.PairScan.sameChecks
+Rank.Face.whole_counter :
+  ∃ D,
+    ∃ (_ : Nonempty D),
+      ∃ M,
+        Blocks.RelModels M ∧
+          M.Valid (Blocks.Parser.Flat.consistency Blocks.Parser.Theory.pind) ∧
+            M.Valid
+              (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind
+                (Blocks.Parser.Flat.consistency Blocks.Parser.Theory.pind))
+Rank.Face.flat_not_d2 {a : SIT.Fm} (n : a ≠ SIT.Form.bot) :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Form.imp (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind (SIT.Form.imp a SIT.Form.bot))
+        (SIT.Form.imp (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind a)
+          (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind SIT.Form.bot)))
+Rank.PairScan.lower_with_d3 {Γ : List SIT.Fm} (ok : ∀ a ∈ Γ, Rank.PairScan.Extra a) :
+  ¬∃ p, SIT.Replay.Derivation Blocks.S Γ (p ++ [Blocks.Parser.Flat.goal Blocks.Parser.Theory.pind])
+Rank.Whole.flat_to_segmented_check :
+  Blocks.Proves Blocks.S
+    (SIT.Form.all 3
+      (SIT.Form.all 2
+        (SIT.Form.imp (Blocks.Parser.Flat.printed Blocks.Parser.Theory.pind).check
+          (Blocks.Parser.printed Blocks.Parser.Theory.pind).check)))
+Rank.Whole.segmented_not_flat :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Form.imp (Blocks.Parser.box Blocks.Parser.Theory.pind SIT.Form.bot)
+        (Blocks.Parser.Flat.box Blocks.Parser.Theory.pind SIT.Form.bot))
+Rank.Segmented.fixed_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.Parser.goal Blocks.Parser.Theory.pind) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.Parser.goal Blocks.Parser.Theory.pind)
+Rank.Segmented.d3_separation (i : ℕ) :
+  Blocks.Proves (Blocks.T i) (Blocks.d3 Rank.Segmented.D Rank.Segmented.C) ∧
+    ¬Blocks.Proves Blocks.S (Blocks.d3 Rank.Segmented.D Rank.Segmented.C)
+Rank.Segmented.traces (Γ : SIT.Fm → Prop) :
+  (∃ X, ∃ (_ : Nonempty X), ∃ M, Blocks.RelModels M ∧ Blocks.IsTrace M Rank.Segmented.D Γ) ↔ Blocks.Closed Γ
+Rank.Segmented.imp_iff (a b : SIT.Fm) :
+  Blocks.Proves Blocks.S (SIT.Form.imp (Rank.Segmented.D a) (Rank.Segmented.D b)) ↔ Rank.Segmented.available [a] b
+Rank.Joint.traces (X Y : SIT.Fm → Prop) :
+  (∃ Z,
+      ∃ (_ : Nonempty Z),
+        ∃ M, Blocks.RelModels M ∧ Blocks.IsTrace M Rank.Joint.F X ∧ Blocks.IsTrace M Rank.Segmented.D Y) ↔
+    Rank.Joint.Admissible X Y
+Rank.Joint.boolean_iff (t : Rank.Joint.Test) :
+  Blocks.Proves Blocks.S t.sentence ↔ ∀ (X Y : SIT.Fm → Prop), Rank.Joint.Admissible X Y → Rank.Joint.Test.holds X Y t
+Rank.Joint.common_countermodel :
+  ∃ Z,
+    ∃ (_ : Nonempty Z), ∃ M, Blocks.RelModels M ∧ Rank.Joint.Fails M Rank.Joint.F ∧ Rank.Joint.Fails M Rank.Segmented.D
+Rank.Joint.incomparable_safe :
+  ¬Blocks.Proves Blocks.S
+        ((Blocks.Con Rank.Segmented.D).imp ((Blocks.sit Rank.Joint.F).imp (Blocks.sit Rank.Segmented.D))) ∧
+    ¬Blocks.Proves Blocks.S
+        ((Blocks.Con Rank.Segmented.D).imp ((Blocks.sit Rank.Segmented.D).imp (Blocks.sit Rank.Joint.F)))
+Rank.Joint.consistency_strict :
+  Blocks.Proves Blocks.S ((Blocks.Con Rank.Segmented.D).imp (Blocks.Con Rank.Joint.F)) ∧
+    ¬Blocks.Proves Blocks.S ((Blocks.Con Rank.Joint.F).imp (Blocks.Con Rank.Segmented.D))
+Rank.Joint.four_outcomes (u v : Bool) :
+  ∃ Z,
+    ∃ (_ : Nonempty Z),
+      ∃ M,
+        Blocks.RelModels M ∧
+          Rank.Joint.Safe M ∧
+            M.Valid (Rank.Joint.polarity u (Blocks.sit Rank.Joint.F)) ∧
+              M.Valid (Rank.Joint.polarity v (Blocks.sit Rank.Segmented.D))
+SIT.Modal.uniform (a : SIT.Modal.Form) : SIT.Modal.L a ↔ Blocks.Proves Blocks.S (SIT.Modal.star a)
+SIT.Modal.joint_logic (a : SIT.Modal.Form) : SIT.Modal.PL a ↔ SIT.Modal.L a
+SIT.Modal.flat_logic (a : SIT.Modal.Mono) : SIT.Modal.PL (SIT.Modal.embed SIT.Modal.Op.flat a) ↔ SIT.Modal.N a
+SIT.Modal.segmented_logic (a : SIT.Modal.Mono) : SIT.Modal.PL (SIT.Modal.embed SIT.Modal.Op.seg a) ↔ SIT.Modal.K a
+SIT.Modal.simultaneous (a b : SIT.Modal.Mono) :
+  (SIT.Modal.N a ↔ Blocks.Proves Blocks.S (SIT.Modal.star (SIT.Modal.embed SIT.Modal.Op.flat a))) ∧
+    (SIT.Modal.K b ↔ Blocks.Proves Blocks.S (SIT.Modal.star (SIT.Modal.embed SIT.Modal.Op.seg b)))
+SIT.Modal.global_realisation (w : SIT.Modal.World) :
+  ∃ Z,
+    ∃ (_ : Nonempty Z),
+      ∃ M,
+        Blocks.RelModels M ∧
+          (∀ (i : ℕ), M.Valid (SIT.Modal.delta i)) ∧
+            ∀ (a : SIT.Modal.Form) (σ : SIT.Semantics.Val Z), M.sat σ (SIT.Modal.star a) ↔ w.has a
+SIT.Parikh.parikh {C : SIT.Parikh.Theory} {P : SIT.Parikh.Relation} (c : SIT.Parikh.Stable fun {D} => C)
+  (h : SIT.Parikh.Transfers fun {D} => P) (t : SIT.Parikh.Total (fun {D} => C) fun {D} => P) :
+  ∃ d, SIT.Parikh.Bounded (fun {D} => C) (fun {D} => P) d
+SIT.Parikh.H_local_derivation (A : SIT.Fm)
+  (h :
+    SIT.Provable SIT.Arithmetic.base
+      (SIT.Form.imp (SIT.OrdinaryH.theory.box A) (SIT.OrdinaryH.theory.box (SIT.OrdinaryH.theory.box A)))) :
+  ∃ d, SIT.Provable SIT.Arithmetic.base (SIT.UniformB.replaySentence SIT.OrdinaryH.checker A d)
+SIT.Parikh.T_local_d3_bound (i : ℕ) (A : SIT.Fm)
+  (h :
+    (SIT.FragPositive.T i).Proves
+      (SIT.Form.imp (Blocks.B (Rank.PairScan.test i) A)
+        (Blocks.B (Rank.PairScan.test i) (Blocks.B (Rank.PairScan.test i) A)))) :
+  ∃ d, (SIT.FragPositive.T i).Proves (SIT.UniformB.replaySentence (Rank.PairScan.test i) A d)
+SIT.Parikh.linear_bits {p q d : ℕ} (h : q ≤ (p + 2) ^ d) :
+  SIT.FragBuss.standard.len q ≤ (SIT.FragBuss.standard.len p + 2) * d + 1
+SIT.Parikh.quote_length (a : ℕ) : SIT.Form.len (SIT.Numeral.num 2 a) = 23 * a + 14
+SIT.Parikh.H_no_total (G : SIT.Fm) (f : SIT.Functional.Formula) (j : ℕ) (g : SIT.Parikh.SigmaH f)
+  (rep :
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete → R.Induction → SIT.Parikh.AtGraph R.graphs G fun a b => R.sat (SIT.Parikh.slots j a b) f)
+  (sound :
+    ∀ (n b : ℕ),
+      SIT.FragBuss.standard.sat (SIT.Parikh.slots j (SIT.Words.code (SIT.Parikh.kLine n)) b) f →
+        b = SIT.Words.code (SIT.OrdinaryH.theory.box (SIT.Parikh.kLine n))) :
+  ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker G)
+SIT.Parikh.H_obstruction (f : SIT.Functional.Formula) (j : ℕ) (g : SIT.Parikh.SigmaH f)
+  (sound :
+    ∀ (n b : ℕ),
+      SIT.FragBuss.standard.sat (SIT.Parikh.slots j (SIT.Words.code (SIT.Parikh.kLine n)) b) f →
+        b = SIT.Words.code (SIT.OrdinaryH.theory.box (SIT.Parikh.kLine n))) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ {D : Type} (R : SIT.Functional.Ops D),
+          R.Discrete → SIT.Parikh.AtGraph R.graphs G fun a b => R.sat (SIT.Parikh.slots j a b) f) ∧
+        ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker G)
+SIT.Parikh.T_obstruction (i : ℕ) (f : SIT.FragBuss.Formula) (j : ℕ) (g : SIT.Parikh.Sigma f)
+  (sound : SIT.Parikh.NamesBox (Rank.PairScan.test i) f j) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ (k : ℕ), SIT.Parikh.Represents (fun {D} => SIT.Parikh.successor k) G f j) ∧
+        ¬(SIT.FragPositive.T i).Proves (SIT.Parikh.totalSentence (Rank.PairScan.test i) G)
+SIT.Parikh.S_obstruction {P : SIT.FragBuss.Formula} {t : SIT.Graph.Test} (e : Blocks.Calibrated P Blocks.S)
+  (h : P.bounded = true) (u : Blocks.Reads P t.check) (f : SIT.FragBuss.Formula) (j : ℕ) (g : SIT.Parikh.Sigma f)
+  (sound : SIT.Parikh.NamesBox t f j) :
+  ∃ G,
+    SIT.Parikh.GraphShape G ∧
+      (∀ (k : ℕ), SIT.Parikh.Represents (fun {D} => SIT.Parikh.successor k) G f j) ∧
+        ¬Blocks.Proves Blocks.S (SIT.Parikh.totalSentence t G) ∧
+          ∀ (i : ℕ), ¬(SIT.FragPositive.T i).Proves (SIT.Parikh.totalSentence t G)
+SIT.Parikh.BoxGraph.standard_graph (s : SIT.Graph.Test) (a b : ℕ) :
+  SIT.FragBuss.standard.sat (SIT.Parikh.slots 4 a b) (SIT.Parikh.BoxGraph.graph s) ↔
+    b = SIT.Words.code (SIT.Parikh.BoxGraph.boxed s a)
+SIT.Parikh.BoxGraph.H_actual :
+  ¬SIT.Provable SIT.Arithmetic.base (SIT.Parikh.totalSentence SIT.OrdinaryH.checker SIT.Parikh.BoxGraph.H_code)
+SIT.Parikh.BoxGraph.T_actual (i : ℕ) :
+  ¬(SIT.FragPositive.T i).Proves
+      (SIT.Parikh.totalSentence (Rank.PairScan.test i) (SIT.Parikh.BoxGraph.MSP_code (Rank.PairScan.test i)))
+SIT.Parikh.BoxGraph.D_actual :
+  ¬Blocks.Proves Blocks.S
+      (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+        (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Parikh.H_sigma1_bounding {A B : SIT.Functional.Formula} (h : A.bounded = true) (g : SIT.Parikh.SigmaH B)
+  (e :
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete →
+        R.Induction → ∀ (x y : D), ∃ v w, R.sat (SIT.Parikh.four x y v w) A → R.sat (SIT.Parikh.four x y v w) B) :
+  ∃ d,
+    ∀ {D : Type} (R : SIT.Functional.Ops D),
+      R.Discrete →
+        R.Induction →
+          ∀ (x y : D),
+            ∃ v w,
+              R.le v (SIT.Parikh.quota R (R.add x y) d) ∧
+                R.le w (SIT.Parikh.quota R (R.add x y) d) ∧
+                  (R.sat (SIT.Parikh.four x y v w) A → R.sat (SIT.Parikh.four x y v w) B)
+SIT.Parikh.graph_only_obstruction {C : SIT.Parikh.Theory} (c : SIT.Parikh.Stable fun {D} => C)
+  (m : C SIT.FragBuss.standard) (t : SIT.Graph.Test) {P G : SIT.FragBuss.Formula} {k j : ℕ} (h : P.bounded = true)
+  (g : SIT.Parikh.Sigma G)
+  (cert :
+    ∀ (n : ℕ),
+      SIT.Parikh.reads SIT.FragBuss.standard P k (SIT.Words.proofCode [SIT.Parikh.kLine n])
+        (SIT.Words.code (SIT.Parikh.kLine n)))
+  (sound : SIT.Parikh.NamesBox t G j) :
+  ¬∀ {D : Type} (R : SIT.FragBuss.Ops D),
+      C R → ∀ (p x : D), SIT.Parikh.reads R P k p x → ∃ b, SIT.Parikh.reads R G j x b
+SIT.Parikh.BoxGraph.H_independent :
+  SIT.Parikh.BoxGraph.Independent (SIT.Provable SIT.Arithmetic.base)
+    (SIT.Parikh.totalSentence SIT.OrdinaryH.checker SIT.Parikh.BoxGraph.H_code)
+SIT.Parikh.BoxGraph.T_independent (i : ℕ) :
+  SIT.Parikh.BoxGraph.Independent (SIT.FragPositive.T i).Proves
+    (SIT.Parikh.totalSentence (Rank.PairScan.test i) (SIT.Parikh.BoxGraph.MSP_code (Rank.PairScan.test i)))
+SIT.Parikh.BoxGraph.D_independent :
+  SIT.Parikh.BoxGraph.Independent (Blocks.Proves Blocks.S)
+    (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+      (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Parikh.BoxGraph.T_D_independent (i : ℕ) :
+  SIT.Parikh.BoxGraph.Independent (SIT.FragPositive.T i).Proves
+    (SIT.Parikh.totalSentence SIT.Parikh.BoxGraph.segmented
+      (SIT.Parikh.BoxGraph.MSP_code SIT.Parikh.BoxGraph.segmented))
+SIT.Presentation.h_provable_iff {a : SIT.Fm} (hw : SIT.Form.WF a) :
+  SIT.Provable SIT.Arithmetic.base a ↔
+    ∀ {X : Type} (R : SIT.Functional.Ops X),
+      R.Discrete → R.Induction → ∀ (σ : SIT.Semantics.Val X), R.sat σ (SIT.Functional.translate a)
+SIT.Presentation.h_functional (a : SIT.Functional.Formula) :
+  ∃ b,
+    SIT.Form.WF b ∧
+      (SIT.Provable SIT.Arithmetic.base b ↔
+        ∀ {D : Type} (R : SIT.Functional.Ops D), R.Discrete → R.Induction → ∀ (σ : SIT.Semantics.Val D), R.sat σ a)
+SIT.Presentation.MSP.functional (a : SIT.FragBuss.Formula) :
+  ∃ b,
+    SIT.Form.WF b ∧
+      (Blocks.Proves Blocks.S b ↔
+          ∀ {D : Type} (R : SIT.FragBuss.Ops D),
+            R.Basic →
+              Blocks.PInduction R →
+                SIT.FragPresentation.Means R SIT.FragLengthGraph.lengthF → ∀ (σ : SIT.Semantics.Val D), R.sat σ a) ∧
+        ∀ (i : ℕ),
+          Blocks.Proves (Blocks.T i) b ↔
+            ∀ {D : Type} (R : SIT.FragBuss.Ops D), R.Models i → ∀ (σ : SIT.Semantics.Val D), R.sat σ a
+SIT.Presentation.s_exact {a : SIT.Fm} (hw : SIT.Form.WF a) :
+  Blocks.Proves Blocks.S a ↔
+    ∀ {D : Type} (R : SIT.FragBuss.Ops D),
+      R.Basic →
+        Blocks.PInduction R →
+          (∀ (σ : SIT.Semantics.Val D), R.sat σ (SIT.FragBuss.translate SIT.Presentation.totalLength)) →
+            ∀ (σ : SIT.Semantics.Val D), R.sat σ (SIT.FragBuss.translate a)
+SIT.Presentation.strict_comparison :
+  Blocks.Proves Blocks.S SIT.Presentation.totalLength ∧
+    ∃ D R,
+      R.Basic ∧
+        Blocks.PInduction R ∧
+          ∀ (σ : SIT.Semantics.Val D), ¬R.sat σ (SIT.FragBuss.translate SIT.Presentation.totalLength)
+Passed SIT.Parikh.BoxGraph.H_independent with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Parikh.BoxGraph.H_true, SIT.Parikh.BoxGraph.H_actual]
+Passed SIT.Parikh.BoxGraph.T_D_independent with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.BoxGraph.D_true, SIT.Parikh.BoxGraph.T_segmented]
+Passed SIT.Parikh.BoxGraph.H_actual with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Parikh.BoxGraph.standard_graph, SIT.Parikh.H_no_total, SIT.Parikh.parikh]
+Passed SIT.Parikh.BoxGraph.T_segmented with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.T_on_S_no_total,
+ SIT.Parikh.BoxGraph.MSP_means,
+ SIT.Parikh.BoxGraph.literal_MSP]
+Passed SIT.Modal.joint_logic with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.realise,
+ SIT.Modal.canonical,
+ SIT.Modal.truth_lemma,
+ SIT.Modal.star_injective,
+ SIT.Modal.delta_unprovable,
+ SIT.Modal.nextY,
+ Rank.Joint.traces,
+ Rank.Face.distinguish]
+Passed SIT.Modal.global_realisation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.realise, Blocks.Compact.compactness]
+Passed SIT.Modal.simultaneous with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Modal.uniform, SIT.Modal.downFlat, SIT.Modal.downSeg]
+Passed SIT.Presentation.h_provable_iff with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Presentation.induction_iff,
+ SIT.Presentation.interval_matrix,
+ SIT.Presentation.matrix_sat]
+Passed SIT.Presentation.strict_comparison with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [SIT.Presentation.counterexample,
+ SIT.Presentation.means_iff_total,
+ SIT.Presentation.sound_length,
+ Rank.Face.no_large_field]
+Passed SIT.Presentation.s_exact with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Presentation.MSP.s_iff, SIT.Presentation.means_iff_total]
+Passed SIT.Parikh.H_local_derivation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.parikh,
+ SIT.Parikh.local_bounding,
+ SIT.Presentation.h_provable_iff]
+Passed SIT.Parikh.T_local_d3_bound with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.parikh, SIT.Parikh.local_bounding]
+Passed SIT.Parikh.H_obstruction with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.H_graph,
+ SIT.Parikh.H_no_total,
+ SIT.Parikh.unary_gap,
+ SIT.Parikh.quote_length,
+ SIT.Parikh.parikh]
+Passed SIT.Parikh.S_obstruction with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.Parikh.MSP_graph, SIT.Parikh.unary_obstruction, SIT.Parikh.parikh]
+Passed SIT.IDelta0_proves_SIT_H with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [SIT.OrdinaryH.sit, SIT.OrdinaryH.polynomial]
+Passed Rank.PairScan.T_sit with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.PairScan.test,
+ Rank.PairScan.Zero.rep,
+ Rank.PairScan.posRep,
+ Rank.PairScan.Positive.representsDirect,
+ Rank.PairScan.Positive.forms_def,
+ Rank.PairScan.Positive.invariant,
+ Rank.PairScan.census,
+ Rank.PairScan.read,
+ Rank.PairScan.value_def,
+ Rank.PairScan.value_bounds,
+ Rank.PairScan.value_iff,
+ Rank.PairScan.make_tape,
+ Rank.PairScan.make_answer,
+ Rank.PairScan.totals,
+ SIT.Sharp.bitRec,
+ SIT.Sharp.Ordinary.invariant,
+ SIT.Sharp.Replay.supply,
+ SIT.FragPositive.T,
+ Rank.PairScan.Positive.polynomial]
+Passed Rank.PairScan.fixed_separation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Whole.T_on_S,
+ Rank.Face.whole_lower,
+ Rank.Face.whole_counter,
+ Rank.Print.witness,
+ Rank.Print.shortest,
+ Rank.Face.supply,
+ Rank.Face.flat_necessary,
+ Rank.Face.whole_export,
+ SIT.Sharp.Recast.Direct.ambient]
+Passed Rank.Segmented.fixed_separation with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Print.T_on_S,
+ Rank.Face.s_negative,
+ Rank.Segmented.obstruction,
+ Rank.Gap.Check.ObstructionReady.supply,
+ Rank.Face.supply,
+ Rank.Gap.Check.stock,
+ Rank.Gap.Check.standard_spec,
+ Rank.Gap.Check.specCertified,
+ Rank.Gap.Check.accepts_spec,
+ Rank.Gap.Check.label_words,
+ Rank.Gap.Check.win,
+ Rank.Gap.Check.Diagonal.refute,
+ Rank.Gap.Check.finite_challenges,
+ Rank.Ultra.clean,
+ Rank.Gap.Check.catalog,
+ Rank.Gap.Check.prepare,
+ Rank.Gap.Check.no_short_from,
+ Rank.Print.slice,
+ Rank.Warp.Trim.prune,
+ Rank.Face.short_tail]
+Passed Rank.Joint.traces with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Joint.twin,
+ Rank.Joint.simultaneous,
+ Rank.Joint.extend,
+ Rank.Whole.flat_to_segmented,
+ Rank.Face.flat_modest,
+ Rank.Face.Landscape.admit_flat,
+ Rank.Print.from_nil,
+ Rank.Engine.laws,
+ Rank.Gap.Check.win,
+ Rank.Gap.Check.no_short_from,
+ Rank.Face.short_tail]
+Passed Rank.Joint.incomparable_safe with [propext,
+ Quot.sound,
+ Classical.choice]. Verified dependencies [Rank.Joint.flat_only,
+ Rank.Joint.segmented_only,
+ Rank.Face.distinguish,
+ Rank.Joint.realize]
+Passed Rank.PairScan.test_separation with [Classical.choice,
+ propext,
+ Quot.sound]. Verified dependencies [Rank.Face.distinguish, Rank.PairScan.T_compare_pind]
+Combined audit of 184 targets passed with [propext, Quot.sound, Classical.choice]
+Verified [SIT.Modal.soundness,
+ SIT.Modal.extend,
+ SIT.Modal.every,
+ SIT.Modal.canonical,
+ SIT.Modal.witness_sentences,
+ SIT.Modal.arithmetic,
+ SIT.Modal.different,
+ SIT.Modal.recoverBox,
+ SIT.Modal.noTheta,
+ SIT.Modal.noDelta,
+ SIT.Modal.star_injective,
+ SIT.Modal.theta_unprovable,
+ SIT.Modal.delta_unprovable,
+ SIT.Modal.truth_lemma,
+ SIT.Modal.build,
+ SIT.Modal.nextY,
+ SIT.Modal.reflect_next,
+ SIT.Modal.realise,
+ SIT.Modal.uniform,
+ SIT.Modal.joint_logic,
+ SIT.Modal.flat_logic,
+ SIT.Modal.segmented_logic,
+ SIT.Modal.simultaneous,
+ SIT.Modal.global_realisation,
+ SIT.Presentation.matrix_sat,
+ SIT.Presentation.interval_matrix,
+ SIT.Presentation.induction_iff,
+ SIT.Presentation.h_expansion,
+ SIT.Presentation.h_provable_iff,
+ SIT.Presentation.h_functional,
+ SIT.Presentation.MSP.s_iff,
+ SIT.Presentation.MSP.t_iff,
+ SIT.Presentation.MSP.functional,
+ SIT.Presentation.sound_length,
+ SIT.Presentation.means_iff_total,
+ SIT.Presentation.total_iff_rel,
+ SIT.Presentation.counterexample,
+ SIT.Presentation.pind_separation,
+ SIT.Presentation.s_exact,
+ SIT.Presentation.strict_comparison,
+ SIT.Parikh.parikh,
+ SIT.Parikh.successor_stable,
+ SIT.Parikh.polynomial_stable,
+ SIT.Parikh.full_stable,
+ SIT.Parikh.local_bounding,
+ SIT.Parikh.total_bounding,
+ SIT.Parikh.quote_length,
+ SIT.Parikh.unary_gap,
+ SIT.Parikh.linear_bits,
+ SIT.Parikh.unary_obstruction,
+ SIT.Parikh.H_local_d3_bound,
+ SIT.Parikh.H_local_derivation,
+ SIT.Parikh.H_no_uniform,
+ SIT.Parikh.H_no_total,
+ SIT.Parikh.H_graph,
+ SIT.Parikh.H_obstruction,
+ SIT.Parikh.T_local_d3_bound,
+ SIT.Parikh.T_no_uniform,
+ SIT.Parikh.T_no_total,
+ SIT.Parikh.T_obstruction,
+ SIT.Parikh.S_obstruction,
+ SIT.Parikh.F_no_total,
+ SIT.Parikh.D_no_total,
+ SIT.Parikh.T_on_S_no_total,
+ SIT.Parikh.BoxGraph.sigma,
+ SIT.Parikh.BoxGraph.standard_graph,
+ SIT.Parikh.BoxGraph.literal_graph,
+ SIT.Parikh.BoxGraph.literal_MSP,
+ SIT.Parikh.MSP_compilation,
+ SIT.Parikh.BoxGraph.H_standard,
+ SIT.Parikh.BoxGraph.MSP_standard,
+ SIT.Parikh.BoxGraph.H_actual,
+ SIT.Parikh.BoxGraph.T_actual,
+ SIT.Parikh.BoxGraph.F_actual,
+ SIT.Parikh.BoxGraph.D_actual,
+ SIT.Parikh.BoxGraph.T_flat,
+ SIT.Parikh.BoxGraph.T_segmented,
+ SIT.Parikh.BoxGraph.H_true,
+ SIT.Parikh.BoxGraph.T_true,
+ SIT.Parikh.BoxGraph.F_true,
+ SIT.Parikh.BoxGraph.D_true,
+ SIT.Parikh.BoxGraph.H_independent,
+ SIT.Parikh.BoxGraph.T_independent,
+ SIT.Parikh.BoxGraph.F_independent,
+ SIT.Parikh.BoxGraph.D_independent,
+ SIT.Parikh.BoxGraph.T_F_independent,
+ SIT.Parikh.BoxGraph.T_D_independent,
+ SIT.Parikh.sigma1_bounding,
+ SIT.Parikh.H_sigma1_bounding,
+ SIT.Parikh.graph_only_obstruction,
+ SIT.OrdinaryH.functional,
+ SIT.OrdinaryH.check_iff,
+ SIT.OrdinaryH.fixed_point,
+ SIT.OrdinaryH.arbitrary_words,
+ SIT.OrdinaryH.uniform_sit,
+ SIT.OrdinaryH.checked,
+ SIT.OrdinaryH.consistency_unprovable,
+ SIT.Sharp.php,
+ SIT.Sharp.compressedCount,
+ Rank.Segmented.traces,
+ Rank.Segmented.fixed_separation,
+ Rank.Segmented.d3_separation,
+ Rank.Segmented.countermodel,
+ Rank.Segmented.negative,
+ Rank.Segmented.S_sit_independent,
+ Rank.Segmented.S_con_independent,
+ Rank.Segmented.S_d3_independent,
+ Rank.Segmented.boolean_iff,
+ Rank.Segmented.imp_iff,
+ Rank.Segmented.d3_iff,
+ Rank.Segmented.con_no_box,
+ Rank.Whole.flat_to_segmented_check,
+ Rank.Whole.flat_to_segmented,
+ Rank.Whole.segmented_not_flat_check,
+ Rank.Whole.segmented_not_flat,
+ Rank.Joint.traces,
+ Rank.Joint.flat_traces,
+ Rank.Joint.boolean_iff,
+ Rank.Joint.flat_imp_flat,
+ Rank.Joint.segmented_imp_flat,
+ Rank.Joint.flat_imp_segmented,
+ Rank.Joint.flat_d3_iff,
+ Rank.Joint.flat_gen_iff,
+ Rank.Joint.common_countermodel,
+ Rank.Joint.flat_d3_independent,
+ Rank.Joint.flat_only,
+ Rank.Joint.segmented_only,
+ Rank.Joint.incomparable,
+ Rank.Joint.incomparable_safe,
+ Rank.Joint.consistency_strict,
+ Rank.Joint.four_outcomes,
+ Rank.Engine.d2,
+ Rank.Engine.generalization,
+ Rank.Print.T_on_S_d3,
+ Rank.PairScan.trace_with_d3,
+ Rank.PairScan.lower_with_d3,
+ SIT.OrdinaryH.polynomial,
+ SIT.OrdinaryH.d3,
+ SIT.OrdinaryH.bounded_functional,
+ Rank.PairScan.make_tape,
+ Rank.PairScan.totals,
+ Rank.PairScan.make_answer,
+ Rank.PairScan.value_iff,
+ Rank.PairScan.value_def,
+ Rank.PairScan.count_eq,
+ Rank.PairScan.bounded,
+ Rank.PairScan.structural,
+ Rank.PairScan.relational,
+ Rank.PairScan.agree,
+ Rank.PairScan.standard_codes,
+ Rank.PairScan.implements,
+ Rank.PairScan.transfer,
+ Rank.PairScan.T_replay,
+ Rank.PairScan.T_d1,
+ Rank.PairScan.T_d2,
+ Rank.PairScan.T_d3,
+ Rank.PairScan.T_sit,
+ Rank.PairScan.T_checked,
+ Rank.PairScan.T_compare,
+ Rank.PairScan.uniform_replay,
+ Rank.PairScan.functional_sit,
+ Rank.PairScan.T_compare_whole,
+ Rank.PairScan.T_compare_segmented,
+ Rank.PairScan.T_compare_pind,
+ Rank.PairScan.different_model,
+ Rank.PairScan.fixed_separation,
+ Rank.PairScan.test_separation,
+ Rank.Whole.T_sit,
+ Rank.Positive.T_sit,
+ Rank.Whole.T_on_S,
+ Rank.Whole.T_on_S_d3,
+ Rank.Print.T_on_S,
+ Rank.Whole.calibrated,
+ Rank.Whole.d1,
+ Rank.Face.whole_lower,
+ Rank.Face.whole_counter,
+ Rank.Face.flat_trace,
+ Rank.Face.flat_not_d2,
+ Rank.Face.distinguish,
+ Rank.Engine.laws,
+ Rank.PairScan.S_sit_independent,
+ Rank.PairScan.S_con_independent,
+ Rank.PairScan.S_comparison_independent,
+ Rank.PairScan.T_con_independent]
+'Rank.PairScan.T_sit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.uniform_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.fixed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.PairScan.test_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Segmented.fixed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Segmented.d3_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.boolean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.common_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.incomparable_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank.Joint.four_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.H_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.T_D_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.H_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.BoxGraph.T_segmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.joint_logic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.global_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Modal.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.h_provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.strict_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Presentation.s_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.H_local_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.T_local_d3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.H_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIT.Parikh.S_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

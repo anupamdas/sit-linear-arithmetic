@@ -1,0 +1,39 @@
+import Delivery
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+/- Check every theorem constant defined by a local module in Delivery's imports,
+   reject safe local axioms and allow only the named axioms in the joint
+   dependencies. Standalone compiler-generated unsafe declarations do not
+   belong to the proof dependencies. This is a diagnostic only. -/
+open Lean
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let roots := ["SIT","Blocks","Bridge","Rank","Pair","Modal","Bound","Equiv","Delivery"]
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut modules := 0
+  let mut count := 0
+  let mut thms := #[]
+  for m in env.header.moduleNames, data in env.header.moduleData do
+    if roots.contains m.getRoot.toString then
+      modules := modules + 1
+      for c in data.constants do
+        match c with
+        | .axiomInfo a =>
+          count := count + 1
+          unless a.isUnsafe do throwError "Local safe axiom {a.name}"
+        | .thmInfo t => thms := thms.push t.name
+        | _ => pure ()
+  unless modules == 1536 do throwError "Wrong number of local modules {modules}"
+  let (_, deps) := ((thms.forM CollectAxioms.collect).run env).run {}
+  for n in deps.axioms do
+    unless allowed.contains n do throwError "Unexpected axiom {n}"
+  for m in env.header.moduleNames, data in env.header.moduleData do
+    if roots.contains m.getRoot.toString then
+      for c in data.constants do
+        if let .axiomInfo a := c then
+          if deps.visited.contains a.name then throwError "Local axiom dependency {a.name}"
+  logInfo m!"Local modules including Delivery: {modules}. No safe local axioms. Unsafe compiler records (axiomInfo): {count}."
+  logInfo m!"Theorem constants including auxiliary theorems: {thms.size}. Joint axiom dependencies: {deps.axioms}"

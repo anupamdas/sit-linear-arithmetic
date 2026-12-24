@@ -1,0 +1,11 @@
+/.lake/
+/run/
+__pycache__/
+/Article/*.aux
+/Article/*.log
+/Article/*.blg
+/Article/*.out
+/Article/*.toc
+/Article/*.fls
+/Article/*.fdb_latexmk
+/Article/*.synctex.gz

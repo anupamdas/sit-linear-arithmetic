@@ -1,0 +1,263 @@
+\section{Coding and structural recognition over \texorpdfstring{$\I$}{I Delta 0}}\label{words:sec}
+
+\subsection{Words and quotation}
+Number the following tokens from zero in the displayed order.
+\[
+ \mathsf{tick},\ \mathsf v,\ =,\ Z,\ \mathrm{Succ},\
+ {+},\ {\cdot},\ {\le},\ {\to},\ \neg,\ {\leftrightarrow},\
+ \forall,\ \bd,\ \# .
+\]
+Write $v_j$ as $j$ ticks followed by $\mathsf v$. Use prefix order
+with the operand order of the displayed formulas, binder names first.
+The code of a token word with digits $d_j$ is
+\[
+ [w]=16^{\ell(w)}+\sum_{j<\ell(w)}d_j16^j,\qquad
+ |[w]|=4\ell(w)+1,\qquad \cl A=[\text{word of }A].
+\]
+Thus $v_0=v_0$ has code $4370$. Every line, including the last, is
+followed by $\#$. No justifications are printed. Reject a missing
+sentinel, illegal digit, nonformula line, missing final separator,
+empty proof or disagreement with the requested last formula.
+
+Fix a relational test $t$ with proof and formula slots $3,2$. Set
+$\Prv_t(v_2)=\exists v_3\,t$. In an arbitrary slot $u\ne v_2$ use
+$\forall v_2(v_2=u\to\Prv_t(v_2))$.
+The literal numerals, with $x=v_0$, $y=v_1$, are
+\begin{align*}
+ N_0&=Z(x),&
+ N_{j+1}&=\exists y\big((\exists x(N_j\land\mathrm{Succ}(x,y)))\land x=y\big),\\
+ \mathrm{Num}_0(j)&=N_j,&
+ \mathrm{Num}_k(j)&=\exists x(N_j\land x=v_k)\quad(k\ne0).
+\end{align*}
+They name the standard numerals in every model by external induction.
+We always use
+\begin{equation}\label{words:box}
+ \Box_t A=\forall v_2\big(\mathrm{Num}_2(\cl A)\to\exists v_3\,t\big).
+\end{equation}
+This fixes the syntax even when equivalent tests are being compared.
+
+\subsection{Available radix places}
+Work in an arbitrary model of $\I$. Call a positive element a binary
+place if its only odd divisor is $1$. A radix place is a binary place
+congruent to $1$ modulo $15$. All these tests are bounded. A word
+is a pair $(s,u)$ with $s$ a radix place and $0\le u<s$, and has code
+$s+u$. Write $s(X)$ for the scale of $X$. Set
+\[
+ (s,u)(t,v)=(st,u+sv).
+\]
+Use $(1,0)$ for the empty word. A single cell is of scale $16$.
+At this stage a word is an array of nibbles, with alphabet constraints
+imposed separately.
+
+\begin{lemma}\label{words:scale}
+This gives unambiguous decoding, cancellation, and unique cuts at any
+smaller radix place. Quantification over prefixes, positions and
+contiguous intervals of a given word is bounded. Assertions given by
+bounded tests can be proved by induction over such prefixes.
+\end{lemma}
+\begin{proof}
+Division with remainder by a positive element follows by bounded
+induction on the dividend, incrementing the remainder or resetting
+it. Each binary place above $1$ halves to a binary place. Conversely
+doubling preserves the property since in an equality $2x=du$ with $d$
+odd, $u$ must be even. Smaller binary places divide larger ones with
+binary quotient by simultaneous halving, using strong bounded induction
+up to a fixed upper bound. Products are binary by halving one factor.
+These arguments only quantify over divisors and quotients bounded by
+the numbers being tested. Iterating four individual halvings shows
+that a radix place above $1$ is divisible by $16$ with radix quotient.
+Indeed the intermediate residues modulo $15$ are $8,4,2,1$. Products
+and ordered quotients of radix places again have residue $1$. Thus
+distinct scales differ by a factor at least $16$, proving unique
+decoding. Divide $u$ by the prescribed prefix scale to get the two
+payloads. Uniqueness proves cancellation and agreement of successive
+cuts. Each factor has scale bounded by the original scale and payload
+smaller than its scale. A least failing prefix scale, found by bounded
+search, either equals $1$ or has predecessor obtained by removing the
+last cell. This proves the last assertion. In particular equal scales
+and agreement cell by cell imply equality.
+\end{proof}
+
+Represent a token count by a pure tick word, comparing scales and
+adding by concatenation. Subtract a smaller count by taking the
+corresponding factor. Bounds on lengths with fixed coefficients are
+thus products of scales. We never need to produce an exponent from
+a radix place in this theory.
+
+\subsection{The count used in \texorpdfstring{$P_H$}{H}}\label{words:count}
+Fix a digit test $J$. Pair consecutive cells of $X$. Starting with
+carry zero, print in $Y$ the sum of the two hit bits and incoming
+carry. Pass its low bit to the next pair and regard its high bit
+as a hit in $Y$. Keep an unpaired final cell $A$ separately, taking
+$A$ empty for an even input. Formally require
+$s(Y)^2s(A)=s(X)$ with $A$ the corresponding suffix of length at
+most one, and test the equation at each place $r<s(Y)$ against the
+pair at $r^2,16r^2$ in $X$. Call the result $\mathrm{Half}_J(X,Y,A)$.
+The high test $h$ on a resulting digit asks whether it is at least two.
+Write $c(Y)$ for the last low bit (zero when empty), and $e_J(A)$ for
+the unpaired hit (zero when empty). Use $\langle b\rangle$ for
+a tick if $b=1$ and the empty word otherwise.
+
+For $h$ use a table of records $K\,\mathsf v\,X\,\#$, with $K$ pure
+ticks and $X$ separator-free. The first non-tick determines the split.
+A record either has $K=X=\epsilon$, or $X$ is nonempty and there is
+an earlier record $(L,Y)$ with
+\[
+ \mathrm{Half}_h(X,Y,A),\qquad
+ K=LL\langle c(Y)\rangle\langle e_h(A)\rangle .
+\]
+Check this at every record and require the desired record to occur.
+For general $J$ take the first halving separately, use the $h$-table
+for $(L,Y)$ and the same output equation with $e_J$. This permits
+the first word itself to have separators. Require the table scale
+to be at most $256s(X)^{12}$, where $X$ here is the original input.
+
+\begin{lemma}[Tally]\label{words:tally}
+The bounded graph just specified returns a unique count, is additive
+on concatenations and gives the prescribed bit on single cells.
+\end{lemma}
+\begin{proof}
+Induct over prefixes of the given word to produce $Y,A$.
+At an even prefix append the next symbol to the empty tail, leaving
+$Y$ unchanged. At an odd prefix clear the tail and append the
+determined sum digit to $Y$. The scale equation bounds both witnesses,
+and uniqueness follows by the same steps or first difference.
+
+Write $s=s(X), t=s(Y)$. For the high test use strong induction on
+scale, with all table variables bounded by a fixed ambient cap.
+Claim existence within the local cap $256s^{12}$, uniqueness even
+against competitors within the ambient cap, and
+$16s(K)\le s^2$ for nonempty input. At the empty word one record has
+scale $256$. Otherwise $t^2\le s$ and $t<s$. Use the earlier table
+and append one record. When $Y$ is nonempty,
+$s(K)\le 16^2s(L)^2\le t^4$. For even $X$ improve the first factor
+to $16$, giving the claimed margin. For odd $X$ use $s=16t^2$.
+The singleton case is immediate. The new table has scale at most
+\[
+ (256t^{12})\cdot 16^2s(K)s
+ \ \le\ 256 s^6 \cdot 16s^3\ \le\ 256s^{12}.
+\]
+In any competing table the required record has an earlier record
+with exactly the determined $Y$. Induction fixes its tally. This proves
+uniqueness without assuming any particular ordering of other records.
+The initial general step has the same arithmetic.
+
+For additivity first prove the one-cell increment law. On an even prefix
+only the tail changes. On an odd prefix a new digit
+$d=c(Y)+e_J(A)+[J(\text{new cell})]$ is appended to $Y$. Apply the
+increment law on the shorter stream for $h$. The change, after moving
+the old carry and tail across the equality, is given by
+$2[d\ge2]+(d\bmod2)=d$. This is strong bounded induction, first for
+$h$, then one application for $J$. Induction on prefixes of the
+second factor now gives additivity. All the displayed comparisons can
+be made by multiplication of scales of pure words. In each induction
+choose the cap in advance for the largest input under consideration.
+\end{proof}
+
+\subsection{Parsing without a stored tree}\label{sec:test}
+For a clean interval count hits of
+\[
+ D_2=\{2,4,5,6,7,8,10,11,12\},\quad D_3=\{5,6,12\},
+ \quad D_0=\{1\}.
+\]
+These test arity at least two, arity three, and arity zero.
+With the two unary tags for ticks and negation and the unary zero
+predicate, the resulting balance
+$N_2+N_3-N_0$ sums arity minus one, including name children.
+Call a nonempty interval complete if its balance is $-1$ and all
+proper prefixes have nonnegative balance. Transpose negative terms
+in actual tests. Completeness has a unique endpoint for a given start.
+Complete intervals cannot cross since every nonempty suffix of a
+complete interval has negative balance.
+
+For a root of arity $k>0$ the remaining interval has balance $-k$.
+Find its first hits of $-1,\ldots,-k$. They exist by least search
+and the fact that a single digit can lower balance by at most one.
+The last first hit must be the end by the proper prefix test. Thus
+there is a unique decomposition into complete children. A nullary
+root ends immediately. Conversely, concatenating a tag and complete
+children in the specified number gives a complete interval by additivity.
+
+Require the indicated sort at the root and the following local check
+at every complete subinterval. A tick takes a name child and the
+terminator none. Atoms take names, propositional connectives formulas,
+$\forall$ a name and a formula, and $\bd$ two names and a formula.
+Name roots have digits $0,1$, formula roots $2$ through $12$.
+After each initial tick of a name the remainder must again be a name,
+so by prefix induction the first non-tick is exactly the terminal $1$.
+Every proper complete subinterval lies in one child by noncrossing and
+uniqueness. This proves both decomposition and closure for the sorted
+test. Find all formula nodes by the formula-rooted complete intervals.
+To test absence look at whole name arguments there, including binders.
+For example $v_2$ contains the \emph{suffix} $v_1$ but that suffix is
+no occurrence of the argument $v_1$. For boundedness in $H$ exclude
+all $\forall$ nodes and compare the two names at each $\bd$.
+These are exactly the recursive equations for the required positive
+conditions on a constructor. Additivity gives locality on equal
+intervals, including copies in different words.
+
+\subsection{Proof test and constructor theorems}\label{words:axioms}
+For each entire line $B$ of $p$ with preceding stream $r$, require
+formation and at least one of the following tests.
+\begin{enumerate}
+\item Match an arithmetic axiom by equality or a displayed scheme
+by guessing the intervals for its finitely many holes, testing sorts,
+all required name inequalities and repeated words, then comparing the
+literal expansion. In \eqref{calc:ind} check admissibility on the
+common matrix.
+\item Some $X$ and the word $X\to B$ are entire lines of $r$.
+\item $B$ is $\forall x X$ for a name $x$ and a line $X$ of $r$.
+\end{enumerate}
+A whole line is delimited by the start or a separator on its left
+and a separator on its right, with none inside. Together with the
+end and decoding tests this defines $P_H$. The finite disjunction and
+all searches over intervals are bounded. For a fixed scheme the
+matching test has both directions by substituting the proposed
+witness intervals and by reading a successful tuple of intervals.
+There is no negative condition on formula holes. In particular
+if $X,Y$ are formed, $X\to(Y\to X)$ passes, and any admissible
+$B$ gives an axiom \eqref{calc:ind}.
+
+Let $C_f$ denote the graph of printing tag $f$ followed by its
+operands, on the indicated sorts. For a name with tick scale $s$,
+define $D_b$ by replacing this scale by $s^2 16^b$ and reattaching
+the terminator, $b=0,1$. This implements $j\mapsto 2j+b$ without
+recovering $j$. Products and cancellation show that these maps are
+total on names, injective and have disjoint ranges. For disjointness
+two unequal tick scales have ratio at least $16$ so their squares
+cannot have ratio $16$. Each positive name has the unique predecessor
+and bit obtained by pairing ticks. $D_0$ fixes name zero.
+
+\begin{lemma}[Structural laws]\label{words:laws}
+In all models the constructor graphs are total and single valued on
+their sorts and have the indicated formation and component laws.
+For the axiom test $\AX$ and existential proof test $\Prv$, uniformly
+on formed words and names,
+\[
+ \AX(a)\Rightarrow\Prv(a),\quad
+ \Prv(a)\Rightarrow\Prv(\forall x\,a),\quad
+ \Prv(a\to b)\land\Prv(a)\Rightarrow\Prv(b).
+\]
+Here and below constructors on codes abbreviate graphs.
+\end{lemma}
+\begin{proof}
+For constructors use concatenation and the interval proof above.
+For proofs print one line, append a generalisation, or concatenate
+both proofs and append $b$. A separator at the join preserves entire
+lines and all earlier-premise witnesses. These arguments prove fixed
+first-order implications by Lemma~\ref{calc:canonical}. They use no
+induction on a provability statement.
+\end{proof}
+
+All uses of a bounded definition above can be expanded by arithmetic
+terms, Boolean operations and bounded searches. For the relational
+test one can name $0,\ldots,16$ and a common bound $256p^{12}$ in
+parameters on decoded nonempty proof inputs, restricting all line
+searches to the proof. Equivalently evaluate fixed terms by fresh
+graph slots. An unsuccessful decode returns false. The formal
+specification chooses a regular formula with just the two external
+slots, simultaneously requiring a bounded representation and the
+equivalence to the line test at every assignment of every model.
+Choice of an implementation is outside all model quantifiers.
+In particular a representation specified only at each standard
+pair of numerals would not suffice.

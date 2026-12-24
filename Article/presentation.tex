@@ -1,0 +1,557 @@
+\section{What the arithmetic presentations prove}\label{present:arithmetic}
+
+We specify the arithmetic part of the proof systems and compare it with
+functional arithmetic. The comparison for $\I$ requires an interval
+argument. For $\T$ one must account for the ranks of the guards.
+For $\Sx$ a particular graph used in those guards makes a genuine
+difference to the strength of the presentation.
+
+\subsection{The finite arithmetic list}
+Here are the 31 members of the list in groups of $8,9,11,3$. We give
+the equations in graph shorthand. The list is the same at every
+level. All variables in each member are universally closed outside the
+displayed conditions. The implementation uses the seven slots
+$v_0,\dots,v_6$, including vacuous closures.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item Each of $Z,\mathrm{Succ},+,\cdot$ is total and single valued, the
+input list for $Z$ being empty.
+\item With $0$ the zero given by $Z$, $s$ given by $\mathrm{Succ}$,
+and $1=s0$, impose
+\[
+ \begin{gathered}
+ x+0=x,\quad x\cdot 0=0,\quad x\cdot 1=x,\quad
+      \mathrm{Succ}(x,y)\leftrightarrow x+1=y,\\
+ x+y=y+x,\qquad xy=yx,\\
+ (x+y)+z=x+(y+z),\qquad (xy)z=x(yz),\qquad x(y+z)=xy+xz.
+ \end{gathered}
+\]
+Constants and intermediate
+values are given by graph premises. For example, the last axiom is
+\[
+ y+z=u\ \to\ (xy=v\ \to\ (xz=w\ \to\ (v+w=r\ \to\ xu=r))).
+\]
+\item Require $sx\ne0$, injectivity of $s$ and a predecessor of
+every nonzero element. Require $0\le x$, reflexivity, antisymmetry,
+transitivity, totality, and
+\[
+ x\le y\ \leftrightarrow\ \exists z\,(x+z=y),\quad
+ \neg(sx\le x),\quad \neg(y\le x)\ \to\ sx\le y.
+\]
+\item Adding $z$ preserves and reflects order, multiplying by $z$
+preserves it, and multiplying by a nonzero $z$ reflects it.
+\end{enumerate}
+
+Consequently each model expands uniquely to a nontrivial, additively
+cancellative commutative semiring in which the natural order is linear
+and $1$ is the least positive element. In fact cancellation follows
+from order reflection and antisymmetry, and the final two successor
+laws give discreteness. Conversely these functional assumptions verify
+the list. For clarity, $x<y$ gives $y=x+z$ with $z\ne0$, hence
+$y\ge x+1$. Every nonzero $y$ therefore has the form $1+w$.
+Cancellation yields order reflection under addition by cancelling the
+common summand in the defining equation of $\le$. If $x<y$ and $t>0$,
+then $xt+t\le yt$ and $xt<xt+t$. This proves the last reflection
+law. We take these semiring assumptions as the usual discrete base of
+functional $\I$, with symbols $0,1,s,+,\cdot,\le$, $sx=x+1$.
+
+\subsection{All functional term bounds}
+A functional bounded formula uses arbitrary terms in atoms and in
+bounds $\forall x\le t,\exists x\le t$, with $x$ absent from $t$.
+In ordinary induction the inductive variable is arbitrary, as are the
+remaining parameters.
+
+\begin{theorem}[Comparison for $H$]\label{present:h}
+Taking graphs gives exactly the models of $H$ from the models of
+functional $\I$, on the same universes. A regular relational formula is
+provable in $H$ if and only if its functional reading is valid in
+$\I$. Every first-order functional assertion also has a uniform
+relational translation with the converse property.
+\end{theorem}
+
+\begin{proof}
+Replace graph atoms by their defining equations, and $\bd(x,y,B)$ by
+$\forall x\le y\,B$. This translation preserves satisfaction, by
+induction on formulas. It sends each allowed matrix of $H$ to a bounded
+matrix. Equation~\eqref{calc:ind} then follows from functional
+induction since $v_1$ is absent from the matrix and equality and
+successor each determine the value in slot $0$.
+
+For the other direction, recover the operations from the list. We
+explain why the use of variable bounds in $H$ costs no strength.
+Fix a functional bounded matrix $A(x,\vec u)$, parameters $\vec u$ and
+an arbitrary target $d$. For assignments with $x\le d$ there is
+\emph{one} number $c$ bounding every value used in evaluating the
+terms of $A$, including intermediate results and evaluations under
+all nested quantifiers. To see this, start with the coordinatewise
+majorant assignment $(d,\vec u)$. Each term is monotone, so evaluate
+every subterm at that assignment. At a quantifier bounded by $t$,
+continue in the body with the majorant for its variable set to the
+value of $t$ at the old majorant. Every permitted assignment in the
+body is dominated by this updated assignment. Take the maximum of
+the finitely many bounds so obtained. The induction here is on a
+standard expression and works in each semiring, with no collection.
+
+Use $v_0$ for $x$, slots $2,3,4$ for $c,1,d$ respectively, and slots
+from $5$ up for the other inputs and fresh registers. Compile a term to
+a graph $G_t(z)$ with existential registers bounded by $c$. The
+variable and constant cases use equality or $Z$. For example,
+\[
+ G_{r+s}(z) =
+ \exists u\le c\big(G_r(u)\land
+  \exists v\le c\,(G_s(v)\land u+v=z)\big).
+\]
+Use the analogous successor and product graphs. Registers bound in a
+graph are fresh for its inputs and output. In each controlled
+evaluation $G_t(z)$ is equivalent to $z=t$. Indeed the actual values
+provide witnesses, and functionality forces every witness to be
+correct. The latter implication holds even without a sufficient $c$.
+Compute both sides in a comparison by this procedure. In particular
+the quantifier step is
+\[
+ (\forall y\le t\,B)^{[c]}=
+ \exists u\le c\,\big(G_t(u)\land
+       \forall w\le u\,B^{[c]}[y\mapsto w]\big)
+\]
+and similarly for existence. The notation on the right means an
+update of the register allocation for the recursive call. Since $t$
+omits $y$, it is evaluated once outside the new scope. The updated
+majorant just proved ensures correctness for every $w\le u$,
+including under negative occurrences in $B$. Thus for the indicated
+parameters the legal matrix
+\[
+             v_0\le v_4\ \to\ A^{[c]}
+\]
+agrees \emph{at every argument} $e$ with $e\le d\to A(e,\vec u)$.
+If $A$ holds at zero and is closed under successor, this guarded
+matrix has both properties, since $e+1\le d$ implies $e\le d$.
+Apply \eqref{calc:ind} and evaluate at $d$. The target was arbitrary.
+
+For unrestricted assertions one can existentially bind a fresh $c$
+at each atomic comparison separately. The preceding one-sided
+soundness and existence of a sufficiently large $c$ give the exact
+truth value there. Bind a register for $1$ by the graph of $s0$,
+translate the Boolean operations and quantifiers compositionally, and
+expand bounded quantifiers into guarded unbounded ones. Fresh names
+exist since only the finite set of names in the input formula is needed.
+All assertions about derivability now follow from
+Lemma~\ref{calc:canonical} and first-order completeness for the
+functional presentation. This is a comparison of theories. It
+asserts no uniform short simulation between proof codes.
+\end{proof}
+
+\subsection{Binary arithmetic and the induction ranks}\label{present:basic}
+Extend the functional signature by $|\cdot|,\half,\MS$, with no smash.
+Our finite functional basis $\mathsf{Basic}$ consists of the same
+semiring assumptions and the following laws. Length is monotone and
+\[
+\begin{gathered}
+ |0|=0,\quad |1|=1,\quad
+ |2x|=|x|+1\quad(x\ne0),\qquad |2x+1|=|x|+1,\\
+ q=\half(x)\ \longleftrightarrow\ 2q=x\ \lor\ 2q+1=x .
+\end{gathered}
+\]
+Put $E(j,p)$ for
+$\exists u\,(u+1=p\land |u|=j\land |p|=j+1)$.
+The quotient law is
+\begin{align}
+ q=\MS(x,j)\ \longleftrightarrow\quad&
+ \big(|x|\le j\land q=0\big)\nonumber\\
+ &{}\lor \exists p\le x\,
+       \big(E(j,p)\land qp\le x<(q+1)p\big).
+ \label{present:shift}
+\end{align}
+This specifies most significant part by division at an available
+length boundary. It gives no large power for shifts above the input
+length.
+
+For a bounded matrix let its ranks be $(r^+,r^-)$, giving the
+$\Sigma^b$ level of the matrix and its negation. Write $\bar r$ for
+the reversed pair and $r\vee s$ for coordinatewise maximum. Use the
+following structural convention.
+\[
+\begin{array}{c|c}
+ \text{constructor}&\text{rank}\\ \hline
+ \text{atom}&(0,0)\\
+ \neg A&\bar r\\
+ A\to B&\bar r\vee s\\
+ A\leftrightarrow B&(\bar r\vee s)\vee(\bar s\vee r)\\
+ \forall y\le |t|\,A,\ \exists y\le |t|\,A&r\\
+ \forall y\le t\,A\ \text{ordinary}&
+        U(r)=(\max(1,r^-)+1,\max(1,r^-))\\
+ \exists y\le t\,A\ \text{ordinary}&\overline{U(\bar r)}
+\end{array}
+\]
+Here $r,s$ are the ranks of $A,B$. The sharp cases take precedence
+and test for a literal length term. The ordinary cases include a bound
+$|t|+0$. Thus the level is a test of syntax, with no minimisation
+over equivalent formulas. Parameters, nested function terms and
+arbitrary interleaving of sharp quantifiers are allowed.
+
+Let $\mathsf{T}^{\rm fun}_i$ be $\mathsf{Basic}$ with successor induction
+on matrices of positive rank component at most $i$. Let
+$\mathsf{S}^{\rm fun}_0$ have instead polynomial induction
+\[
+ \big(A(0)\land \forall y(A(\half(y))\to A(y))\big)
+           \ \to\ \forall y\,A(y)
+\]
+for the sharp matrices, those with positive component zero. In both
+schemes the induction variable is arbitrary, parameters are allowed,
+and the bound term omits the variable it binds. We use $T_i=\T$ and $S=\Sx$ for
+the respective \emph{printed} versions specified below.
+
+\subsection{The geometric length test}\label{present:length}
+There is no length symbol on a proof line. We specify the relational
+formula $L(x,j)$ used there, called \code{lengthF} in the formalisation.
+Read arithmetic in its definition as graph notation with ordinary
+existential witnesses to intermediate operations, and disjunction
+$A\lor B$ as $\neg A\to B$. In particular
+$L$ uses neither bits nor any of the new function symbols. Write
+\[
+\begin{aligned}
+ P(p)&:\!\iff p\ne0\ \land\ \forall a\,
+       (a\mid p\to(a=1\lor \exists b\,2b=a)),\\
+ M(m,p)&:\!\iff \exists q,r\,(m=q(2p)+r\land p\le r<2p),\\
+ V(t,p,a)&:\!\iff \exists q,r\,(t=(qp+a)p+r\land r<p\land a<p),\\
+ J(p,a,q,b)&:\!\iff
+    (p=q^2\land a=2b)\lor(p=2q^2\land a=2b+1).
+\end{aligned}
+\]
+Divisibility means existence of a factor. A pair $m,t$ is good if
+for every $p$ with $P(p)$ and $M(m,p)$ there is $a$ with $V(t,p,a)$
+such that either $(p,a)=(1,0)$ or
+\[
+ \exists q<p\,\exists b\,\big(P(q)\land M(m,q)\land V(t,q,b)
+                                   \land J(p,a,q,b)\big).
+\]
+Finally $L(x,j)$ requires a good pair $m,t$ and a number $p$ satisfying
+\[
+ x<p\le 2x+1,\qquad P(p)\land M(m,p)\land V(t,p,j).
+\]
+Input and result occupy $v_2,v_3$,
+the leading power $v_4$, and the two words $v_5,v_6$. The local
+variables for $p,a,q,b$ in goodness are $v_7,\ldots,v_{10}$.
+All auxiliary arithmetic uses higher slots. We write
+$\mathsf{Tot}_L$ for $\forall v_2\exists v_3\,L(v_2,v_3)$, and
+\[
+       \mathsf{Means}_L:\quad
+              \forall x,j\,(L(x,j)\leftrightarrow |x|=j)
+\]
+for the agreement assertion in the functional reading.
+
+The intended mark at $p=2^k$ is bit $k$ of $m$. The $k$-bit field of
+$t$ in positions $[k,2k)$ should hold $k$ itself. For instance, for
+$x=20$ the leading power is $32$ and the indices $5,2,1,0$ suffice.
+Take $m=2^5+2^2+2+1$ and $t=5\cdot 2^5+2\cdot 2^2+2$.
+The position-zero field is empty.
+
+\begin{theorem}[Exact role of the length test]\label{present:exactlength}
+In $\mathsf{S}^{\rm fun}_0$,
+\[
+ \forall x,j\,(L(x,j)\to |x|=j),\qquad
+ \mathsf{Tot}_L\leftrightarrow\mathsf{Means}_L .
+\]
+Every $\mathsf{T}^{\rm fun}_i$ proves $\mathsf{Means}_L$.
+There are models of $\mathsf{S}^{\rm fun}_0$ in which
+$\mathsf{Tot}_L$ fails.
+\end{theorem}
+
+We give the positive proofs now. The counterexample is in
+Appendix~\ref{present:bands}. It is useful to isolate just how little
+induction the soundness argument takes.
+
+\begin{lemma}[Binary operations under polynomial induction]\label{present:bits}
+In $\mathsf{S}^{\rm fun}_0$, sharp induction and sharp least search
+are available on every interval up to a parameter length. At every
+such index $j$ there is a unique $p$ with $E(j,p)$. We may denote
+it by $2^j$. The bits given by the shifts obey the usual shift and
+concatenation laws at these indices.
+\end{lemma}
+\begin{proof}
+A boundary, if present, is unique by monotonicity. For $j\le |a|$
+use \eqref{present:shift} on $2a+1$, whose length exceeds $j$.
+The boundary at zero is $1$. Doubling a boundary produces the
+next one by applying the two doubling laws to it and its predecessor.
+Write $x_j=\MS(x,j)$. Then $x_0=x$ and
+$x_{j+1}=\half(x_j)$ already in $\mathsf{Basic}$. Indeed, if
+$q=x_j$ is a quotient at $p$, its half is in the quotient interval
+at $2p$, by $2\half(q)\le q<2(\half(q)+1)$. If $2p>x$ this half
+is zero and $|x|\le j+1$. The cut-off case $|x|\le j$ is immediate.
+
+For a sharp induction up to $n\le |a|$ apply polynomial induction on
+$y$ to the sharp assertion that the induction formula holds for all
+$i\le|a|$ with $i\le n$ and $i\le|y|$. For $y\ne0$ the difference
+between $|y|$ and $|\half(y)|$ is one. Take $y=a$ at the end.
+Applying this result to initial segments gives strong induction and
+least search. For example, in the absence of a least hit, if no hit
+occurs earlier then none occurs at the current position. Reverse
+induction follows by contraposition and forward induction.
+Conversely sharp successor induction implies sharp polynomial
+induction. For fixed $x$, start at $x_{|x|}=0$ and use the proposed
+polynomial step in reverse index order down to $x_0=x$.
+
+For $j\le |x|$, induction on $j$ gives $|x_j|+j=|x|$ and $x_j+j\le x$
+since a positive input decreases strictly on halving. In particular
+$|x|\le x$. The bit at $j$ is one just when $x_j=2x_{j+1}+1$.
+Equality of all bits below a common length bound implies equality by
+reverse induction comparing the shifts. For $s$ bounded by a length,
+induction gives $x_{j+s}=(x_j)_s$. The quotient law at $p=2^j$
+holds even for $x<p$, with quotient zero. Thus in
+$x=qp+r$, $r<p$, the bits from $j$ upwards are those of $q$.
+
+For the low bits, $p$ has only zeros below $j$. Indeed $p$ and $p-1$
+have shifted values of different lengths through index $j$.
+They begin one apart and stay one apart through that index. At every
+prior index the larger must be even, since halving an odd number and
+its predecessor gives the same answer. These are sharp inductions
+on shifts of the two supplied numbers. Now $x_i=q p_i+r_i$ follows
+by sharp induction up to $j$, using evenness of $p_i$ in each step.
+So the bits below $j$ agree with those of $r$.
+\end{proof}
+
+\begin{lemma}[Powers and fields]\label{present:powers}
+Under the hypotheses of Lemma~\ref{present:bits}, $P(p)$ holds
+exactly at the length boundaries. At $p=2^j$, $M(m,p)$ says that
+bit $j$ is set in $m$. The relation $V(t,p,a)$ says that $|a|\le j$
+and the bits of $a$ below $j$ agree with those of $t$ in $[j,2j)$.
+\end{lemma}
+\begin{proof}
+Every positive $x$ has a set bit by bit extensionality, and hence a
+least set bit $j$. Divide at $2^j$. The remainder vanishes by the low
+bit law and extensionality, and the quotient is odd. If $P(x)$ holds,
+this odd factor must be one. Conversely let $p=2^i$ and suppose
+$ab=p$ with $a$ odd. Factor $b=(2d+1)2^j$ by the same argument.
+The odd quotient $a(2d+1)$ forces bit $j$ of $p$ to be one. Hence
+$j\ge i$, giving $2^j\ge p$ and $a=1$. Every other factor is even
+by the half law. The mark assertion follows by taking the remainder
+at $2p$, which lies in $[p,2p)$ exactly in the odd-quotient case
+at $p$. Two divisions by $p$ read the field as the second remainder.
+The two bit laws and extensionality give both directions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{present:exactlength}, positive assertions]
+For fixed good $m,t$, prove at each $i\le |m|$ that if bit $i$ of $m$
+is one, then for every $s\le |m|$ with $s<i$,
+\[
+                 \bit_{i+s}(t)=\bit_s(i).
+\]
+This is a \emph{sharp} formula. Apply strong induction from
+Lemma~\ref{present:bits}. At a marked position, goodness supplies
+a field $a$ at $p=2^i$. In the initial case $p=1$ we have $a=i=0$.
+Otherwise goodness gives a smaller marked $q=2^k$ and payload $b$.
+Then $k<i$ and the induction hypothesis gives $b=k$, since
+$|k|\le k$ and the field is unique. Also $|q^2|=2k+1$ by taking
+the length after shifting $q^2$ by $k$ places. Thus $p=q^2$ yields
+$i=2k$ and $p=2q^2$ yields $i=2k+1$. In either case the link
+forces $a=i$, proving the formula. Neither the large power $p$
+nor the goodness predicate was quantified in the induction matrix.
+
+Consequently $L(x,j)$ gives a boundary $p=2^j$ in $(x,2x+1]$.
+From $x<p$ we get $|x|\le j$, and from $p\le 2x+1$ we get
+$j+1\le |x|+1$. This proves soundness and hence the equivalence with
+totality.
+
+For existence use functional sharp successor induction. We need the
+special case of Lemma~\ref{lem:rec} in which the bit rule ignores
+the earlier bits. The proof of that lemma uses only the functional
+laws and sharp successor induction, so is independent of the current
+comparison. Given $x$, take $j=|x|$ and its boundary $p$. Then
+$x<p\le 2x+1$ by the length laws. Form the sharp test
+\[
+ R_j(k)\quad\longleftrightarrow\quad
+      \exists u\le |j|\ (\MS(j,u)=k).
+\]
+It holds at $j$, is closed under halving, and implies $k\le j$.
+If $k<l$ both satisfy it, then $2k\le l$, by composing shifts and
+using that the shift of $k$ from $j$ must have strictly larger index
+than that of $l$. Thus $[k,2k)$ and $[l,2l)$ do not overlap.
+
+Use bit comprehension up to $|p|=j+1$ to mark exactly these $k$.
+Up to $|p^2|=2j+1$, set bit $d$ of $t$ just when
+\[
+ \exists k,s\le |p|\,
+  \big(R_j(k)\land s<k\land d=k+s\land\bit_s(k)=1\big).
+\]
+The fields read $k$, including the empty field at zero. For $k>0$
+the witness for the next link is the boundary at $\half(k)$.
+Its square is the boundary at $2\half(k)$, since the quotient of
+the square by that boundary at $\half(k)$ is the boundary itself
+and the quotient of its predecessor is one less. The shift length
+identity gives the two adjacent lengths. Doubling covers the odd
+case. Thus every mark has its required link, proving goodness and
+$L(x,j)$. Higher levels contain sharp successor induction.
+\end{proof}
+
+\subsection{The printed binary theories}\label{present:grammar}
+Prepend two sentences to the finite arithmetic list. The first
+asserts totality and single-valuedness of the graph on the right of
+\eqref{present:shift}, with $L$ in all length positions. The second
+asserts totality and single-valuedness of the half graph and of $L$,
+and the length equations and monotonicity of $\mathsf{Basic}$.
+Half is the graph $2q=x\lor 2q+1=x$. These are sentences of the
+unchanged relational signature. Write $\mathsf{B}_L$ for the
+resulting list.
+
+To specify the induction matrices, allow ordinary graph atoms, Boolean
+operations and $\bd(x,y,\cdot)$ with $x\ne y$, counting this last
+binder as ordinary. In addition allow
+\[
+                    \forall z\,(G\to B)
+\]
+where $G$ is one of a fixed list of literal guards. The output $z$ and
+all inputs are active names, meaning slot zero or slots at least five,
+and no input is the output. The guards in functional shorthand are
+\[
+ \begin{gathered}
+ z=0,\quad a=z,\quad sa=z,\quad a+b=z,\quad ab=z,\\
+ z=\half(a),\quad |a|=z,\quad\MS(a,b)=z,\quad z\le |a|.
+ \end{gathered}
+\]
+For precision, in the first five cases use the respective single
+atom. For half take
+$\forall v_4\,(z+z=v_4\to(\neg(v_4=a)\to\mathrm{Succ}(v_4,a)))$.
+Use
+\[
+ L_{a,z}=\forall v_2\big(v_2=a\to
+             \forall v_3(v_3=z\to L(v_2,v_3))\big)
+\]
+for the length guard, and $\forall v_4(L_{a,v_4}\to z\le v_4)$
+for the sharp guard. For $\MS$ bind slots $3,2,4$ by successive
+universal equality implications to $b,a,z$, respectively. In the
+quotient graph first copy slots $2,3$ to $5,6$ by existential
+equalities, leaving $2,3$ available to make length tests. With these
+conventions each guard has a fixed parse. The recogniser recovers
+the operation and input names, checks their restrictions and compares
+the entire guard word with the prescribed expansion. It computes
+the rank of $B$ alone for this binder. Other unrestricted quantifiers
+are disallowed in a matrix. Enforce the ban on slot $1$ throughout,
+and regularity. At level $i$ require the positive component to be
+at most $i$. Use \eqref{calc:ind} for $T_i$ and its polynomial version
+at level zero for $S$.
+
+\begin{theorem}[Comparison for the binary presentations]\label{present:binary}
+Under graph reduct, $T_i$ has precisely the models of
+$\mathsf{T}^{\rm fun}_i$. The models of $S$ are precisely the reducts
+of those of
+\[
+              \mathsf{S}^{\rm fun}_0+\mathsf{Tot}_L .
+\]
+The expansion in each case is unique. For a regular relational
+conclusion the printed calculus proves it exactly if the indicated
+functional theory entails its graph reading. Conversely, for any
+functional assertion there is a single regular relational translation
+which works simultaneously for $S$ and every $T_i$.
+The additional assumption in the comparison for $S$ cannot be dropped.
+\end{theorem}
+
+\begin{proof}
+The total functional graphs of $\mathsf{B}_L$ determine a unique
+expansion satisfying $\mathsf{Basic}$ and $\mathsf{Means}_L$.
+Conversely these two conditions verify $\mathsf{B}_L$. We compare
+the schemes over exactly this common class.
+
+Read an admitted matrix by carrying an environment $\rho$ of functional
+terms for the live names. Keep a supply of variables outside the finite
+support of these terms. An atom becomes the corresponding equation or
+comparison of the terms. The first eight guards have exactly one output
+for each assignment, so one continues with $\rho(z)$ replaced by the
+term for that output, evaluated using the old environment. The last
+guard translates to $\forall w\le |\rho(a)|$ with $w$ fresh and the
+body read with $\rho(z)=w$. For $\bd(x,y,\cdot)$ take a fresh $w$
+bounded by $\rho(y)+0$ and use $\rho(x)=w$ in the body. The added
+zero prevents accidental reclassification if $\rho(y)$ is a length
+term. Each update gives the specified new assignment on evaluation.
+Thus truth and both ranks are preserved by structural induction,
+including in negative positions.
+
+For the converse, name the induction variable by slot $0$ and the
+parameters by distinct active slots above $4$. Evaluate a functional
+term by walking up its syntax with fresh output slots. For each
+operation put the rest of the computation under its deterministic
+guard. One is obtained as the successor of zero. For example, a test
+of $\MS(a+b,|c|)=d$ evaluates the sum, the length and then the
+quotient, with the last body an equality of slots. A general
+ordinary bound is evaluated first and the resulting register used in
+$\bd$. For a literal length bound evaluate its argument and then use
+the sharp guard. Existentials are duals. Temporary registers are
+chosen strictly above the current live names, so the body of a
+quantifier never changes the value of its bound. By induction on
+expressions all guards are recognised, the ranks are exactly preserved
+and satisfaction agrees on the initial assignments. The matrix omits
+slot $1$, including bound occurrences. Hence each functional instance
+is recovered by the corresponding printed instance. In either
+direction the polynomial step works because its antecedent at $y$
+evaluates the matrix at $\half(y)$, its consequent at $y$.
+
+Arbitrary first-order conclusions can be treated by the same term
+procedure in comparisons and fresh names for unrestricted binders,
+without testing the induction rank. Conversely the direct graph
+reading on conclusions simply replaces atoms by equations. Apply
+Lemma~\ref{calc:canonical}. Now use Theorem~\ref{present:exactlength}
+and its counterexample. In fact $S$ proves the regular sentence
+$\mathsf{Tot}_L$ itself, whose functional reading fails in the
+counterexample. This also distinguishes the two theories by an
+assertion using only the original semiring graphs.
+\end{proof}
+
+In particular every $T_i$ extends $S$ on regular conclusions.
+This follows from the model comparisons and the reverse-index
+argument of Lemma~\ref{present:bits}. It will matter in Part~II
+that the weaker calculus being checked remains the same throughout.
+
+\subsection{How much depends on the choice of MSP?}
+\begin{proposition}[Positive levels]\label{present:positive}
+For $i\ge1$ the functional successor theory has the same models
+if \eqref{present:shift} is replaced by the two recursion equations
+$x_0=x$, $x_{j+1}=\half(x_j)$, even omitting length monotonicity
+and $|1|=1$ from the basis. Every model of the corresponding
+$\MS$-free theory, with induction restricted to that language,
+expands uniquely to a model of $\mathsf{T}^{\rm fun}_i$.
+\end{proposition}
+
+\begin{proof}
+Already $\Sigma^b_1$ successor induction gives a least witness for
+any nonempty open test below a given $n$. Otherwise, for each $d$
+the assertion
+$\exists x\le n\,(x+d\le n\land\mathrm{Test}(x))$
+follows by induction from an initial witness, since every witness
+can be decreased. Take $d=n+1$. The odd equation gives $|1|=1$.
+A least $x$ with $|x|>|x+1|$ can be neither even, by the length
+laws, nor odd, since $x=2u+1$ would give a smaller failure at $u$.
+Open induction in the difference gives monotonicity.
+For $j<|x|$ take the least $p\le x$ with $|p|>j$. This is a boundary
+since $|u+1|\le |2u+1|=|u|+1$. The least $z\le x+1$ with $zp>x$
+gives the unique quotient $z-1$. Thus \eqref{present:shift} defines
+a unique expansion at the level of the basis.
+
+To recover induction in the enlarged language, translate each bounded
+formula in both polarities. For either sign and any $l\ge1$ at least
+the corresponding rank component, construct an $\MS$-free
+$\Sigma^b_l$ formula for the signed assertion. Compute terms with
+bounded existential witnesses, binding each intermediate output
+before use. The quotient is bounded by the dividend and its graph
+is $\Sigma^b_1$ by \eqref{present:shift} with $p$ and its predecessor
+bounded by the dividend. For the other operations use their terms
+as bounds. Thus either sign of an atom can use the same positive
+witnesses, changing only the final comparison. Combine the two signs
+by the Boolean truth tables. For a sharp bound compute its argument
+first, then keep the literal length bound for either polarity.
+For an ordinary existential with body of rank $r$, the positive
+translation uses level $\max(1,r^+)$ and another bounded existential.
+In the negative translation compute the bound positively and negate
+the bounded existential with its positive body translated at
+$\max(1,r^+)$. This uses precisely the allowance
+$\max(1,r^+)+1$. Duality deals with universals. These operations
+preserve the desired inequalities on ranks and prove the induction
+transfer.
+
+Finally a function already satisfying the recursion equations agrees
+with the quotient graph. For fixed $x$, induct on $j$ in the expanded
+language on the $\Sigma^b_1$ assertion that some $q\le x$ equal to the
+supplied value satisfies the graph. The basis calculation in
+Lemma~\ref{present:bits} gives the same recursion for the unique
+quotient. This proves the assertion. The polarity argument above
+uses a positive rank even for atomic comparisons. Our level-zero
+comparisons throughout use the displayed $\mathsf{Basic}$.
+\end{proof}
+

@@ -1,0 +1,1996 @@
+\section{Two ways of checking the same word}\label{second:checkers}
+
+Let $S=\Sx$ in the presentation of Part~I and $T_i=\T$.
+Thus the functional expansion of an $S$-model satisfies sharp
+polynomial induction \emph{and} $\mathsf{Tot}_L$. We shall verify
+the latter separately when we construct the sparse models.
+Unless explicitly indicated, \emph{every} proof predicate in this part checks
+$S$-proofs, even in assertions proved in $T_i$.  Write
+\[
+  \Box_P A=\exists p\,P(p,\cl A),\qquad C_P=\neg\Box_P\bot,\qquad
+  \sit(P)=(C_P\to\neg\Box_P C_P),
+\]
+with the literal convention for quotation of Part~I.  We use two
+bounded algorithms $P=F,D$. The following is one consequence of the
+classification proved below.
+
+\begin{theorem}[Segmented separation]\label{second:separation}
+Both tests accept exactly the ordinary proof words on standard
+inputs. For every $i\ge0$, $T_i$ proves
+\[
+  \forall p,a\ (F(p,a)\leftrightarrow D(p,a)),\qquad
+  \Box_P A\to\Box_P\Box_P A,\qquad \sit(P)
+\]
+for each fixed $A$ and each $P$. In $S$, both boxes admit
+necessitation, $\bs$ distributes over implication and supports boxed
+generalisation, and $F(p,a)$ implies $D(p,a)$. Yet there is a single
+$S$-model in which, for both $P$,
+\[
+ C_P\ \land\ \Box_P C_P\ \land\ \neg\Box_P\Box_P C_P .
+\]
+In particular $\sit(P)$ and the displayed D3 instance at $A=C_P$ are
+each independent of $S$.
+\end{theorem}
+
+The distinction concerns an operation on proof witnesses.  To find
+a subtree in a prefix word one needs counts on intervals. To find the
+$j$th line one needs another count of exactly the same kind.
+We provide fast access to these counts by a directory of partial sums,
+including a table indexed by the contents of short pieces. The directory
+is existentially quantified. When two proof words have been given, a
+directory for each has therefore been given too. What becomes of the
+two directories when we concatenate the words?
+
+\subsection{The interface}
+A proof word of $n$ tokens has code $p$ with $|p|=4n+1$.
+Tokens in printed order occupy successive nibbles from the low end.
+Require $n\ge3$, digits in $[0,13]$, and a last line spelling exactly
+the target $a$, followed by the final separator. Number positions from
+zero and use half-open intervals. Four channels count hits on the following
+sets of digits.
+\[
+\begin{array}{c|l}
+ \text{channel}&\text{digits}\\\hline
+ \text{branch}&2,4,5,6,7,8,10,11,12\\
+ \text{extra}&5,6,12\\
+ \text{leaf}&1\\
+ \text{line}&13
+\end{array}
+\]
+The first three recover arity balance. The test for a single tree
+requires the number of open slots, initially one, to stay positive
+at every proper prefix and become zero at the end. Its increment is
+branch plus extra minus leaf. Ticks have increment zero. Use this
+test within a line, check the head and the sorts of its children,
+and check every formula head on that line by the same test. Names
+are unary runs ending in a terminator. All comparisons of subwords
+are comparisons of lengths and corresponding digits.
+
+For $F$ use a single region consisting of the whole proof. There is
+no mask witness. In the common parser set the mask to zero.
+For $D$ guess
+an $n$-bit mask whose ones occur only at separators and which marks
+at least the last separator. A region, also called a \emph{segment},
+runs from just after the preceding mark, or from the beginning,
+through the next marked separator. The mask is global. One checks
+each marked position by finding the beginning and testing absence
+of intervening marks. Every segment has at least three tokens.
+
+Within a segment compute counts on intervals as differences of suffix
+counts. If the total line count is $l$, require $l>0$ and for each
+$j<l$ require a checked line whose separator is followed by line count
+$j$ and whose beginning has line count $j+1$. The line must be nonempty,
+start at a line boundary and have no internal separator. Two $n$-bit
+state tapes give the positive and negative rank-zero tests at each
+formula head. Both bits are set on atoms, negation swaps the bits,
+implication reads the opposite polarity on the left and the same
+polarity on the right, and equivalence requires both directions. An
+ordinary bounded binder has neither bit at rank zero. A universal
+binder inherits the body bits just when the literal antecedent is
+a permitted sharp or evaluation guard for its variable, skipping the
+guard itself. Otherwise both bits are clear. Check these equations
+even on heads inside guards, and require blanks elsewhere. Use the
+axiom patterns of $S$, including the rank test, distinct bounds and
+absence of $v_1$ on the polynomial-induction matrix. For the two
+inference tests use literal implication splitting or a unary name
+and a universal root. They can consult
+\begin{itemize}
+\item every earlier line in the same segment, and
+\item only the last line of each earlier segment.
+\end{itemize}
+Thus the masked test with just the final mark has the unrestricted
+premise access of $F$. Figure~\ref{second:join} illustrates why the
+more general mask is useful.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \x/\y/\s in {0/4.2/I,4.35/8.55/II,8.7/10.6/III}{
+  \draw[blueink] (\x,0) rectangle (\y,.84);
+  \node[blueink,above] at ({(\x+\y)/2},.87) {directory \s};
+  \draw[line width=2pt,accent] (\y,.02)--(\y,.82);}
+\node at (1.25,.42) {$\cdots$};
+\node (u) at (3,.42) {$A\to B$};
+\node at (5.65,.42) {$\cdots$};
+\node (v) at (7.5,.42) {$A$};
+\node (z) at (9.65,.42) {$B$};
+\draw[->,accent] (u.south) to[out=-90,in=-110,looseness=.55] (z.south west);
+\draw[->,accent] (v.south) to[out=-90,in=-90] (z.south);
+\end{tikzpicture}
+\caption{A join with three segments. Heavy bars are marked separators.
+Only the last segment needs new count data. Either of the first two
+words can already have internal marks.}\label{second:join}
+\end{figure}
+
+\subsection{The directory equations}\label{second:directory}
+Details of addresses will matter in the countermodels. There are three
+tapes per channel. A segment $[b,b+m)$ reserves bits $[32b,32(b+m))$
+on each tape. In what follows give all addresses relative to $32b$,
+and all token positions relative to $b$. Require zero bits outside
+the indicated fields, also through the overhang at the end of the
+reserved area. A bit beyond the actual length of an integer is read
+as zero. Put
+\[
+ e=|m|,\quad h=\max(1,|e|-5),\quad W=e+3,\quad
+ g=h\lceil W/h\rceil,\quad R=g\lceil 2^{\lfloor e/2\rfloor}/g\rceil .
+\]
+Thus groups and pages start at multiples of $g$ and $R$ respectively.
+The sharp test binds $h,g,R$ locally below or equal to $|p|$, enforcing
+each rounded multiple by divisibility and by the half-open interval of
+width one divisor starting at the unrounded target. In the test, a dyadic $2^j$ is read as $v+1$ where $|v|=j$ and
+$|v+1|=j+1$. All local powers required here have such small witnesses.
+
+Split each group into pieces starting at multiples of $h$. Reverse
+the occupied portion of each piece and pad it on the right with zero
+digits to length $h$. In particular the last piece of a segment starts,
+after reversal, with a separator, even when it is incomplete. For
+digits $d_0,\ldots,d_{h-1}$ in this order put
+\[
+ \pi(x,y)=(x+y)(x+y+1)/2+y,\qquad
+ k_0=0,\quad k_{j+1}=\pi(k_j,16+d_j).
+\]
+For $h>1$ the first tape is a dictionary. At address $w\pi(k_h,j)$,
+$w=|3h+1|+1$, store a field of $w$ bits giving the number of hits in
+the first $j$ reversed digits, $0\le j\le h$. Require the initial zero
+and every one-step update, with counts at most $j$ at step $j$.
+Equal pieces share the same row. The count through the first $z$
+\emph{printed} digits in a piece of occupied length $u$ is entry $u$
+minus entry $u-z$. For $h=1$ the dictionary is empty and one reads the
+digit directly. At $h>1$ require the key and the right endpoint of
+its row, in relative coordinates, to be at most $m$.
+
+At each group start $i<m$ put a $W$-bit field at address $8i$ on the
+second tape. It counts from $i$ to the end of the current page or of
+the segment, whichever comes first. The analogous field at a page
+start on the third tape counts to the end of the segment. Require all
+values at most $m$ and the relative right endpoints of these fields
+at most $16m$. Check the group value as the count in this group
+plus the next group value unless the page or segment ends there.
+Check the page value as the group value there plus the next page
+value, with a missing successor contributing zero. At an arbitrary
+cut $i<m$ take the current group value, add the next page value,
+and subtract the prefix count from the start of the group to $i$.
+The count at $m$ is zero.
+
+\begin{example}
+Suppose $64\le e<128$. Then $h=2$ and $w=4$. Consider a full last
+piece consisting of the variable terminator and the separator, in
+that order. The reversed digits are $13,1$. The successive keys
+are $0,464,115938$. At the three addresses $4\pi(115938,j)$,
+$j=0,1,2$, the line channel holds $0,1,1$ and the leaf channel
+holds $0,0,1$. Thus the first printed token contributes $1-1=0$
+lines and $1-0=1$ leaves. Two equal pieces at very distant positions
+still require exactly these same three fields. In contrast, the
+page counts depend on where those pieces occur.
+\end{example}
+
+\begin{lemma}[Space and correctness of the tests]\label{second:layout}
+The two functional predicates consist of existential witnesses bounded
+by $p^8$ followed by a sharply bounded matrix. In every $T_0$-model
+they agree, on \emph{all} pairs $p,a$, with the ordinary proof check
+for $S$.
+\end{lemma}
+
+\begin{proof}
+For $h>1$ one has $16\cdot 2^h\le e<32\cdot 2^h$. For $0\le d\le13$
+expanding the quadratic gives
+\[
+ (x+16)^2\le2(\pi(x,16+d)+16),\qquad
+ 2(\pi(x,16+d)+33)\le(x+33)^2 .
+\]
+Consequently
+\begin{equation}\label{second:keybounds}
+  2^{1+3\cdot 2^j}\le k_j+16,\qquad k_j+33\le2^{1+5\cdot 2^j}.
+\end{equation}
+The key computation fits in $e$ bits by storing $k_j$ at offset
+$6(2^j-1)$ in width $6\cdot2^j$, including $j=h$. The pairing
+function is injective by its disjoint consecutive diagonals, so rows
+do not conflict. Since $k_h\ge152h$,
+$\pi(k_h,j)+1\le(k_h+33)^2$ for $j\le h$. With $w\le2^{2\cdot 2^h}$
+the end of the row is at most $2^{2+12\cdot 2^h}\le m$.
+The other fields are disjoint on each tape since $W\le g\le R$,
+and end within $16m$ bits. To compute a group prefix use running
+totals, one field of width $|g|$ for each occupied piece through the
+cut. Start at zero, add the contribution of the part of the current
+piece before the cut and require the answer at the last contributing
+piece. An empty prefix has answer zero. Since $g\le4e$ and
+$|g|\le8h$, the $g/h$ fields use at most $32e$ bits. Indeed
+$g<e+3+h$, with $h\le e$, and $e<32\cdot2^h$ even when $h=1$.
+Thus $|g|\le h+7$. Also $g\le 4m$ and
+$R<2^{\lfloor e/2\rfloor}+g\le m+g\le4m+1$, using
+$g\le 2e+2$ and $m\ge3$. Quantify 32 separate
+chunks of $e$ bits and read even straddling fields bit by bit.
+Each chunk or temporary key trace is less than $2^e\le2m\le|p|$.
+Positions, counts and tests for multiples are small scans. Addresses
+can be terms even when larger than $|p|$, and a field read with a
+small proposed value is a sharp bit comparison. This leaves twelve
+directory tapes of at most $32n$ bits, two state tapes and, for $D$,
+the mask. Their numerical bounds follow from $p\ge 2^{4n}$.
+These are witnesses for a relation on the original pair $p,a$.
+
+Work now with sharp \emph{successor} induction. Holding the tapes fixed,
+induct first on the local key and row offsets, then on the running
+totals, then backwards over groups and pages. This identifies every
+counter with the corresponding ordinary suffix count. All comparisons
+are sharp, using the count readers of Part~I. Starting from the end,
+the line number increases by one exactly across a separator. Thus
+each number picks out a unique line, and every printed line has
+been checked. The slot test and sort checks recover its parse.
+Induction in reverse order of heads identifies the state bits with the
+ordinary tests, since children have larger addresses. In $D$ the
+visible premises are in particular earlier printed lines. This proves
+soundness of both readings without changing the word.
+
+Conversely, take a single region. Write its dictionary by specifying
+each bit from a piece with the indicated key, or zero in the absence
+of such a piece. The sharp interval count reader gives the actual
+value (including the harmless zero padding), independently of the
+choice of piece. It also specifies the bits of the two suffix tapes
+and the running totals. The key traces can be constructed by sharp
+induction on their filled length with a partial code bounded by
+$2m$, and the 32 chunks by the same argument with a fixed tuple of
+small codes. The sharp bit comprehension of Part~I, with the displayed
+capacities, supplies the tapes and the rank bits. The equations
+follow by splitting intervals. This construction works for arbitrary
+internal proof words. In $S$ alone we will use the equations on
+\emph{supplied} witnesses and will take no such comprehension for
+granted.
+\end{proof}
+
+All uses of a printed checker refer to a fixed relational compilation
+of this bounded functional definition. The compilation theorem
+applies at arbitrary assignments on the common basis, including the
+specified interpretation of length. In particular it applies in the
+sparse structures constructed below. If the induction matcher is
+changed to the $T_i$ matcher, with two state planes per rank up to
+$i$, the same argument in $T_i$ identifies both tests with $P_i$ on
+every pair. Here one uses the rank readers for that level. Replay with
+either compiled test as target, as in Part~I, then gives the respective
+self-SIT results. We return to the polynomial-induction matcher.
+
+\begin{lemma}[Reusing witnesses]\label{second:joinlemma}
+For all standard $A,B$ and variable indices $j$,
+\[
+\begin{aligned}
+ S&\vdash\forall p,a\ (F(p,a)\to D(p,a)),\\
+ S&\vdash\bs(A\to B)\to(\bs A\to\bs B),\\
+ S&\vdash\bs A\to\bs(\forall v_j A).
+\end{aligned}
+\]
+Both boxes admit necessitation over $S$.
+\end{lemma}
+
+\begin{proof}
+In an $S$-model, sharp polynomial induction gives induction for
+sharp properties up to $|x|$, by applying it to the property at
+the length of the argument. In particular bit comparison and
+the usual shift laws hold up to available lengths. A power needed
+to shift by $j\le |x|$ is available from the length jump at $j$
+(or by doubling the leading power for a nonzero length). Fixed
+multiples of such shifts use a fixed number of products.
+Marking just the last separator therefore requires only a single
+power of two. This proves the first assertion.
+
+For MP join the two given words in order, preserving the marks of
+both. If the first has length $n$, replace the high sentinel of
+the first by the second word, and on each directory tape add the
+second tape times $2^{32n}$ to the first. On states and masks use
+$2^n$. The support bounds give disjoint fields. Thus every local
+test has the old answer at its translated position. In particular
+the key computation and the group prefix witnesses for a given
+region depend only on its own digits and relative sizes. Checks
+of zero bits extend through padding because the inputs have the
+specified length bounds. All earlier-premise witnesses translate
+within their old word, with marked endpoints remaining marked.
+Now append one segment consisting of the fixed word $B$ and a
+separator. Its directory and states are standard constants.
+The last lines of the two given proofs are available to its MP
+test, with exactly the spellings $A\to B$ and $A$. Generalisation
+uses one old word and the segment $\forall v_j A$ in the same way.
+These operations prove the two implications by completeness.
+Finally a standard proof has standard witnesses, and all bounded
+tests of those fixed data have the same answers in every model.
+\end{proof}
+
+\section{Mixed replay and the upper bound}\label{second:mixed}
+
+For both algorithms, $T_0$ can combine $S$-proof words by ordinary
+concatenation and one further line, then apply Lemma~\ref{second:layout}.
+In particular $T_0$ proves distribution for $F$ too. There is a
+difficulty in applying Part~I to get D3. The short output proofs must
+use templates available in $S$, whereas the arithmetic of the replay,
+including the proof that a directory exists, is available in $T_0$.
+We separate where a template is proved from where it is printed.
+
+\begin{lemma}[Interpretation]\label{second:cut}
+In any $S$-model $M$ put $I_0=M$ and, for standard $r$, put
+\[
+ L(I)=\{x:\exists y\in I\ (x\le |y|)\},\qquad
+ I_{r+1}=\{x\in L(I_r):xL(I_r)\subseteq L(I_r)\}.
+\]
+Each $I_r$ is a definable initial substructure. Each positive stage
+satisfies all the $T_i$. Their intersection also does, and there each
+element is a binary length.
+\end{lemma}
+
+\begin{proof}
+For a multiplicatively closed additive cut $I$ containing one, $L(I)$
+is additive. Indeed for nonzero $u,v$,
+$|u|+|v|\le |uv|+1$, by polynomial induction on $u$ with $v$
+fixed, using $uv\ge 2\lfloor u/2\rfloor v$ in the step.
+Apply this to $u+1,v+1$ and double the product. The stabiliser of
+an additive cut contains one, is initial and additive, and is closed
+under multiplication by composition. The other operations are
+non-increasing in their principal argument. This proves closure
+and also gives the first-order definitions by finite iteration.
+
+All functional bounded formulas are absolute on such initial
+substructures, by induction on formulas. Fix one of them, parameters
+and an induction endpoint in $I_{r+1}$. A single element of $I_{r+1}$
+bounds the endpoint and all quantifier ranges needed through that
+endpoint. To see this, majorise each term by a polynomial, replace
+a bound variable by its majorant and repeat down the fixed finite
+formula. Take an ambient $w$ with $|w|$ above this common bound.
+Clip every quantifier to $|w|$ and keep its former bound as a guard.
+This is sharp and agrees throughout the range by induction on the
+formula. Successor induction to the endpoint now follows from
+ambient polynomial induction up to $|w|$, guarding the induction
+statement by the endpoint. This proves all required induction
+instances. The same argument applies to the intersection. For $x>0$
+in the intersection, each $I_r$ contains an element of length at
+least $x$ by membership in $I_{r+1}$. The least element of length
+$x$ is therefore in every $I_r$. Zero needs no witness beyond zero.
+\end{proof}
+
+Call a model with this last length property and all the $T_i$
+\emph{wide}. An auxiliary wide model will also be useful in the
+lower bound. It supports bounded minimisation and finite tables of
+any fixed elementary size in its parameters. More precisely, for a
+requested length one has a power of two by the length jump. For a
+fixed tower of length bounds choose the powers successively. Bound
+the partial table by such a power, and use bounded induction on the
+filled part with the local defining equations. Equivalently, bit
+comprehension with a length parameter suffices for a table of
+independently specified bits. This explains below the use of
+integer parts, maxima over bounded definable domains, and
+concatenation of internally finite lists. It is only in the auxiliary
+models that we use this much space.
+
+Let $J=I_1$. For the duration of this section write $\Box=\Box_P$.
+Write $J\Box A$ for the proof assertion with proof variable restricted
+to $J$ and check interpreted there. In the relational syntax guard
+unbounded quantifiers, retaining bounded quantifiers with bounds in
+$J$. This agrees with evaluation in $J$ by induction on the fixed
+formula. Standard numerals agree, including the code of $A$.
+Absoluteness of the bounded functional test then gives
+\begin{equation}\label{second:lift}
+  S\vdash J\Box A\to\Box A .
+\end{equation}
+
+\begin{lemma}[Mixed replay]\label{second:mixedlemma}
+For every fixed $A$,
+\[
+                     T_0\vdash\Box A\to\Box(J\Box A).
+\]
+\end{lemma}
+
+\begin{proof}
+Use first a shifted checker with \emph{both} free inputs guarded by
+membership in $J$. Its meaning in every $S$-model, on any pair, is
+that these are codes in $J$ and the ordinary $S$-proof test succeeds
+in $J$, by Lemmas~\ref{second:layout} and \ref{second:cut}. This
+second guard matters when the formula code is a variable. Denote the
+box using this shifted checker by $\Box'$.
+
+We give the changes to the linear replay of Part~I explicitly.
+In its finite library interpret a child letter by a unary predicate
+on the \emph{outer} domain. Its singleton hypothesis asserts unique
+existence there and membership of the selected number in $J$.
+For each graph or test on codes replace $\alpha(\vec x)$ by
+\[
+       \bigwedge_k (x_k\in J)\ \land\ \alpha^J(\vec x).
+\]
+All names for fixed codes still select their standard values.
+The guarded constructor template is valid because the child
+singletons supply arguments of the graph in $J$, the constructor
+there gives a unique code, and inclusion of $J$ is injective.
+The same reasoning gives each type and name comparison certificate.
+In particular the raw parent takes each child body once, with the
+membership clauses in the fixed graph. For the lifted line
+$\forall v(E(v)\to\Prf^{\exists}_{P'}(v))$, the consequent means
+that $v$ is the image of a code provable in $J$. At an axiom its
+certificates exhibit the actual axiom pattern in $J$. At an implication
+the singleton for its major line and those for its children identify
+the literal implication in $J$, so closure of ordinary proofs in $J$
+validates the cached implication between lifted lines. Generalisation
+uses the name singleton and the identical closure argument. At the
+fixed last formula the graph computes its standard code. This proves
+validity of the final implication to $\Box' A$ as well.
+
+These arguments work for arbitrary interpretations of the auxiliary
+letters satisfying the premises, in every $S$-model. Completeness in
+the finite auxiliary language yields fixed proofs from the base and
+finitely many \emph{original} polynomial-induction axioms. Thus the
+template substitution and rewrapping lemma applies. There is no
+induction on a predicate containing a child letter.
+
+Print these templates in an arbitrary $T_0$-model. The source and
+output streams now both use the polynomial-induction pattern. Its
+bodies are rank zero, with the same absence and bound tests, and the
+step uses halving. The fixed-pattern depth is covered by taking the
+maximum of $14$, the guard and library depth and the length of $A$.
+Protect all required guard positions as in Part~I. The new guard
+formulas on arithmetic codes have constant size. They neither introduce
+a new child copy in a raw description nor a new dependency in the
+printing order. In detail the candidate paths and the short readers
+of the source word are unchanged, the fixed slots per source token
+are enlarged by a standard factor for the new template and name
+costs, and the certificates precede the line and cache pass. Thus the
+two-tape construction and compaction give an ordinary $S$-proof $q$
+of $\Box' A$ with $|q|\le c_A|p|$, from each ordinary input $p$
+proving $A$. This use of sharp successor induction is in the
+\emph{printing} model. In particular it applies when the input has
+nonstandardly long lines. The layout lemma converts this assertion
+back to the literal outer box.
+
+Finally $S\vdash\Box' A\to J\Box A$, since the additional membership
+guard holds for the fixed target code. Necessitate this implication
+and use distribution in $T_0$.
+\end{proof}
+
+\begin{proposition}\label{second:upper}
+For $P=F,D$ and each fixed $A$, $T_i$ proves D3 and $\sit(P)$
+as in Theorem~\ref{second:separation}.
+\end{proposition}
+\begin{proof}
+Work first in $T_0$. Apply necessitation for $S$-theorems to
+\eqref{second:lift} and distribute to obtain D3 from mixed replay.
+For SIT choose the diagonal $g$ in $S$ satisfying
+\[
+                 S\vdash g\leftrightarrow(J\Box g\to\bot).
+\]
+Box its forward implication. Two distributions and mixed replay at
+$g$ yield $T_0\vdash\Box g\to\Box\bot$. Evaluate this last theorem
+\emph{inside} $J$ in an arbitrary $S$-model. It gives
+$J\Box g\to J\Box\bot$. Using \eqref{second:lift} and the diagonal
+we obtain $S\vdash C_P\to g$. We can therefore box this implication
+and distribute. Thus
+$\Box C_P$ implies $\Box g$, which in turn implies $\Box\bot$.
+This gives SIT. The results pass to $T_i$ by extension.
+In particular no cut occurs in either assertion of the proposition.
+\end{proof}
+
+\section{The simultaneous trace problem}\label{second:programme}
+
+For a model $M$ of $S$ put
+\[
+ \Tr_P(M)=X_P(M)=\{A:M\models\Box_P A\}, \qquad H_S=\Th(S).
+\]
+Here and below $A$ ranges over standard raw formulas, including open
+ones. The box is a regular closed formula even when its argument
+has a bounded constructor with repeated names. Thus the completeness
+and compactness statements in Part~I apply to all the box assertions
+used here. Validity of an open formula in a structure
+means truth under every assignment. Let $\mathcal A$ be the set
+of all these formulas. A pair of subsets is \emph{admissible} if
+\begin{equation}\label{second:admissible}
+ H_S\subseteq X\subseteq Y,\qquad
+ Y\text{ is closed under MP and generalisation}.
+\end{equation}
+
+\begin{theorem}[Simultaneous realisation]\label{second:joint}
+A pair $(X,Y)$ is $(\Tr_F(M),\Tr_D(M))$ for some $M\models S$
+if and only if it is admissible. Neither consistency nor effectiveness
+of the sets is required.
+\end{theorem}
+
+Necessity follows from Lemma~\ref{second:joinlemma}. To prove
+sufficiency we will prescribe finitely many positive and negative
+answers. Here is the construction, with its two main estimates stated
+in advance. If $P$ is a finite list of initial lines, write $P\vdash_S B$
+for availability from $P$ by the ordinary rules including unrestricted
+generalisation. A derivation can cite $P$ without printing the premises
+again. In length estimates count all tokens of the printed word including
+separators. The endpoints we wish to exclude are outside $P$.
+
+\begin{enumerate}
+\item Produce a wide model with an internal ordinary $S$-refutation of
+length $N$ but \emph{no} ordinary derivation of length $O(|N|)$
+of a forbidden $D$-conclusion from the designated initial lines $P$.
+Exclude also derivations of the same order of the forbidden
+$F$-conclusions from no initial lines. This is a logarithmic gap for
+two sets of requests at once.
+\item In this wide model use the refutation to issue long ordinary
+proofs of $P$, with carefully chosen lengths and final pieces.
+Pass to an $S$-substructure retaining these proof codes and directory
+witnesses. Any sufficiently long segment it admits can export only a
+formula from $P$. The total length of all shorter segments in any
+one accepted word is $O(|N|)$. Deleting the long ones contradicts the
+gap for any forbidden conclusion.
+\end{enumerate}
+In particular the first estimate has to survive \emph{arbitrary
+reuse} of the positive requests as premises. A shortest ambient
+refutation with no premises would not by itself give the estimate.
+We prove the two assertions separately. Throughout the argument
+$O$ denotes a bound by a standard multiple, and $o$ a bound by
+every positive standard rational multiple. All asymptotic comparisons
+are external statements about specified elements of the model.
+
+\section{Finite closure and coherent trimming}\label{second:gapsection}
+
+\begin{theorem}[Logarithmic gap]\label{second:gap}
+Let $Y\supseteq H_S$ be closed under MP and generalisation. Let
+$P\subseteq Y$, $R\subseteq\mathcal A\setminus Y$ and
+$G\subseteq\mathcal A\setminus H_S$ be standard finite lists. There
+are a wide model, a nonstandard $s$, and an ordinary internal
+$S$-refutation of token length $N$ with $|N|=O(s)$. For every
+standard $K$ the same model excludes both kinds of short proofs below.
+\begin{enumerate}
+\item An ordinary derivation of length at most $Ks$ from initial
+lines $P$ of a member of $R$.
+\item An ordinary proof of length at most $Ks$ of a member of $G$.
+\end{enumerate}
+\end{theorem}
+
+We first describe a first-order certificate $U_{P,R}(s)$.
+The external set $Y$ will be used to establish the existence of
+certificates on standard finite domains. No predicate for $Y$ occurs
+in the sentence. We then prove that every certificate excludes short
+derivations, even at a nonstandard scale. The next section will put
+the certificate and a refutation into one model.
+
+\subsection{Coding the two tables}
+Write $[x]_{i,j}$ for the $j$ bits of $x$ starting at offset $i$,
+zero-extended. Use $x*y$ for the concatenation of sentinel words.
+For clarity, as total numerical operations, set
+\[
+ E(x,j)=2^{\min(j,|x|)},\qquad f(x)=E(x,|x|\mathbin{\dot{-}} 1),
+\]
+\[
+ [x]_{i,j}=\MS(x,i)\mathbin{\dot{-}} E(x,j)\MS(\MS(x,i),j),
+ \qquad x*y=(x\mathbin{\dot{-}} f(x))+f(x)y ,
+\]
+where $\mathbin{\dot{-}}$ denotes truncated subtraction. Even in an $S$-model
+$E$ is specified by the length jump at the indicated minimum.
+In a wide model take
+\[
+ b=2^{8s},\qquad u=s^2,\qquad h=\bigl|\,\bigl|\,|s|\,\bigr|\,\bigr|+4,
+ \quad w=u+20 .
+\]
+In the actual assertion first existentially quantify $t$ with
+$\bigl|\,|t|\,\bigr|\le 8s+1$. Require
+$u,8s\le |t|=E(t,8s)$, use $b=|t|$, and read each small power
+$2^j$ with $j\le u$ as $E(t,j)$. Thus this assertion does not
+presuppose a total exponential in $S$.
+
+For \emph{each} seed $z\le b$ require two tables. Each has
+$b^8+1$ rows, a row being two $w$-bit fields, and is quantified
+by bounding its bit length by $2(b^8+1)w$. Repeating a row is
+harmless. Read the tables as relations by occurrence of a row,
+with the numerical object first and its level or label second.
+In mathematical notation write $H_l(x)$ for the first, $L_i(x)$
+for the second. Require the following.
+\begin{enumerate}
+\item $H_0$ includes every $x\le b$. At level $h$ include all
+$[z]_{i,j}$ with $i,j\le8s$, all powers $2^j$ with $j<u$, and
+all $x\le s$. For any $l$, propagate membership at $l+1$ down
+to $l$, and if $H_{l+1}(x),H_{l+1}(y)$ and $|x*y|\le u$, require
+$H_l(x*y)$.
+\item Require $L_0(x)$ whenever $H_0(x)$, and then also
+$L_0([x]_{i,j}+2^j)$ for $i,j\le u$. This restores the high
+sentinel of a slice. In particular every token subword, with its own
+sentinel, of a catalogue word of at most $u$ bits belongs to the domain
+$L_0$.
+\item On this domain impose the closure rules below, with the other
+four labels denoting names, formulas, eligible matrices and accepted
+conclusions, in that order. Require $L_4(\cl A)$ for $A\in P$ in the
+domain, and $\neg L_4(\cl B)$ for $B\in R$.
+\end{enumerate}
+
+Here are the closure rules in more detail. Use actual word constructors
+built from $*$ and the fixed tag codes. Quantifiers over the domain
+range over row indices with a label test. In particular they never
+enumerate all strings of $u$ bits.
+\begin{itemize}
+\item On the domain, label 1 is equivalent to being a string of $j$
+ticks and the variable terminator. Test this by joining
+$E(x,4j)$ with the terminator and comparing with $x$, for some
+$4j\le |x|$.
+\item Require label 2 at in-domain constructors with appropriately
+labelled arguments in the domain. Atomic arguments have label 1.
+For negation and binary connectives use label 2 on formula arguments,
+and for either kind of binder use label 1 on names and label 2 on
+the body.
+\item Propagate label 3 through atoms with all names different from
+$v_1$, through negation and both binary constituents, and through
+$\forall x(G\to B)$ if $G$ is the literal permitted guard for $x$
+and $B$ has label 3. In the last clause require the name and formula
+labels on $x,G$, and match the guard by its fixed diagrams over
+domain names. The output $x$ and each input must avoid
+$v_1,v_2,v_3,v_4$. An input must differ from $x$, but two inputs
+may coincide. The fixed parts of the guard avoid $v_1$. No ordinary
+bounded binder is needed in this rank-zero recursion.
+\item For a domain formula $x$ run the finite axiom patterns of $S$,
+binding each argument to a domain element $\le x$ with the
+appropriate label $1,2$ or $3$. Use actual code equalities for
+matching, including repeated holes, and the actual name inequalities.
+Check a finite basic axiom by equality with its code. A successful
+match requires label 4 on $x$.
+\item With $x,y$ in the domain, label 4 on $x$ and on $x\to y$,
+and label 2 on $y$, require label 4 on $y$. From a domain name $x$
+and accepted domain $y$ require label 4 on $\forall x\,y$ if this
+word is in the domain.
+\end{itemize}
+Unused arguments of a rule can be filled by repetition of an
+argument, for instance in the atom rules. These directions suffice.
+Extra positive labels need not be justified by shorter computations.
+
+\begin{lemma}[Standard certificates]\label{second:standardcert}
+For standard $s\ge2^{20}$, $U_{P,R}(s)$ holds in $\N$.
+\end{lemma}
+\begin{proof}
+Use $t=2^b-1$. Start the top level with the specified generators.
+At each step retain all the previous entries and add the permitted
+products. To check the capacity let $a=|s|$. The starting count
+plus one is at most $2^{8+2a}$, by summing
+$(8s+1)^2+s^2+s+1$. If there are $r$ entries, the next count
+plus one is at most $(r+1)^2$. Hence each count, before the separate
+insertion at level zero, is at most $2^{(8+2a)2^h}\le b$.
+Indeed $2^h\le48a$, $8+2a\le3a$, and $64a^2\le2^a\le2s$ for
+$a\ge20$, the quadratic bound following by induction. With
+$h+2\le b$ there are at most $b^2+1$ catalogue rows in all.
+The domain may consist of just the bottom words and the required
+restored slices. The number of rows for all five labels is at most
+\[
+            5(b^2+1)(1+(u+1)^2)\le b^8+1
+\]
+since $u\le b$ and $b\ge8$. The largest restored slice has at most
+$u+1$ bits. All fields fit, and repetitions fill any unused capacity.
+Use genuine names, formulas and eligible matrices, and for label 4
+use exactly the formulas of $Y$ in the domain. The local grammar
+rules are sound, successful patterns really are axioms, and the two
+proof rules follow by closure of $Y$. This verifies every condition.
+\end{proof}
+
+\begin{lemma}[Covered words]\label{second:covered}
+In a wide model with these tables, suppose all subwords of a word,
+including the word itself, belong to the domain. If it is a formula
+it receives label 2, if an eligible matrix it receives label 3, and
+if an axiom it receives label 4.
+\end{lemma}
+\begin{proof}
+Name recognition on subwords is exact since the code of $j$ ticks is
+$2^{4j}$. Induct by length on subwords that are formulas. Apply the
+constructor rule to the immediate subwords, and simultaneously apply
+the matrix rule when eligible. At a sharp binder the guard and
+body have smaller length. All the input names used to match the
+guard are present in its literal spelling, so the guard test succeeds.
+The rank-zero test has no further positive binder case. This is
+internal bounded induction, with table membership a bounded row scan.
+For an axiom use its actual pattern decomposition. Each needed
+argument is a subword, so has its required label and numerical code
+at most that of the enclosing word. The displayed equality of the
+assembled pattern and every side condition therefore give label 4.
+\end{proof}
+
+\subsection{An adaptive dyadic choice}
+For a proof of length at most $Ks$ it would be tempting to take
+the whole word for the seed. But $K$ is arbitrary and the seed
+has just $8s$ bits. To resolve this, the location of the threshold
+between short and long lines will depend on the proof.
+
+\begin{lemma}[Choice of threshold]\label{second:slice}
+Let $s$ be nonstandard and let $K,L$ be positive standard integers.
+For a word of length at most $Ks$ there is a nonstandard $t\le s$
+such that the distinct printed lines of length $>t$ form a standard
+finite list of size $r$ with
+\[
+                           (r+1)Lt\le s.
+\]
+\end{lemma}
+\begin{proof}
+Choose standard $d>2L(K+1)$ and put $a=\lfloor s/2^d\rfloor$.
+There are only standard finitely many occurrences longer than $a$.
+Indeed any fixed number $m$ of different such occurrences has total
+length greater than $ma$ by disjointness of the printed intervals,
+and $m$ can be chosen standard with $ma>Ks$. For $t_j=2^ja$,
+$0\le j<d$, let $r_j$ count these occurrences longer than $t_j$.
+An occurrence of length $b'$ contributes to $\sum_j r_jt_j$ at
+most $2b'$ by the geometric sum. Thus
+\[
+          \sum_{j<d}L(r_j+1)t_j\le L(2Ks+s)<ds.
+\]
+Some $j$ works, and passing to distinct spellings only improves
+the inequality. All these thresholds exceed every standard integer.
+The argument takes sums over standard finite sets only. In particular
+one can collect occurrences longer than $a$ by successively picking
+a new one if it exists. This necessarily stops before $m$ picks,
+without asking for a list of the other lines.
+\end{proof}
+
+\begin{lemma}[Coherent trimming]\label{second:trim}
+For nonstandard $s$ in a wide model, $U_{P,R}(s)$ excludes all
+ordinary derivations from $P$ of a member of $R$ of length $\le Ks$,
+for every standard $K$.
+\end{lemma}
+\begin{proof}
+Take such a derivation. Let $g$ bound the number of formula edges
+on any path inside a guard diagram, counting only formula children.
+This is standard even with nonstandard names. For $L$ use the
+number of binary paths of length at most $14+g+9$, tagging a
+unary formula edge by zero. The $14$ covers every explicit formula
+position of a schematic axiom, with a matrix counted as a hole,
+as in the sharp marking construction. Use Lemma~\ref{second:slice}
+and list the $r$ exceptional spellings.
+Mark paths through depth $14$ on those roots. Once, for each
+guarded binder so marked, add its connecting implication and all
+formula positions of the guard. If a marked binder already lies
+inside a guard these additional positions are already covered by
+that same guard. The connecting implication cannot itself be a
+binder. Thus this one enlargement gives the requisite closure for
+\emph{every} marked binder. Retain the immediate formula children
+too. All these words have original source paths among the $Lr$
+positions. Equality of spellings transports marks without restarting
+the descent.
+
+Define a map $f$ on formula words. At length $\le t$ it is the identity.
+On unmarked longer formulas put $f(B)=(v_0=v_0)$. Rebuild the remaining
+formulas with their own constructors, unchanged names and transformed
+formula children. This is a finite system on the marked spellings
+with strictly shorter dependencies. Solve it in order of length.
+In particular one need not recurse externally down the parse tree
+of a nonstandard word. The constructor equation holds also at short
+marked words since all their children are short.
+
+The equations preserve formulas. They preserve eligibility of a matrix
+by the same finite induction. At atoms the names do not change, the
+default is eligible, negation and the binary cases are immediate, and
+a guarded binder keeps the connecting implication and the entire
+literal guard. For the latter assertion induct on the marked words
+inside the guard, whose atomic names are unchanged. Only the body
+still needs the induction hypothesis for eligibility. A long schematic
+axiom therefore becomes an instance of the same pattern, by induction
+on the fixed displayed constructors and consistent replacement of
+its holes. The finite arithmetic axioms are short. An implication
+used in MP is either short, in which case its children too are
+unchanged, or has its root marked on the exceptional list.
+A generalisation conclusion has the same alternative. Hence
+\[
+ f(B\to C)=f(B)\to f(C),\qquad
+ f(\forall x B)=\forall x f(B)
+\]
+wherever the respective equation is used. Standard initial lines
+and the final formula are unchanged.
+
+Store the short words among the retained positions in the seed, in
+fields of $4t+1$ bits. Their total width is at most
+$Lr(4t+1)\le8s$. Choose the tables for this seed. The top catalogue
+contains the extracted fields, literal codes needed by the fixed
+constructors (they are standard), and the strings of $j$ ticks needed
+for names, since $4j\le4Ks<u$ and their codes are powers of two.
+Every transformed exceptional word is obtained by a standard finite
+number of joins from these entries. Indeed each required short child
+is in the seed, a longer unmarked child is the fixed default, and
+any other child was treated earlier in the finite order. Joining a
+tick string to the terminator supplies each needed name.
+Each intermediate result has $O(s)$ bits, below $u$, by induction
+on this finite construction adding the widths of its arguments.
+A join tree of standard height $d$ puts the result at level $h-d$.
+At a node, first lower the result on the shallower branch to the
+level of the deeper one, then apply the join rule. Here $h$ is
+nonstandard. To reach level zero there remains a genuinely internal
+step. With the result $x$ fixed, induct on $j\le h-d$ on the bounded
+row test $H_{h-d-j}(x)$. Every short line is already at level zero
+by its code bound $2^{4t+1}\le b$. Thus all the transformed lines,
+initial lines and all their subwords lie in the domain.
+
+Finally take the least line endpoint at which the transformed formula
+lacks label 4, if any. To see the bounded test explicitly let
+$x_1,\ldots,x_r$ be the exceptional codes and $y_1,\ldots,y_r$ their
+image codes. Given an endpoint read its preceding line of code $x$
+and token length $l$ by bounded scans. Test failure by
+\[
+  (l\le t\land\neg L_4(x))\ \lor\
+       \bigvee_{j=1}^r (x=x_j\land\neg L_4(y_j)).
+\]
+Only the listed parameters and the tables occur here. There is no
+predicate for $Y$ and no quantification over transformations.
+An axiom contradicts Lemma~\ref{second:covered}. In either inference
+case all required earlier labels are present, including those from
+$P$. For MP the new conclusion has label 2 by that same lemma.
+For generalisation the name has label 1 as a subword of the new
+conclusion. The displayed constructor identities now give label 4
+by the respective closure rules. This rules out a first failure.
+The final formula would be both accepted and excluded.
+\end{proof}
+
+\section{Certifying the tables and forcing a logarithmic gap}
+\label{second:diagonal}
+
+The proof of Theorem~\ref{second:gap} will change models twice. We
+first work in a wide model without an internal refutation. We need a
+size estimate for a proof \emph{in that model} of the numerical
+certificate. We then force a successful finite proof search in a new
+model while retaining the certificate. It is important to choose the
+search limit after establishing the first size estimate.
+
+\subsection{Numerical verification at exponential cost}
+Fix a wide model $W$ and a nonstandard $s\in W$. At scale $s$
+call an index $j$ small if $|j|=O(s)$, and a number $x$ nameable
+if $|x|$ is small. A printed formula has a \emph{brief} proof
+if it has an actual internal $S$-proof of small token length.
+Equivalently the length is bounded by $2^{cs}$ for some standard
+$c$. These are external conditions. One cannot apply induction
+to them directly.
+
+\begin{lemma}[Accumulation]\label{second:accumulate}
+Let $Q_i$ be a family of words given by a fixed elementary computation
+in $W$, for $0\le i\le n$, with $n$ small. Suppose $Q_0$ has a brief
+proof. For each $i<n$ suppose a proof prefix already containing $Q_i$
+can be extended to $Q_{i+1}$ at a small additional cost. Then $Q_n$
+has a brief proof. The same holds for a chain indexed by the successive
+binary prefixes of a nameable integer.
+\end{lemma}
+\begin{proof}
+For any nonstandard $d$, every small cost is below $2^{ds}$. Apply
+internal bounded induction to the assertion that $Q_i$ has a proof
+of length at most $(i+1)2^{ds}$. With the powers as parameters this
+is a bounded test on proof codes, using the elementary description of
+$Q_i$ and the ordinary proof test. It suffices to take $d\le s$ and
+fix bounds at $s$ for all powers and proof codes in this argument.
+The extension hypothesis gives the step, for each $i$ and witness.
+Thus the final bound works for every nonstandard $d\le s$. The least
+successful $d\le s$ is standard, since otherwise its predecessor would
+also work. This gives the claim, as $n+1$ is small. The binary version
+uses $i\mapsto\MS(x,|x|\mathbin{\dot{-}} i)$ for $0\le i\le |x|$. Similarly,
+if each of a bounded definable family has a brief proof, a single
+standard exponent coefficient works for all members. Minimise $d$
+in the bounded assertion with a universal index and a separately
+bounded proof witness for each index.
+\end{proof}
+
+Define the unary singleton description $N_x(v_0)$ by $N_0$ the zero
+atom, and for $2y+\epsilon>0$ put
+\[
+ N_{2y+\epsilon}(v_0)=
+ \exists v_1\,\bigl(B_\epsilon(v_1,v_0)\land N_y[v_1]\bigr).
+\]
+Here $B_0$ is the addition atom giving $v_0=v_1+v_1$, $B_1$ uses a
+further existential $v_2$ for the sum followed by the successor atom,
+and the bracket is equality-mediated replacement of $v_0$ as in
+Part~I. The word for a nonzero argument is a fixed front, depending
+on $\epsilon$, followed by the word for $y$, exactly once. This
+notation is used for a finite search within the proof. It does not
+change the quotation convention of either box. A standard formula
+pattern with a slot for $x$ is printed using $N_x$ with brackets at
+the variable indicated by the slot.
+
+\begin{lemma}[Numerical certificates]\label{second:numerical}
+At nameable arguments the following have brief proofs in $W$.
+\begin{enumerate}
+\item The singleton and vacuity certificates for $N_x$, vacuity at
+each fixed variable other than $v_0$.
+\item The correct values of addition, multiplication, half, length,
+$\MS$, truncated subtraction and the field and concatenation
+operations on the named numbers, and either true outcome of equality
+and order tests.
+\item True instances of a fixed test formed by Boolean operations
+and quantification over small ranges given by certified operations,
+provided the bounds are small throughout and the terms are nameable.
+Here one can also use tables of small bit length, with quantifiers
+over their row indices. In positive position one may additionally
+assert the existence of a nameable witness when the witness and the
+remaining true test can be certified in this way.
+\end{enumerate}
+The assertions in (2) and (3) are printed with the respective
+singleton descriptions in a fixed formula expressing the fact.
+\end{lemma}
+
+\begin{proof}
+The words $N_x$ have at most $c(|x|+1)$ tokens where $c$ exceeds
+the lengths of both fronts and the zero case. Their codes are an
+elementary family. For example, tabulate $N_i$ for $i\le x$ in fields
+of width $4c(|x|+1)+1$ by the rule looking back to $\lfloor i/2\rfloor$.
+Bounded induction gives existence, the word bound and uniqueness.
+This table for the \emph{definition} can be very large even in
+comparison with the proof being constructed.
+
+For vacuity, at zero use atomic vacuity. At a digit step propagate
+the child vacuity implication through the fixed front by the logical
+vacuity lemmas of Part~I. For example at $j\ne0,1$ the equality
+$v_0=v_1$ is vacuous in $v_j$ and one can propagate through
+$\forall v_0(v_0=v_1\to N_y)$, while at $j=1$ the outer binder
+itself suffices. The sum variable in $B_1$ is bound. This uses a fixed
+number of copies of the old description per step for each fixed $j$.
+Lemma~\ref{second:accumulate} along the bits now proves the vacuity
+claims. For unique existence use the zero axiom and the two fixed
+templates taking a unary singleton to the singleton of its double
+or of its double plus one. Their validity for arbitrary child
+predicates follows by functionality and totality of addition and
+successor. The just proved vacuity facts allow literal substitution
+in the fixed proofs. Accumulation gives the singleton certificate.
+
+More generally, associate each named value $x$ with a unary predicate
+letter and, in an arbitrary $S$-model, interpret this letter as the
+singleton of a value $\tau(x)$. To certify a fact about the selected
+values it suffices to give a briefly proved finite pattern entailing
+this fact for all such $\tau$. Any fixed first-order consequence can
+then be used. Prepend the singleton hypotheses for the finitely many
+letters actually used. This makes the implication valid under arbitrary
+predicate interpretations. Completeness, template substitution with
+the vacuity certificates, and MP with the singleton proofs give the
+desired printed consequence. In particular finitely many certified
+facts may be conjoined. The auxiliary induction axioms are still
+instances in the original language.
+
+The digit step certifies $\tau(2y+\epsilon)=2\tau(y)+\epsilon$,
+including the separately checked zero case. Certify successor by
+binary prefixes. For an even input use the two digit equations, and
+for an odd input use $(2y+1)+1=2(y+1)$ and the preceding successor
+fact. For addition start with both arguments shifted right by
+$|x|+|y|$ and work back to shift zero. At each step the old sum
+$z$ becomes $2z$, $2z+1$ or $2(z+1)$, the last case using the
+successor certificate. For multiplication traverse the bits of one
+factor, using $(2y+\epsilon)x=2(yx)+\epsilon x$ and the addition
+result. Each traversal has a small number of steps in the precise sense
+of Lemma~\ref{second:accumulate}, with the current equation as
+the elementary word family. Certify weak order by a difference and
+an addition, strict order by also taking a successor. This gives
+both outcomes of equality and order, and certifies truncated
+subtraction. The digit equations give half, then the length recursion
+along nonzero prefixes uses $|x|=|\lfloor x/2\rfloor|+1$. For a
+shift beyond the length use the zero clause, and otherwise apply
+the half equation successively through the requested shift, at most
+$|x|$ steps. The length jump certifies $E(x,j)$ from the lengths
+of the predecessor and its successor. This gives all the remaining
+operations by their displayed definitions. The bit lengths of
+intermediate arithmetic values are bounded by fixed polynomials
+in the input bit lengths, so they remain nameable.
+
+For a universal quantifier let the successive printed conclusions
+express $\forall v\le N_i\ \varphi(v)$, with the upper limit
+interpreted by its singleton. The conclusion at zero follows from
+the zero instance. Given the conclusion at $i$, the next instance
+and the successor certificate for $i$, discreteness proves the
+conclusion at $i+1$. These are fixed consequences as above. The
+printed family is elementary, so accumulation gives the interval
+claim even if no list of proofs of the individual instances was
+given. A false universal uses one counterexample. Quantified
+existentials are dual, and Boolean steps use propositional reasoning.
+This proves the assertion by induction on the fixed test. For a
+further positive existential, insert one named true witness and
+apply the existential introduction consequence. No enumeration
+of its possible values is required.
+\end{proof}
+
+For the test $U_{P,R}$ choose the positive witnesses $t$ and the
+two tables separately for each seed. The bit lengths of the tables
+are small, since $b$ and $2(b^8+1)(s^2+20)$ have binary length $O(s)$.
+All remaining quantification can be expressed by the signed tests
+in (3), meaning tests for which either true outcome can be certified.
+For example a closure implication over $H_{l+1}(x),H_{l+1}(y)$
+is checked by enumerating two catalogue rows with matching positive
+level fields, and searching for the output row. A guard match or
+an axiom pattern binds names and holes by enumerating label rows.
+All numerical operations on fields, including assembling a pattern,
+are those of (2). The bound on a name scan is a bit length, and the
+bound on the outer universal is $b$. Thus whenever $U_{P,R}(s)$ holds
+in a wide model its numerical instance has a brief proof.
+The same reasoning applies to a true $D(p,a)$ for nameable $p,a$.
+Choose its tapes, whose bit lengths are at most a constant times
+$|p|$, then check the sharp matrix, all of whose ranges are small.
+
+\subsection{A finite diagonal search}
+
+For a variable code $e$ and parameter $n$ use a fixed arithmetic
+test $\operatorname{Found}(e,n)$. Its intended target word has the
+following spelling, where $E_0$ denotes the body coded by $e$.
+\begin{equation}\label{second:goal}
+  \forall v_0\bigl(N_e(v_0)\to
+       \forall v_1\bigl(N_n[v_1]\to E_0\bigr)\bigr).
+\end{equation}
+The test existentially asks for $p$ with $\bigl|\,|p|\,\bigr|\le n$
+and for the codes of $N_e,N_n$, using their field-width bounds
+above. For each singleton code require a spelling table through
+the corresponding argument, of bit length at most the number of
+rows times the field width. Check the zero row, then the parity
+choice of front and concatenation to the half-indexed row at every
+positive index. Join the two answer fields and $e$ to the fixed
+headers of \eqref{second:goal}, including the equality-mediated
+part of the second header. Require $D$ of $p$ and this target code.
+This defines a test even on integers that fail to code a body.
+
+Take for $E_0$ a fixed relational formula expressing
+$\neg\operatorname{Found}(v_0,v_1)$ and now fix $e=\cl{E_0}$.
+Call \eqref{second:goal} with this body $G_n$. This construction
+uses a variable for the body code before fixing it. It involves
+no internal truth definition for $G_n$.
+
+\begin{lemma}[Search and refutation]\label{second:found}
+In a wide model,
+\[
+ \operatorname{Found}(e,n)\quad\Longleftrightarrow\quad
+ \exists p\ \bigl(\bigl|\,|p|\,\bigr|\le n\ \land\
+       p\text{ is an ordinary }S\text{-proof of }G_n\bigr).
+\]
+If $n$ is nonstandard, a hit gives an ordinary $S$-refutation of
+length $N$ with $|N|=O(n)$.
+\end{lemma}
+\begin{proof}
+The spelling tables exist and determine the exact printed words
+by the induction in Lemma~\ref{second:numerical}. The headers insert
+each word precisely once. Lemma~\ref{second:layout} identifies the
+remaining test with the ordinary proof check. For a hit, the proof
+of $G_n$ is brief at scale $n$, since $|p|=4\ell(p)+1$. A positive
+search certificate is brief at that same scale. In fact $p$ is
+nameable there, the spelling tables have small bit lengths since
+$e$ is fixed and $n$ is small at its own scale, and we just established
+the positive certificate rule for $D$. The two certified patterns
+assert opposite things about the same selected values $\tau(e)$
+and $\tau(n)$, by the choice of the body. The fixed implication
+from them to $\bot$ therefore gives a brief ordinary refutation.
+This step uses only the two literal patterns and the numerical
+certificates. It does not assert soundness of any internal proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{second:gap}]
+Take the conjunction $U=U_{P,R}\land U_{\varnothing,G}$. For the
+second assertion use the closed set $H_S$. Take an ultrapower of
+standard arithmetic over a nonprincipal ultrafilter on $\N$, and let
+$s$ be the class of the identity sequence. This is a wide model.
+By transfer it has no ordinary internal $S$-refutation, since the
+standard proof test is correct and $S$ is sound there. By
+Lemma~\ref{second:standardcert} it satisfies $U(s)$. By numerical
+verification choose a standard $k$ so that the printed instance
+$\widehat U_s$ has an ordinary proof of length $\le2^{ks}$.
+Here $\widehat U_s$ is a fixed formula for $U$ universally guarded by
+the singleton $N_s$ at its one argument. Set $n=(k+2)s$.
+
+We claim that for every standard $j$ some $S$-model and element
+$x$ satisfy
+\begin{equation}\label{second:challenge}
+    j<x,\qquad x\in I_j,\qquad U(x),\qquad
+             \operatorname{Found}(e,(k+2)x).
+\end{equation}
+Otherwise in every $S$-model the first two conditions imply that
+$U(x)$ entails the denial of this search. Use that semantic
+implication as a fixed template in the source ultrapower. At scale
+$|s|$ one can certify the values of $j,e,k+2$, the inequality $j<s$
+and the product defining $n$. One can also certify $s\in I_j$ at this
+scale. The formula for $I_j$ is fixed, zero belongs, and the step
+from any element to its successor holds in every $S$-model by
+Lemma~\ref{second:cut}. Apply these two fixed templates successively
+to the printed memberships at $0,\ldots,s$, with the corresponding
+successor certificates. The number of steps is small at scale $|s|$.
+Thus the consequence rule of Lemma~\ref{second:numerical} gives a
+proof of
+\[
+                          \widehat U_s\to G_n
+\]
+of token length $\le 2^{c_j|s|}$ for a standard $c_j$.
+In particular the proof of $\widehat U_s$ itself has not yet been
+used. For every fixed $c_j$, $c_j|s|\le s$. Join the implication
+proof and the earlier proof of $\widehat U_s$ and append $G_n$.
+Its length is at most $2^{ks}+2\cdot2^s+1$, since the last formula
+already occurs within the implication. For nonstandard $s$ four
+times this bound plus one is less than $2^{(k+2)s}$. The resulting
+proof code therefore has double length at most $n$. By
+Lemma~\ref{second:found} this would refute $S$ internally in the
+source model, a contradiction.
+
+The requirements \eqref{second:challenge} decrease with $j$ since
+the stages are nested. Compactness with one distinguished element
+gives a single point $s'$ satisfying them all. Pass to the intersection
+of the stages. It is wide by Lemma~\ref{second:cut} and contains $s'$.
+Both assertions $U$ and $\operatorname{Found}$ pass to this intersection.
+Indeed for a bound $a$ in the intersection every ambient $y$ with
+$|y|\le a$ belongs to it, by initiality and availability there of
+a number of length $a+1$. Apply this twice for double-length
+bounds. Thus the leading witnesses, the tables and the spelling
+witnesses are retained. The other tests are absolute by bounded
+quantification, including the checker, with the same length jumps
+and the same index ranges. Conversely witnesses in the intersection
+work outside, so even the universal over seeds causes no issue.
+The hit yields the desired refutation with $|N|=O(s')$ by
+Lemma~\ref{second:found}. The two applications of
+Lemma~\ref{second:trim} at $s'$ give both exclusions. Finally $N$
+is nonstandard, since a proof of standard bounded length has
+standard code and cannot refute $S$. Rename $s'$ as $s$.
+\end{proof}
+
+\section{Issuing a finite list of ordinary proofs}\label{second:issued}
+
+Fix the wide model of the gap theorem, its refutation of length $N$
+and the finite list $P$. The next task is to arrange that the proof
+words for $P$ and their witnesses survive a substantial thinning of
+the model. Unary names are useful here because the only token in a
+run of ticks has digit zero. We shall place all occupied nibbles
+near a fixed grid. Simple padding between lines would leave the
+interiors of nonstandard lines uncontrolled, so we first transform
+the formulas \emph{within} the refutation.
+
+\subsection{The alignment scale}
+Let $u=|N|$, $h_0=|8u|$ and $L=16\cdot 2^{h_0}$. Choose the group
+width $g$ and page width $\rho$ by the directory rules with $e=L$
+and $h=h_0$. Let
+\[
+             M=\rho\left\lceil 2^{L-1}/\rho\right\rceil+h_0.
+\]
+We have
+\begin{equation}\label{second:parameters}
+ 64u\le L=O(u),\qquad |M|=L,\qquad
+ \rho N^4+h_0<M,\qquad h_0<\rho .
+\end{equation}
+Indeed $8u<2^{h_0}\le16u$, and
+$2^{\lfloor L/2\rfloor}\le\rho<2^{\lfloor L/2\rfloor}+g$
+with $g=O(L)$. Thus the rounding and extra $h_0$ fit below $2^L$,
+and $\rho N^4<2^{L-1}$. A single region of length $M$ has precisely
+these directory parameters, since $|L|=h_0+5$. Every piece is full,
+and the last piece starts at a page boundary. An important feature
+is that $L$ is the \emph{least} binary length admitting piece depth
+$h_0$.
+
+For a word $w$, let $\mathcal B_c(w)$ mean that its length and
+every non-tick position are within $c$ of a multiple of $\rho$.
+The positions are relative to the beginning of $w$. Concatenating
+words with bounds $c,c'$ gives bound $c+c'$. When the left length
+is an exact multiple of $\rho$ one can take $\max(c,c')$ instead.
+
+\begin{lemma}[Alignment within formulas]\label{second:alignment}
+For each fixed $A$ there is an ordinary internal $S$-proof of $A$
+whose lines $B$ all satisfy $\mathcal B_k(B)$ for a common standard
+$k$. Its token length plus $\rho$ times the number of its lines
+is at most $\rho N^3$.
+\end{lemma}
+\begin{proof}
+Choose a standard cutoff $a\ge4$ large enough to cover the printed
+lengths of $\bot$, the finite arithmetic axioms, the length graph
+and the fixed shift matrix. Use the injection
+\[
+            \eta(i)=
+             \begin{cases}i&i\le a,\\ i\rho&i>a.\end{cases}
+\]
+It fixes the reserved names, preserves name inequalities, and
+$\mathcal B_{a+1}(v_{\eta(i)})$ holds for every $i$. Choose a standard
+$C\ge10(a+1)$ so large that each fixed guard diagram, with names
+renamed in this way, and each of its formula subdiagrams satisfies
+$\mathcal B_C$. Such a $C$ exists by adding the radii of the fixed
+number of tags and name slots. In particular occurrences of the
+fixed length and shift graphs keep their literal spelling.
+
+Put $E=(v_0=v_0)$ and $Z_j$ the zero atom on $v_j$. A prefix for
+padding a formula $B$ gives
+\[
+                 \operatorname{pad}_i(B)=((Z_j\to E)\to B),
+ \qquad
+     j=\rho\bigl(\lfloor d/\rho\rfloor+2\bigr)-d,\quad
+     d=i+7+\ell(B).
+\]
+The prefix has length $j+7$, $\rho<j\le2\rho$, and $i$ plus the
+new length is a multiple of $\rho$. The antecedent $Z_j\to E$ is
+a theorem by reflexivity and the first implication scheme. It is
+eligible in a rank-zero matrix because $j\ne1$.
+
+Define a literal translation $U$ on formula words. Rename all
+names by $\eta$ and use the following local rules.
+\begin{enumerate}
+\item Keep atoms in their renamed spelling. At negation or either
+binder, form the ordinary node with translated child. Keep it when
+it satisfies $\mathcal B_C$, and otherwise apply
+$\operatorname{pad}_0$ to the entire node.
+\item At a binary connective with tag $\alpha$ and translated
+children $X,Y$, keep $\alpha XY$ when it satisfies $\mathcal B_C$.
+Otherwise, if $\mathcal B_C(X)$, use
+$\alpha X\operatorname{pad}_{1+\ell(X)}(Y)$.
+In the remaining case use
+$\alpha\operatorname{pad}_1(X)\operatorname{pad}_0(Y)$.
+\end{enumerate}
+Thus, in particular, the left argument of a guarded implication
+is never padded. Each name costs at most $\rho$ times its original
+length and each constructor introduces at most $6\rho$ padding
+tokens. A length induction gives
+$\ell(U(B))\le8\rho\ell(B)$. This recursion is available in the
+wide model. For input lengths $\le l$ tabulate the resulting words
+for codes below $2^{4l+1}$, with fields of width $32\rho l+1$.
+Use a default on nonformulas and process by increasing length,
+reading the unique frame at each formula. The field bound, total
+table size and local test are elementary. Bounded induction supplies
+the table and proves uniqueness and coherence on smaller inputs.
+
+Every translated word either satisfies $\mathcal B_C$, or has
+length a multiple of $\rho$ and satisfies $\mathcal B_{12C}$.
+Here are details preventing accumulation of displacement with depth.
+In either case its length alone is within $C$ of a multiple.
+Consider a block $X\,\mathrm{pre}_j\,Y\,B$, where
+$\mathrm{pre}_j$ is the padding prefix, $X,Y$ have bound $2C$, $B$
+satisfies the inductive alternative, and the total length is an
+exact multiple. Then $j$ is within $5C+7$ of a multiple and
+$\mathrm{pre}_j$ has bound $5C+14$. The part before $B$ therefore
+has bound at most $9C+14\le12C$. If $\mathcal B_C(B)$ its starting
+position is within $C$ of a multiple. Otherwise that position is
+exactly aligned. This proves the claimed bound in both cases.
+It applies to outer padding, to inner padding after the tag and a
+narrow left child, and to each separately aligned block of the
+two-padding case. The unpadded cases and atoms already satisfy
+$\mathcal B_C$.
+
+The translation preserves eligible induction matrices. On each guard
+diagram there is exactly the renaming, by the choice of $C$ applied
+also to all its subdiagrams. The active-name and inequality tests
+persist. In a guarded binder the implication therefore retains the
+guard, possibly padding the body. The outer binder itself can
+subsequently be padded. Each padding adds an eligible implication,
+so induction on formula length proves the assertion, including
+absence of $v_1$. The rank-zero recursion uses no positive case of
+the ordinary bounded binder.
+
+We now explain why this is a transformation of proofs. For each
+constructor its translated result and the result of applying that
+constructor to the translated arguments, with names renamed, imply
+each other by fixed Hilbert derivations. At a padding, use the
+theorem $Z_j\to E$ to detach, and the first implication scheme in
+the other direction. Move the two implications through a binary
+connective by propositional logic. At each schematic axiom first
+print the actual axiom obtained by inserting the translated holes
+and renamed names. Its side conditions hold by injectivity and the
+matrix assertion. Bridge from this axiom to the translation of
+the original line by induction on the \emph{fixed outer pattern}.
+At a formula hole the two sides are identical. Use contraposition
+for negation, implication composition in the appropriate variances
+for implication, both directions for equivalence, and generalisation
+and quantifier distribution for the universal binder. For any
+explicit ordinary bounded binder in these patterns, its body is
+a single formula slot. Hence there is literal identity of the two
+bodies, with just the possible outer padding to remove or introduce.
+This syntactic check avoids requiring a further congruence rule.
+The finite arithmetic axioms and $\bot$ are fixed literally by
+choice of $a,C$. At MP derive the ordinary implication of the two
+translated formulas from the translated major and detach. At
+generalisation, generalise at the renamed variable and reintroduce
+any outer padding. The argument uses no substitution inference.
+
+For the length accounting put
+$\Phi(w)=\ell(w)+\rho\,\#\{\text{separators of }w\}$.
+Each step above adds $O(\rho N)$ to $\Phi$, and all the added
+lines have a standard radius. Indeed the fixed bridges have a
+standard number of lines, each consisting of boundedly many
+translated words, renamed names, padding prefixes and fixed symbols.
+The padding indices used at these nodes are at standard distance
+from multiples of $\rho$ by the alignment calculation. This
+argument for each step does not use external induction on the
+number of lines. For any nonstandard $c\le N$ use the elementary
+invariant that a prefix $w$ has an ordinary derivation containing
+$U(B)$ for every line $B$ of $w$, all lines of the derivation
+satisfying $\mathcal B_c$ and its cost at most $\ell(w)c\rho N$.
+The empty derivation starts the induction. Every standard cost
+coefficient and every standard radius in a local extension is
+below $c$. The preceding constructions prove the step, so bounded
+induction on prefix length gives the invariant for the whole
+refutation. Minimise $c$ as in Lemma~\ref{second:accumulate} to
+obtain a standard coefficient. The result contains $\bot$.
+Append a fixed proof of $\bot\to A$ and detach. Since $N$ is
+nonstandard the cost, $O(\rho N^2)$, is at most $\rho N^3$,
+with a possibly larger standard radius.
+\end{proof}
+
+\begin{lemma}[Exact placement]\label{second:placement}
+For all $A\in P$ one can choose ordinary proofs of length exactly $M$
+with a common first $h_0$-piece ending in the variable terminator.
+Outside this piece all non-ticks occur in the last $d$ positions
+of the \emph{first} piece of some page, for a common standard $d$.
+Only the first and the final piece may end in a non-tick. In the
+last piece the final separator, the complete spelling of $A$ and
+the preceding separator all lie within these $d$ positions.
+\end{lemma}
+\begin{proof}
+First precede each line $B$ of Lemma~\ref{second:alignment} by the
+one-line axiom
+\[
+                          E\to(Z_j\to E).
+\]
+It costs $j+11$ including the separator. Choose $\rho<j\le2\rho$
+so $j+12+\ell(B)$ is a multiple of $\rho$. The pair costs at
+most $3(\rho+1+\ell(B))$ and has radius at most $2k+30$, by
+the congruence for $j$ and the bound on $B$. Each pair starts
+exactly on a page boundary relative to this middle word. A bounded
+induction on the old proof forms a valid word $V$ containing all
+old lines with size at most $3\Phi$ and the new radius. Earlier
+premises remain available, and in particular the old final
+justification for $A$ remains available.
+
+Take a common standard $K$ bounding the new radii and
+$\ell(A)+2$ for the finite list. Use $d=2K+40$. Prepend the axiom
+$E\to((v_{h_0-7}=v_i)\to E)$ where $i=\rho-(K+20)$.
+After $V$ append another filler $E\to(Z_j\to E)$ and then $A$
+again using its available justification. The first header through
+$v_{h_0-7}$ has length $h_0$. It is followed by $i$ ticks. The
+middle word from the terminator of $v_i$ through the zero tag of
+the last filler has length $\ell(V)+11$ and radius at most
+$K+11$. Its start is at $h_0+\rho-(K+20)$. Thus its non-ticks
+are within $2K+31$ positions to the left of an endpoint
+$h_0+l\rho$, always strictly before its last token. The remaining
+part after the $j$ ticks is the terminator, $E$, a separator,
+$A$ and the final separator, of length $\ell(A)+6\le d$.
+Choose $j$ to fill the left-over space exactly. This is possible
+since $\ell(V)\le3\rho N^3$ and \eqref{second:parameters} leaves
+room for all headers and the ending. The last $h_0$-piece starts
+at a multiple of $\rho$. All the stated properties follow.
+\end{proof}
+
+\subsection{Separation of keys}
+Take the dictionary keys of pieces from the chosen words and call
+their set $\mathcal K$. A standard prefix of length $d$ of the
+reversed digits determines the rest of each source piece. A first
+digit equal to the variable terminator identifies the common first
+piece. Otherwise all digits after that prefix are zero. Hence
+$\mathcal K$ is externally finite, even though the number of pieces
+need not be. Further, any source prefix starting with a separator
+starts with the sequence
+\begin{equation}\label{second:tag}
+                  13,\quad\operatorname{reverse}(A),\quad13
+                       \qquad(A\in P).
+\end{equation}
+
+Write $x\ll_L y$ for positive quantities if $2^v x\le y$ for some
+integer $v$ with $L=O(v)$, $v>0$. We call such scales separated.
+A fixed polynomial factor in $L$ can be inserted on the smaller side
+without destroying separation, by halving a witnessing exponent.
+Indeed for each standard $b$ the inequality $n^b<2^n$ holds beyond a
+standard threshold, by bounded induction using
+$(n+1)^b\le2n^b$ for $n$ sufficiently large. Here and below a
+power used in a bounded induction over $n\le u$ is bounded using a
+length parameter for $u+1$. Thus a nonstandard half of a witnessing
+exponent absorbs any fixed-degree polynomial in $L$.
+
+\begin{lemma}[Rigidity of early digits]\label{second:divergence}
+Consider two key computations of nonstandard depths $h,h'$,
+with $L=O(2^h)$ and $L=O(2^{h'})$. If their keys are not separated
+in either direction, then $h=h'$ and their reversed digits agree
+on every fixed standard prefix. In particular the distinct members
+of $\mathcal K\cup\{\rho\}$ are pairwise separated, and
+$N\ll_L c\ll_L\rho$ for each $c\in\mathcal K$.
+\end{lemma}
+\begin{proof}
+If $h<h'$, \eqref{second:keybounds} gives an exponent difference
+of at least $(6-5)2^h$ even at $h'=h+1$. Suppose the depths are
+equal and the first difference is at a standard digit. The two
+partial keys just after this difference are standard, say $x<y$.
+The smallest possible difference
+$\pi(a,t+1)-\pi(a,t)=a+t+2$ at $t\ge16$ is at least 18.
+Hence $(y+16)/(x+33)>1$. At every further step the ratio with
+these offsets is at least its square by the two quadratic inequalities
+in Lemma~\ref{second:layout}. In a fixed standard number of further
+steps it reaches at least two, say at depth $m$. Bounded induction
+now gives a ratio at least $2^{2^{h-m}}$ at the end. This implies
+separation. Distinct source keys must differ in their first $d$
+digits. Finally their exponent bounds are $1+3L/16$ and $1+5L/16$
+up to the fixed offsets, while $N<2^{L/64}$ and
+$\rho\ge2^{\lfloor L/2\rfloor}$. This proves all assertions.
+\end{proof}
+
+\section{Sparse arithmetic and gaps in bit changes}\label{second:sparse}
+
+The difficulty in retaining exactly the intended long proofs is
+closure under arithmetic. Merely requiring most bits to be zero
+would lose closure under subtraction. Moreover, multiplying long
+integers creates carries. We use distance to dyadic multiples to
+track both effects.
+
+Work in the ordered fraction field of the integer differences of
+the wide model. Write $\mathbb Z_W$ for its integers from the
+difference ring. All integer coefficients and exponents below are
+from this ring unless declared standard. Euclidean division in
+the wide model gives an integer part for each fraction. For
+negative exponents take reciprocals. Comparisons among any of the
+fixed rational expressions used in internal inductions can be
+made by clearing denominators and representing signed integers
+by pairs of natural numbers. The powers used are bounded by fixed
+elementary bounds on the indicated intervals. Thus these inductions
+reduce to bounded inductions in the wide model.
+
+For $x\in\mathbb Z_W$ and $j\ge0$ use nearest rounding
+\[
+  r_j(x)=2^j\left\lfloor x/2^j+1/2\right\rfloor,\qquad
+  D_j(x)=|x-r_j(x)|.
+\]
+Bars on a difference denote absolute value. Thus $D_j$ is the
+distance to $2^j\mathbb Z_W$, also on signed differences. For
+$x\ge0$ put
+\[
+  \mathcal P(x)=\{0\}\cup\{i\ge0: D_{i+2}(x)\ge2^i\}.
+\]
+Call the members of $\mathcal P(x)$ active positions. Every change
+between bits $i$ and $i+1$ makes $i$ active, since the low residue
+modulo $2^{i+2}$ lies between $2^i$ and $3\cdot2^i$. Conversely
+at any positive active position at least one of those two bits is
+set.
+
+\begin{definition}\label{second:allowed}
+Form a family of allowed supports by closing the following sets of
+positions under subsets, standard finite unions and pointwise set
+sums.
+\[
+ \{a\},\quad [-kL,kL],\quad \rho\mathbb Z_W,\quad
+ \{jc:j\in\mathbb Z_W,\ |j|\le kL\}\ (c\in\mathcal K),\quad
+ \{b/2^j:j\in\mathbb Z_W,\ j\ge0\}.
+\]
+Here $a$ is arbitrary, $k$ is standard and $0\le b=O(M)$.
+The sparse domain $V$ consists of the wide-model numbers $x$
+of binary length $O(M)$ for which $\mathcal P(x)$ is allowed.
+\end{definition}
+
+The definition is external. A different finite expression for
+the support may be used for every element. The last kind of set
+will ensure that the printed length graph retains its witnesses.
+
+\begin{lemma}[Closure under carries]\label{second:carry}
+$V$ is closed under addition, nonnegative differences,
+multiplication and every right shift of its members.
+\end{lemma}
+\begin{proof}
+First, if no position in $[a,t)$ is active, where $0\le a<t$,
+then $D_t(x)\le 2^a$. At scale $a+1$ this follows from nearest
+rounding. At an inactive $i$, $r_{i+2}(x)$ is strictly within
+$2^i$ of $x$, so is also the nearest multiple at level $i+1$.
+Induct from $a+1$ to $t$. In particular, if
+$D_{i+2}(x)\ge2^{i-1}$, an active position occurs within two of
+$i$, by using $a=i-2$ or the origin. Since
+$D_j(x\pm y)\le D_j(x)+D_j(y)$, the active positions of a sum
+or difference lie within two of the union of the two supports.
+Also
+\[
+ D_{i+2}(\lfloor x/2^l\rfloor)
+             \le 1+2^{-l}D_{i+l+2}(x).
+\]
+Thus an active position of the shift either is within two of
+the origin or lies within two of the translated support.
+
+For the product, suppose $i$ is active and take $k\ge2$ with
+$2(i+2)<2^k$. We claim that there are active $r$ of $x$ and $s$
+of $y$ with $|r+s-i|\le k+1$. Suppose otherwise. Write $a=i-k$
+and $t=i+2$. Then $a>0$ by the two origins, and there is no such
+sum in $[a-1,t)$. For $0\le j<t$ the difference
+$\Delta_j=r_j(x)-r_{j+1}(x)$ equals $z2^j$ with $|z|\le2$,
+by the rounding errors. When it is nonzero, some $r\in[j-1,j]$
+is active, by the preceding rounding observation at $j-1$ or the
+origin at $j=0$. In particular $j\le a$ since $s=0$ is allowed.
+No position $s$ of $y$ in $[a-j,t-j)$ is active, since then
+$a-1\le r+s<t$. Consequently
+\[
+      D_{t-j}(y)\le2^{a-j},\qquad
+      D_t(\Delta_j y)\le2\cdot2^a .
+\]
+For the latter bound multiply the witnessing nearest multiple by
+$z2^j$. The zero difference satisfies the same estimate.
+Bounded induction on $j$ starting at $r_0(x)=x$ gives
+$D_t((x-r_j(x))y)\le2j\,2^a$ by the triangle inequality. At $t$
+the removed product $r_t(x)y$ is a multiple of $2^t$, giving
+$D_t(xy)\le2t\,2^a<2^i$, a contradiction.
+The lengths of the arithmetic outputs are $O(M)$ by elementary
+length bounds. Every active position of the product is therefore
+$O(M)$, so a single $k=O(L)$ suffices. The claimed support is
+contained in the sum of the two supports enlarged by an allowed
+band.
+\end{proof}
+
+\begin{lemma}[The sparse model]\label{second:sparsemodel}
+With the induced operations and their relational graphs, $V$ is
+an $S$-model. Sharp functional formulas are absolute between $V$
+and the wide model on parameters from $V$.
+\end{lemma}
+\begin{proof}
+Every number $O(M)$ has length $O(L)$, hence belongs to $V$ by
+a single band. In particular lengths of members and all numbers
+below these lengths belong to $V$. The previous lemma gives the
+algebraic closure, including the witnesses for discrete order.
+For every $j=O(M)$ the number $2^j$ is retained by its single
+set bit, and $2^j-1$ by subtraction. This supplies the length
+jumps and the powers needed in the graph of $\MS$. Quotients
+by powers of two belong by shift closure and their defining
+inequalities are absolute. The elementary basic axioms thus hold.
+Sharp quantifiers have identical ranges in the two structures by
+the length observation, so sharp formulas are absolute.
+
+To check the printed length formula, the witnesses for a jump
+at $j$ can be chosen along
+\[
+      k=\MS(j,l),\qquad 0\le l\le |j|.
+\]
+Mark these $k$ on one tape and put the low $k$ bits of $k$ at
+positions $k,\ldots,2k-1$ on a second tape. Distinct positive
+chain entries are at least a factor two apart. Thus the fields
+do not overlap and each really stores $k$. The entry zero needs
+no payload. The marks include $j$ and every positive marked entry
+has its half marked, which are the local links required by the
+graph. These two tapes exist by bit comprehension in the wide
+model. Each set bit lies at a position $k+s$ with $s\le |j|$.
+For $j=O(M)$ this is within $O(L)$ of $j/2^l$. The allowed
+sets therefore retain both tapes, using the implication from
+activity to a nearby set bit. The checks of the relational graph need
+a further absoluteness argument, since $V$ need not be initial.
+First, a positive retained integer that fails to be a power of
+two in the ambient model has a nontrivial odd divisor in $V$.
+Shift it by the position of its least set bit. Both that position
+and the complementary power of two belong to $V$, so its failure
+of the divisor test is witnessed there. Conversely an ambient
+power passes the test in $V$ because halves of even divisors are
+retained. Second, quotients by retained powers are right shifts
+and the remainders are differences in $V$. This makes the bit
+mark and field tests absolute, with all witnesses, including
+the result of two successive divisions to read a field. Finally
+every ambient power marked on a retained tape lies below the
+tape value and belongs to $V$. Thus even for arbitrary certificates
+the universal check over marked powers in $V$ enforces every
+ambient local link. The ambient soundness proof for the length
+graph applies, and the constructed tapes prove existence. Hence
+the printed graph has exactly the intended interpretation.
+
+Finally suppose a sharp induction instance has its base and half
+step in $V$. For any $x\in V$, all $\MS(x,l)$ belong to $V$.
+Starting with zero at $l=|x|$, use bounded induction in the wide
+model on the reversed chain. Absoluteness gives the step at each
+of these elements. This proves the instance at $x$ and hence
+the full polynomial-induction scheme.
+\end{proof}
+
+\begin{lemma}[Admission]\label{second:admission}
+$V\models\bfw A$ for every $A\in P$.
+\end{lemma}
+\begin{proof}
+Use the issued proof of Lemma~\ref{second:placement} as a single
+region. Every nonzero digit is in the first $h_0$ positions of
+a page. Thus set bits of the proof code, including its sentinel,
+and of the rank planes lie within $O(L)$ of $\rho\mathbb Z_W$.
+For the latter use that no tick is a formula head. The same holds
+of page fields at offsets $8i$ for page starts $i$. Group fields
+away from page starts vanish. Indeed only the first group in a
+page can contain hits, and a group counts towards the end of the
+page. Each remaining field uses width $L+3$.
+For a dictionary key $c$ the row addresses are
+\[
+     w\pi(c,j)=w\pi(c,0)+wjc+w\pi(0,j),\qquad 0\le j\le h_0.
+\]
+The coefficient $wj$ is $O(L)$ and the remaining displacement,
+including the field width, is $O(L)$ since $wh_0^2=O(2^{h_0})$.
+The row is therefore covered by a translate of the allowed
+multiples of $c$ plus a band. The union over $\mathcal K$ is finite.
+All unused bits are zero, and all lengths are $O(M)$. Thus the
+actual witnesses from the wide model belong to $V$. With them
+fixed the test is sharp, proving the assertion.
+\end{proof}
+
+\subsection{An exclusion lemma for the allowed sets}
+
+We now show that an integer from $V$ cannot have frequent bit changes
+on a scale far from every permitted spacing. The dyadic sets in
+Definition~\ref{second:allowed} require care. Their small terms
+are harmless, but their large terms can approach a multiple of the
+page spacing by cancellation. The linear elimination below deals
+with this possibility.
+
+For a positive length $H$, call an interval substantial if its
+length is at least $H/k$ for some positive standard $k$. A set has
+gaps at $H$ if every substantial interval contains a substantial
+subinterval missing the set. This property passes to finite unions
+by successively shrinking the interval, and to an enlargement by
+errors of size $o(H)$ by taking the middle half of a missing interval.
+
+\begin{lemma}[Dyadic sums]\label{second:dyadic}
+For fixed field elements $\beta_1,\ldots,\beta_d$ with $d$ standard,
+the set
+\[
+               \left\{\sum_{i=1}^d 2^{j_i}\beta_i:
+                         j_i\in\mathbb Z_W\right\}
+\]
+has gaps at every $H>0$.
+\end{lemma}
+\begin{proof}
+Use induction on $d$, the empty sum giving a singleton. Inside a
+given substantial interval choose a substantial interval on one
+side of zero where all magnitudes lie between $r$ and $Cr$ for
+$r>0$ and some standard $C$. For instance take the outer quarter
+at the end farther from zero. Consider sums in that annulus. If
+every term has magnitude at most $2Cr$, one has magnitude at
+least $r/d$. For each index there are standard finitely many
+possible values of this term, since distinct dyadic magnitudes
+differ by at least a factor two. Fix it and use the inductive
+hypothesis after translation. Otherwise let $B>2Cr$ be a largest
+magnitude. Some other term has magnitude at least $B/(2d)$,
+as the rest must cancel more than $B/2$. For the chosen pair of
+indices the ratios of the two powers of two have only standard
+finitely many possibilities, again by the bounded factor. For
+each ratio combine the terms into a single dyadic multiple of a
+fixed coefficient and use induction. There are finitely many cases
+in either argument, giving the required subinterval.
+\end{proof}
+
+\begin{lemma}[No fine net]\label{second:nonet}
+Suppose $L=o(H)$, $H\ll_L\rho$, and for each $c\in\mathcal K$
+either $c\ll_L H$ or $H\ll_L c$. Each interval of length $H$
+contains a substantial subinterval missing any given allowed set.
+In particular no $x\in V$ can have a change between consecutive
+bits within distance $o(H)$ of every integer position in such an
+interval.
+\end{lemma}
+\begin{proof}
+Translate to $[0,H]$, absorbing the translation as an arbitrary
+singleton. Distribute finite unions over sums. In each summand
+discard bands and all bounded multiples of scales $c\ll_L H$
+at the cost of errors $o(H)$. List the remaining distinct scales
+in increasing order
+$\sigma_1,\ldots,\sigma_l=\rho$, including $\rho$ even when unused.
+Choose $Q=2^v$ with $L=O(v)$ so that
+\[
+       2QH\le\sigma_1,\qquad Q\sigma_i\le\sigma_{i+1}.
+\]
+This is possible by Lemma~\ref{second:divergence} and standard
+finiteness, decreasing the minimum witnessing exponent if necessary.
+A point in the summand has an integral combination of these
+scales, with all coefficients except that of $\rho$ bounded by
+$O(L)$. We must also allow the arbitrary translation and a fixed
+finite sum of terms $b/2^j$.
+
+Let $d$ be the number of these latter terms including a slot for
+the translation. Take $B=2^t$ with $L=O(t)$ and $(2B)^{2^d}<Q/2$,
+by dividing $v$ by a sufficiently large standard integer. The
+coefficients of the scales other than $\rho$ have sum of absolute
+values less than $B$. Each term $b/2^j$ is negligible for $j>2L$
+because $b=O(M)$ and $M<2^L$. Divide the remaining exponent range
+into standard finitely many intervals of width $t$. On an interval
+ending at $j_0$ write the term as $2^{j_0-j}(b/2^{j_0})$. The
+multiplier is a positive integral power of two at most $B$.
+For discarded terms take coefficient zero with multiplier one.
+There are therefore finitely many fixed vectors $\theta$ such that
+each relevant point in $[0,H]$ has an expression
+\begin{equation}\label{second:rows}
+     z=u\cdot\theta+a\cdot\sigma+\epsilon,\qquad
+     |\epsilon|=o(H),
+\end{equation}
+where $u$ has $d$ dyadic integral coordinates bounded by $B$.
+The translation uses multiplier one.
+
+For a fixed $\theta$, consider \emph{all} rows $(u,a)$ arising
+in \eqref{second:rows}. We claim that the simultaneous equations
+\[
+                         u\cdot y=a\cdot\sigma
+\]
+are consistent over the field. Initially every row satisfies
+$|u\cdot\theta+a\cdot\sigma|\le BH$. Eliminate a coordinate by
+choosing any pivot row with that coordinate nonzero and subtracting
+cross-multiples. If the bound on the entries of $u$, the sum of
+the absolute values of the lower-scale coefficients, and the
+absolute residual divided by $H$ was $B'$, it becomes at most
+$2(B')^2$. No bound on the integer coefficient of $\rho$ is
+required. After at most $d$ pivots the bounds remain below $Q/2$.
+Any resulting row with $u=0$ must have $a=0$. For if $\sigma_j$
+is the highest scale with nonzero coefficient, that coefficient
+has magnitude at least one. The contribution from lower scales
+is at most $B'\sigma_{j-1}$ for $j>1$, hence less than
+$\sigma_j/2$. The remaining magnitude exceeds $B'H$, impossible.
+Back substitution proves the claim. This argument permits an
+external family of rows of arbitrary cardinality because it uses
+at most $d$ choices of a pivot and every row is subjected to the
+same eliminations.
+
+For this fixed vector we have reduced all the points to
+$z=u\cdot(\theta+y)+\epsilon$. Lemma~\ref{second:dyadic} gives
+gaps, which persist through the small errors and finite unions.
+This proves the first assertion. For the second, changes are active
+positions. An integer within one unit of the midpoint of the missing
+subinterval contradicts the proposed mesh, as $1=o(H)$.
+\end{proof}
+
+\section{Directory rigidity and the logarithmic remainder}
+\label{second:remainder}
+Consider arbitrary witnesses in $V$ for $F$ or $D$. They also pass
+in the wide model since the remaining matrix is sharp. By the
+proof of Lemma~\ref{second:layout} the word with those very
+witnesses decomposes into actual segments, with the specified access
+to earlier lines. Its token length $n$ is $O(M)$. We call a segment
+long when its token length $m$ is at least $N$ and short otherwise.
+We use three different tapes to restrict the witnesses.
+
+\begin{lemma}[The last dictionary row]\label{second:long}
+Every long segment has length $>M/2$ and ends in a formula in $P$.
+\end{lemma}
+\begin{proof}
+Use the line channel. Let $h,w$ be the piece depth and local width
+for this segment, and $c$ the key of its last piece. Since
+$N\le m\le n=O(M)$ we have
+\[
+  L=O(2^h),\qquad 16\cdot2^h\le |m|\le L+O(1).
+\]
+In particular $h$ is nonstandard. The last separator is the first
+reversed digit, so every dictionary entry $j=1,\ldots,h$ of
+this row is positive. Its value is at most $h$ and the high bit of
+the field is zero. Thus each field contains a bit change, regardless
+of neighbouring data. From the start of entry zero their offsets
+are $w(jc+\pi(0,j))$ up to the field width. Since $\pi(0,h)+1\le c$
+by \eqref{second:keybounds}, they give a net of mesh $2wc$ on
+an interval of length
+\[
+                              H=hwc .
+\]
+Indeed round a displacement down in units $wc$, replacing zero
+by one. The mesh is $o(H)$. The absolute base of this row can
+be arbitrary, including the offset of the segment.
+
+By \eqref{second:keybounds}, $L=o(H)$ and $H\ll_L\rho$.
+For the second assertion use the upper exponent
+$1+5(L+O(1))/16$ for $c$, the lower exponent
+$\lfloor L/2\rfloor$ for $\rho$, and the polynomial factor $hw$.
+Lemma~\ref{second:nonet} applied to the dictionary witness now
+forces a source key $c_0\in\mathcal K$ not separated from $H$.
+It is also not separated from $c$, since $1\le hw$ is bounded
+by a polynomial in $L$. By Lemma~\ref{second:divergence},
+$h=h_0$ and the first $d$ digits agree. In particular
+$|m|\ge16\cdot2^{h_0}=L$ and $2m\ge2^L>M$.
+By \eqref{second:tag} the prefix spells the entire reverse of
+some $A\in P$ between separators. Neither separator can be padding.
+The interval between these consecutive separators is literally
+the last formula of the segment.
+\end{proof}
+
+\begin{lemma}[Short segments and runs]\label{second:runs}
+Every interval of complete consecutive short segments has length
+$O(L)$, also when the number of its segments is nonstandard.
+\end{lemma}
+\begin{proof}
+First bound individual short segments. At every page start of a
+segment of length $m$, the line-channel page count is positive
+because the final separator remains. The count is at most $m$ and
+the width is $|m|+3$, giving a change within each field. With
+$R_m$ the page width for $m$, the changes give a net on a tape
+interval of length $4m$ with mesh at most $8R_m$. Indeed, given
+a displacement $i\le4m$ from the segment base on this tape, use
+the field at displacement $8jR_m$ where $j=\lfloor i/(8R_m)\rfloor$.
+Then $jR_m<m$ and the field width is at most $R_m$.
+If $m$ were larger than every standard multiple of $L$, this
+mesh would be $o(m)$, since $R_m\le 2^{\lfloor |m|/2\rfloor}
++O(|m|)$. But $4m\le4N$ is separated below $\rho$ and all
+source keys by Lemma~\ref{second:divergence}. This contradicts
+Lemma~\ref{second:nonet}. A common $O(L)$ bound for the word
+follows by taking the maximum short length, or zero when there
+is none. That maximum exists by bounded search on the given mask.
+
+For $D$, every marked bit is isolated, since every segment has
+at least three tokens. It therefore supplies a bit change, and
+in any run of short segments the mesh of changes on the mask
+is $O(L)$, by the common maximum just obtained. If the run had
+length $r$ with $L=o(r)$, use its initial interval of length
+$H=\min(r,L^2)$. Then $L=o(H)$ and $H$ is separated below every
+source scale because $L^2<N$. The no-net lemma gives the contradiction, this time
+on the mask. For $F$ there is just one segment, so the first
+argument suffices.
+\end{proof}
+
+\begin{proposition}[Extraction]\label{second:extraction}
+For any standard $B\notin P$,
+\begin{enumerate}
+\item $V\models\bfw B$ implies an ordinary ambient proof of $B$
+of token length $O(|N|)$,
+\item $V\models\bs B$ implies an ordinary ambient derivation of $B$
+from initial lines $P$ of token length $O(|N|)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first assertion follows at once from the two lemmas since
+$L=O(|N|)$. For the second, use a bounded scan in the wide model
+to mark the positions in short segments and let $f(j)$ count
+those strictly before $j$. For any two boundaries $a\le b$,
+\[
+           0\le f(b)-f(a)\le b-a
+\]
+and the difference is zero across a long segment. We claim the
+difference is $O(L)$ whenever $2(b-a)\le kM$ for a standard $k$.
+Induct externally on $k$, with the case zero immediate. If there
+is no long segment in this interval, use Lemma~\ref{second:runs}.
+Otherwise split at one long segment. By Lemma~\ref{second:long}
+each of the two remaining intervals satisfies the inequality
+with $k-1$, so adding their two bounds proves the claim.
+As $n=O(M)$ this gives $f(n)=O(L)$.
+
+Copy the marked tokens in order. More explicitly, form a word
+of length $f(n)$ by assigning the token at a retained position
+$i$ to position $f(i)$. Bounded induction verifies that every
+output position is assigned once and that $f$ is a translation
+on each short segment. Thus the local premises are preserved
+and each earlier marked endpoint used as a premise either survives
+or ends a long segment. In the latter case its spelling belongs
+to $P$, so the line is available initially. This last assertion
+would fail for unrestricted access to the interiors of deleted
+segments. The final segment survives since $B\notin P$. All
+copied lines therefore have the required justifications and the
+word ends in $B$. This gives the asserted bound without summing
+external estimates over a nonstandard list.
+\end{proof}
+
+\section{Realisation and its Boolean consequences}\label{second:logic}
+
+\begin{lemma}[Simultaneous finite requests]\label{second:finite}
+Let $(X,Y)$ be admissible. Prescribe finitely many positive and
+negative answers for each box in accordance with $X$ for $F$ and $Y$
+for $D$. One $S$-model gives all these answers.
+\end{lemma}
+\begin{proof}
+Write $P_F,P_D$ for the positive lists and $G,R$ for the negative
+lists, respectively. If we simply issued every positive request as
+a whole word, we could violate a negative request for $F$ at a
+formula in $Y\setminus X$. Instead start the issued list $P$ with
+$P_F$ and for each $A\in P_D$ include
+\[
+           \tau_j\to A,\qquad
+           \tau_j=((\forall v_j\bot)\to(\forall v_j\bot)).
+\]
+Choose $j$ so that no such implication occurs in $G$. This is
+possible by literal injectivity of the unary names and finiteness.
+The first implication scheme and closure put all these implications
+in $Y$. Thus $P\subseteq Y$ and $P\cap G=\varnothing$.
+
+Apply Theorem~\ref{second:gap} to $P,R,G$ and construct $V$ from
+its refutation. By Lemma~\ref{second:admission} every member of
+$P$ is boxed by $F$. This meets the positive $F$ requests.
+Inclusion, necessitation for the theorem $\tau_j$, and distribution
+for $D$ give the positive $D$ requests. A forbidden $D$ answer
+would, by Proposition~\ref{second:extraction}, give a derivation
+from $P$ of length $O(|N|)=O(s)$ of a member of $R$, impossible.
+A forbidden $F$ answer would likewise give a proof of a member
+of $G$ from no initial lines. Both uses of the gap concern the
+same ambient refutation and the same $s$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{second:joint}]
+Add to $S$ each desired box assertion or its negation, for all
+standard formulas and both boxes. Every finite part has a model
+by Lemma~\ref{second:finite}. Compactness gives a simultaneous
+realisation. The converse was proved after the theorem statement.
+\end{proof}
+
+It follows, by taking $Y=\mathcal A$, that $F$ alone realises
+every superset of $H_S$. Taking $X=Y$ shows that $D$ alone realises
+precisely the deductively closed extensions of $H_S$.
+
+\begin{corollary}[Boolean criterion]\label{second:boolean}
+Let $B$ be a Boolean combination of assertions $\bfw A$ and $\bs A$
+with fixed arithmetic arguments. Then $S\vdash B$ if and only if
+$B$ is true in every admissible pair under the evaluations
+$\bfw A\mapsto (A\in X)$ and $\bs A\mapsto (A\in Y)$.
+\end{corollary}
+\begin{proof}
+The evaluation agrees with satisfaction in a model having these
+traces, by induction on the Boolean construction. For one direction
+use simultaneous realisation and soundness. For the other use
+necessity of \eqref{second:admissible} and completeness.
+\end{proof}
+
+For the single-premise case write $S[A]\vdash B$ for
+$\{A\}\vdash_S B$. This includes $B=A$ and allows generalisation
+even on variables free in the initial line. Thus the set of available
+formulas is the least extension of $H_S\cup\{A\}$ closed under
+the two rules. Indeed concatenate derivations to prove closure
+and induct on an ordinary derivation to prove leastness.
+
+\begin{corollary}[Exact implications]\label{second:implications}
+For every pair of standard formulas the following table is exact.
+\[
+\begin{array}{ll}
+\toprule
+\text{Assertion proved by }S &\text{Necessary and sufficient condition}\\
+\midrule
+\bs A\to\bs B   & S[A]\vdash B\\
+\bfw A\to\bs B  & S[A]\vdash B\\
+\bs A\to\bfw B  & S\vdash B\\
+\bfw A\to\bfw B & A=B\text{ literally, or }S\vdash B\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Sufficiency follows by evaluating in arbitrary admissible pairs.
+For necessity in the first two rows take $X=Y$ equal to the least
+closed extension containing $A$. For the third take
+$(H_S,\mathcal A)$ and for the fourth $(H_S\cup\{A\},\mathcal A)$.
+Apply Corollary~\ref{second:boolean}.
+\end{proof}
+
+For example, the D3 instance at $A$ for $D$ is provable precisely
+when $S[A]\vdash\bs A$. For $F$ we obtain
+\[
+\begin{aligned}
+ S\vdash\bfw A\to\bfw\bfw A
+   &\quad\Longleftrightarrow\quad S\vdash A,\\
+ S\vdash\bfw A\to\bfw(\forall v_j A)
+   &\quad\Longleftrightarrow\quad S\vdash A .
+\end{aligned}
+\]
+In each case literal equality is impossible by strict increase in
+length, using the quotation bound of Part~I for the first.
+If $S$ proves $\bfw A$, standard soundness and exact recognition
+give an actual proof of $A$. Universal elimination handles the other
+case. The converses follow by necessitation or generalisation.
+
+There is also a countermodel to distribution for $F$ which makes
+\emph{every} standard D3 and boxed generalisation instance for $F$
+true. Take $X=\mathcal A\setminus\{\bot\}$ and $Y=\mathcal A$.
+For any $A\ne\bot$ both $A$ and $A\to\bot$ are in $X$, but $\bot$
+is missing. Every standard argument of the form $\bfw A$ or
+$\forall v_j A$ belongs to $X$. Since $C_F\in X$, the model
+falsifies $\sit(F)$ even with all those instances as additional
+premises about the original checker.
+
+\subsection{Consistency and the two internal sentences}
+Inclusion gives $S\vdash C_D\to C_F$. The pair $(H_S,\mathcal A)$
+gives a model with $C_F$ and $\bs\bot$, so the reverse implication
+is unprovable. In particular $S$ cannot prove pointwise equivalence
+of the checkers, even though $T_0$ proves it and hence $S$ cannot
+refute it. The all-formulas pair $(\mathcal A,\mathcal A)$ shows
+that neither consistency assertion is provable in $S$. Both are
+true in standard arithmetic by soundness and correct recognition.
+
+\begin{corollary}[Four outcomes]\label{second:outcomes}
+Over $S+C_D+C_F$ every truth-value combination of $\sit(F)$ and
+$\sit(D)$ occurs. In particular there is a model with equal standard
+traces where $\sit(D)$ holds and $\sit(F)$ fails.
+\end{corollary}
+\begin{proof}
+Let $\mathcal V$ consist of all formulas valid in standard arithmetic,
+including open formulas under every assignment. For a second set
+$\mathcal W$, choose an $S$-model $N'$ with $C_F$ and $\bs\bot$
+as above, and let $\mathcal W$ consist of all formulas valid in
+$N'$. Both sets contain $H_S$, are closed under MP and generalisation
+and omit $\bot$. Now use Theorem~\ref{second:joint} on the following
+pairs.
+\[
+\begin{array}{llcc}
+\toprule
+ X&Y&\sit(F)&\sit(D)\\
+\midrule
+ H_S&H_S&\text{true}&\text{true}\\
+ H_S&\mathcal V&\text{true}&\text{false}\\
+ \mathcal W&\mathcal W&\text{false}&\text{true}\\
+ \mathcal V&\mathcal V&\text{false}&\text{false}\\
+\bottomrule
+\end{array}
+\]
+All four pairs omit $\bot$ on both sides. Hence each SIT assertion
+holds exactly when its corresponding consistency formula is absent
+from that trace. Both formulas belong to $\mathcal V$, neither to
+$H_S$, and only $C_F$ to $\mathcal W$. In particular the third
+model is a \emph{new} realisation of $(\mathcal W,\mathcal W)$.
+In this model $\bfw A\leftrightarrow\bs A$ for every standard $A$
+and both consistency assertions hold, but $\bfw C_F$ and
+$\neg\bs C_D$ hold together. The two boxed arguments have different
+spellings.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{second:separation}]
+The last row supplies the simultaneous countermodel. For either
+checker $P$, $C_P\in\mathcal V$ but $\Box_P C_P\notin\mathcal V$,
+since the latter membership would give $S\vdash C_P$ by standard
+correctness. Thus $\Box_P C_P$ holds in the realising model and
+$\Box_P\Box_P C_P$ fails there. The corresponding D3 instance and
+SIT hold in standard arithmetic, proving non-refutability. The upper
+bounds and positive proof operations were established in
+Lemmas~\ref{second:layout}, \ref{second:joinlemma} and
+Proposition~\ref{second:upper}.
+\end{proof}

@@ -1,0 +1,151 @@
+\section{Sharp polynomial induction can miss a length certificate}
+\label{present:bands}
+
+We finish Theorem~\ref{present:exactlength}. In Part~II a sparse
+substructure must itself contain geometric certificates for \emph{all}
+its lengths, while failing to contain certain directories. Here we
+deliberately impose a more restrictive condition on the support. It
+already excludes one of the length certificates. The argument can
+be given without the general logarithmic gap theorem.
+
+\begin{theorem}\label{present:missing}
+There is a model of $\mathsf{Basic}$ and ordinary functional sharp
+polynomial induction, with the quotient law for $\MS$, in which
+some $x$ has no $j$ satisfying $L(x,j)$.
+\end{theorem}
+
+\begin{proof}
+Work in a nonprincipal ultrapower of the standard natural numbers.
+We may use all standard functions and transfer their elementary
+identities in this ambient structure. Let $n$ be the class of the
+identity sequence, and $h=|n|$. Write $O(b)$ for bounded in absolute
+value by a \emph{standard} multiple of $b$. Thus $n$ exceeds every
+standard multiple of $h$. For example, at standard length $r$ the
+ratio to the length is at least $2^{r-1}/r$, which eventually exceeds
+any fixed constant.
+
+Call a position $i\ge0$ active for $x$ if $i=0$ or the distance of
+$x$ from the nearest multiple of $2^{i+2}$ is at least $2^i$.
+The test for $i>0$ examines the remainder in
+$[2^i,3\cdot 2^i]$. In particular adjacent unequal bits $i,i+1$
+force activity, and activity away from zero requires at least one of
+these bits to be set. Define $U$ by two requirements on $x$.
+\begin{enumerate}[leftmargin=1.6em]
+\item $|x|=O(n)$.
+\item The active positions lie within distance $O(h)$ of a finite
+set of centres, which can depend on $x$. Finiteness of the set is
+external.
+\end{enumerate}
+One can use a common standard constant in the distance bound for
+each $x$. Indeed for fixed finitely many centres the distance to
+the nearest one attains a maximum on the internal bounded set of
+active positions, by transfer.
+
+\smallskip
+\noindent\textit{Closure.}
+We give a direct verification for these finite unions of bands.
+For $|x|=O(n)$ the second requirement is equivalent to an expression
+\[
+           x=\sum_{\nu=1}^r c_\nu\,2^{a_\nu},
+ \qquad a_\nu\ge0,\quad a_\nu=O(n),\quad
+           \big|\,|c_\nu|_{\mathrm{abs}}\,\big|=O(h),
+ \tag{*}\label{present:sum}
+\]
+where $r$ is standard, $c_\nu$ are signed integers in the ambient
+extension, and the outer bars in the last condition denote binary
+length. For the forward implication take the signed expansion
+\[
+        x=\sum_{i=0}^{|x|}
+                (\epsilon_{i-1}-\epsilon_i)\,2^i,
+    \qquad \epsilon_i=\bit_i(x),\quad \epsilon_{-1}=0 .
+\]
+This is the transferred finite telescoping identity, with leading
+bit $\epsilon_{|x|}=0$. Each nonzero summand is at zero or one
+position above an active position. Enlarge the finitely many bands
+by one and clip to $[0,|x|]$. Partition the nonzero summands between
+covering bands, breaking ties in a fixed order. In each nonempty
+part factor out the power at its least position. The remaining
+signed coefficient has absolute value less than $2^{w+1}$ for
+band width $w=O(h)$ by the finite geometric sum identity. All
+sums in this step are taken in the ambient structure.
+
+Conversely, bound the absolute coefficients by $2^{Ch}$.
+If $i>0$ is farther than $(C+2)h$ from each $a_\nu$, all terms
+with $a_\nu>i$ are multiples of $2^{i+2}$ and the remaining terms
+have total absolute value at most
+$r\,2^{i-2h}<2^i$. This precludes activity at $i$. Equation
+\eqref{present:sum} also implies the length bound.
+
+Addition, nonnegative differences and multiplication now preserve
+membership by concatenating, negating or multiplying out the fixed
+finite sums. For a shift by $s$, terms with $a_\nu\ge s$ are shifted
+exactly by replacing the exponent by $a_\nu-s$. The integer part
+of the sum of the remaining terms after division by $2^s$ is one
+signed coefficient of length $O(h)$ at exponent zero. This proves
+closure under every such shift, including halving. The argument
+with signed bands is a simplification for the present substructure.
+The formalisation uses the more general localisation of active
+positions under the arithmetic operations.
+
+Every number of magnitude $O(n)$ has length $O(h)$, so belongs
+to $U$. In particular $U$ is closed under length and contains
+every ambient element below the length of any of its members.
+Also $2^j$ and $2^j-1$ belong to $U$ for $j=O(n)$ by
+\eqref{present:sum}. These powers are only being supplied up to
+indices of order $n$.
+
+\smallskip
+\noindent\textit{Arithmetic and induction.}
+The inherited operations make $U$ a model of $\mathsf{Basic}$.
+Closure under nonnegative differences supplies the order witnesses.
+In the small-shift branch of \eqref{present:shift}, the boundary
+and its predecessor belong to $U$ by the preceding paragraph.
+All remaining functional laws are inherited directly.
+Truth of any sharp formula with parameters from $U$ is absolute
+because all its quantifier intervals are full. Suppose a sharp
+formula $A$ holds at zero and is closed under the polynomial step
+in $U$. For any $x\in U$, all ambient shifts $x_j$ for
+$j\le|x|$ belong to $U$. Absoluteness transfers the step at each
+such shift to the ambient structure. Ambient induction from
+$x_{|x|}=0$ back to $x$ proves $A(x)$ there and hence in $U$.
+This uses induction in the ambient structure on a formula in its
+language with parameters. There is no induction on the external
+predicate of membership in $U$.
+
+\smallskip
+\noindent\textit{Omission.}
+Take $x=2^n-1\in U$. If $L(x,j)$ held in $U$, the soundness proof
+of Theorem~\ref{present:exactlength} gives $j=n$. In particular
+the leading power is $2^n$ and the supplied pair $m,t\in U$
+has a mark at $n$ with payload $n$. The same proof applies to
+\emph{every} mark of $m$ and forces its true index as payload.
+Thus a mark at $k>0$ forces another at $\half(k)$, by the link
+equation. Bit assertions at these indices are absolute. Equivalently
+one can transfer goodness of the pair to the ambient model.
+Every ambient marked power is at most $m$, hence is an available
+boundary in $U$, and divisions at that power and its double are
+computed by shifts and differences in $U$. The divisor test agrees
+by Lemma~\ref{present:powers} in both structures. This accounts also
+for the universal clause in goodness.
+
+For each fixed standard $r\ge0$ there is consequently a mark at
+$k_r=\lfloor n/2^r\rfloor$. Its field occupies
+$[k_r,2k_r)$ and prints $k_r$ there with leading zeros.
+Since $|k_r|\le h< k_r$, positions $k_r+|k_r|-1$ and
+$k_r+|k_r|$ in $t$ contain respectively a one and a zero.
+This forces an active position of $t$ within $h$ of $k_r$.
+For any two distinct standard indices the difference of the
+corresponding $k_r$ exceeds every standard multiple of $h$.
+Each band of width $O(h)$ therefore accounts for at most one of
+these required active positions. This contradicts the finite
+cover of $t$. The contradiction requires only as many standard
+steps as there are bands, plus one.
+\end{proof}
+
+In this model genuine length and shift are total. What fails is
+the ability to assemble the fields of the particular relational
+certificate. Hence the comparisons in Part~I distinguish bare
+functional polynomial induction from the printed $S$, while
+leaving the algorithms and conclusions of Part~II about that
+printed calculus unchanged.
+

@@ -1,0 +1,130 @@
+\newcommand{\bd}{\operatorname{bd}}
+\newcommand{\AX}{\operatorname{Ax}}
+\newcommand{\half}{\operatorname{half}}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\msp}{\MS}
+\newcommand{\Prv}{\operatorname{Pr}}
+\newcommand{\Name}{\operatorname{Name}}
+\newcommand{\IsForm}{\operatorname{Form}}
+\newcommand{\Zed}{\operatorname{Adm}_0}
+\newcommand{\Cert}{\operatorname{Cert}}
+\newcommand{\eqn}{\operatorname{Eqn}}
+\newcommand{\Boxc}{\Box_C}
+\newcommand{\ntok}[1]{\ell(#1)}
+\section{Ordinary proofs and the substitution-free calculus}\label{sec:patterns}
+
+\subsection{The lines}
+The variables are $v_j$, $j\in\N$. The only terms are variables.
+The relations are equality, $Z$ (zero), $\mathrm{Succ}$, the ternary
+graphs $+,\cdot$ with result last and $\le$. In patterns write
+$\mathrm{Succ}$ also as $S(x,y)$. Use primitive
+$\neg,\to,\leftrightarrow,\forall x,\bd(x,y,\cdot)$, and expand
+\[
+ X\land Y=\neg(X\to\neg Y),\quad
+ \exists x X=\neg\forall x\neg X,\quad
+ \bot=\neg\forall v_0(v_0=v_0).
+\]
+The bounded constructor means $\forall x(x\le y\to X)$, evaluating
+both occurrences in the updated assignment. A \emph{raw} formula
+may even have $x=y$ as names in this constructor. Call a formula
+regular when every bounded constructor has different names. The
+completeness argument will be applied to regular formulas. Raw
+formula holes in the logical patterns remain unrestricted.
+
+A proof is a nonempty chronological word of formulas. At each line
+use an axiom, infer $Y$ from earlier $X,X\to Y$, or infer $\forall x X$
+from an earlier $X$. Reuse of a line is free. Repetition within a
+formula is printed in full. There is no rule of substitution.
+\input{pats}
+These schemes are read after literal expansion of the abbreviations.
+Inequalities on names are conditions on the print. In particular
+the equality scheme with two quantifiers applies without inspecting
+$X$. This small detail will carry much of the burden of substitution.
+
+\subsection{Arithmetic}
+Use the finite axioms for nonnegative discretely ordered commutative
+semirings specified below, relationally. In $H$ a matrix $B$ is
+admissible if regular, free of primitive $\forall$ and containing
+no $v_1$ anywhere. In particular the matrix test can inspect bound
+occurrences. Put $x=v_0,y=v_1$, $B[R]=\forall x(R\to B)$. Print
+\begin{equation}\label{calc:ind}
+ \big(B[Z(x)]\land
+  \forall y(B[x=y]\to B[\mathrm{Succ}(y,x)])\big)
+        \to\forall x B .
+\end{equation}
+All four matrix words are identical. Free parameters are allowed.
+The successor fragments below change the finite basis and the matrix
+test. Polynomial induction changes the middle clause to
+$\forall y(B[\mathrm{Half}(y,x)]\to B[x=y])$ as well.
+There is never an induction axiom on an auxiliary predicate.
+
+\begin{lemma}[Completeness for regular conclusions]\label{calc:canonical}
+For each of these presentations a regular formula is provable exactly
+when valid in all its models. The same holds with extra unary letters
+interpreted arbitrarily, adding only atomic congruence and atomic
+vacuity for them. Sets of regular sentences finitely satisfiable in
+models of the presentation are satisfiable.
+\end{lemma}
+\begin{proof}
+Soundness follows by reading the patterns. In the two-quantifier
+equality scheme, after changing $x$ subject to $x=y$, the resulting
+assignment agrees with the original on all slots except possibly $y$,
+also when the names coincide. The matrix side condition ensures that
+the two step clauses really evaluate the same predicate.
+
+Here are details of the converse since appealing to a calculus with
+term instantiation at this point could change the complexity problem.
+Use maximal Boolean theories $w$ containing all theorems, with
+$wR_xu$ if $\forall x A\in w$ implies $A\in u$. Existence of an
+$R_x$-successor witnessing $\neg A$ when $\forall x A\notin w$
+follows by the finite implication argument. A deduction of $A$ from
+finitely many $B$ with $\forall x B\in w$ would give, by generalising
+the curried theorem and distributing, $\forall x A\in w$. Maximal
+extensions exist by the union-of-chains argument for finite consequence.
+The quantifier axioms make $R_x$ an equivalence relation, by reflexivity,
+positive and negative introspection. Successive existential quantifiers
+commute by duality. A regular formula with $x$ not free is invariant
+along $R_x$. This follows by induction from atomic vacuity, the
+Boolean rules, commutation, the equivalence relation law for the
+same binder, and expansion of $\bd$.
+
+Call $w$ rich if every $\exists x A\in w$ with regular body has,
+outside each finite list, a name $y$ with $\exists x(x=y\land A)\in w$.
+Start at the negation of the proposed nontheorem. Enumerate requests
+$(x,A,k)$ and add implications
+$\exists x A\to\exists x(x=y\land A)$, with $y>k$ fresh for all
+earlier finite requirements and the current formula. Indeed, if the
+antecedent holds, move in $R_x$ to a witness, then in $R_y$ by
+denotation to copy $x$. Commute the two existentials to obtain an
+$R_y$ move satisfying the requirement. Earlier requirements persist
+by freshness. Finite consequence now gives a rich counterworld.
+For compactness include the given sentences from the outset. Each
+is invariant under every such move and any finite obstruction uses
+only finitely many of them.
+
+Richness gives arbitrarily fresh aliases for each name by applying it
+to denotation. It persists under a move $wR_xu$ with $x=y$ in $u$,
+$y\ne x$ as names. For a request $\exists z A$ in $u$ with $z=x$,
+transfer the existential and the enriched existential directly across
+$R_x$. Otherwise choose in $w$ an alias $d$ for $y$, fresh for
+$x,z,A$. Commuting existentials gives
+$\exists z\exists x(x=d\land A)$ in $w$. Enrich it by $z=k$ for
+a fresh $k$, and commute back. We obtain an $R_x$-successor $u'$
+satisfying $x=d$ and $B=\exists z(z=k\land A)$. Both $u',u$ have
+$x=d$. Since $d$ is fresh for $B$, the two-quantifier equality
+axiom applied at $u'$ gives $\forall x(x=d\to B)$ there. Thus $B\in u$.
+
+Take the domain of equality classes of names at the rich counterworld.
+Interpret relations on representatives, independently of choice by
+atomic congruence. Its naming assignment is onto and matches all atoms.
+At a rich matching pair any element can be assigned to $x$ using
+a different name $y$ for it. Move by denotation as above. The new
+assignment is still onto by spare aliases, and matches atoms by
+replacing $x$ by $y$ in the atom and using invariance of this atom.
+Conversely a false universal has a named counterexample by richness.
+This proves the truth lemma by induction on regular formulas, expanding
+bounded universals. Universal closures of the basic and induction
+axioms are theorems, so the resulting structure is a model. This
+argument applies unchanged to the auxiliary atomic letters.
+\end{proof}
+

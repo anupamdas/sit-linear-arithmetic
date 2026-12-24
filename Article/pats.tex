@@ -1,0 +1,22 @@
+Here $X,Y,D$ denote arbitrary parsed formula words, $x,y,z$ name words, $P$ a primitive atom (including equality), and $R[\ ]$ a one-coordinate context for $Z,S,\le,+,\cdot$ only. There are eleven such coordinate contexts. Quantifier scope is indicated by parentheses. The logical test is the finite disjunction of the following patterns.
+\begingroup\small
+\begin{align*}
+ &X\to(Y\to X)\\
+ &(X\to(Y\to D))\to((X\to Y)\to(X\to D))\\
+ &(\neg X\to\neg Y)\to(Y\to X)\\
+ &(X\leftrightarrow Y)\to(X\to Y),\qquad
+ (X\leftrightarrow Y)\to(Y\to X)\\
+ &(X\to Y)\to((Y\to X)\to(X\leftrightarrow Y))\\
+ &\forall x(X\to Y)\to(\forall x X\to\forall x Y),\qquad
+ \forall x X\to X\\
+ &\forall x X\to\forall x\forall x X,\qquad
+ \forall x\forall y X\to\forall y\forall x X\\
+ &\neg\forall x X\to\forall x\neg\forall x X\\
+ &x=x,\qquad x=y\to y=x,\qquad x=y\to(y=z\to x=z)\\
+ &\exists x\,(x=y)\quad (x\ne y)\\
+ &x=y\to\big(\forall y X\to\forall x(x=y\to X)\big)\\
+ &x=y\to(R[x]\to R[y])\\
+ &P\to\forall x P\quad(x\text{ absent from all arguments of }P)\\
+ &\bd(x,y,X)\leftrightarrow\forall x(x\le y\to X)\quad(x\ne y).
+\end{align*}
+\endgroup

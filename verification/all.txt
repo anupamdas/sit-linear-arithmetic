@@ -1,0 +1,2 @@
+Local modules including Delivery: 1536. No safe local axioms. Unsafe compiler records (axiomInfo): 244.
+Theorem constants including auxiliary theorems: 26954. Joint axiom dependencies: [propext, Classical.choice, Quot.sound]

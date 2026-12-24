@@ -1,0 +1,46 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{handbook}
+Samuel~R. Buss, \emph{First-order proof theory of arithmetic}, Handbook of
+  Proof Theory (Samuel~R. Buss, ed.), Studies in Logic and the Foundations of
+  Mathematics, vol. 137, Elsevier, 1998, \doi{10.1016/S0049-237X(98)80017-7},
+  pp.~79--147.
+
+\bibitem{buss}
+\bysame, \emph{Bounded arithmetic, proof complexity and two papers of
+  {Parikh}}, Annals of Pure and Applied Logic \textbf{96} (1999), 43--55,
+  \doi{10.1016/S0168-0072(98)00030-X}.
+
+\bibitem{santos}
+Paulo Guilherme Domingos Canha~Moreira dos Santos, \emph{On notions of
+  provability}, Ph.D. thesis, NOVA University Lisbon and Universit{\"a}t
+  T{\"u}bingen, 2023, \url{https://hdl.handle.net/10362/156983}.
+
+\bibitem{fitting}
+Melvin~C. Fitting, V.~Wiktor Marek, and Miros{\l}aw Truszczy{\'n}ski, \emph{The
+  pure logic of necessitation}, Journal of Logic and Computation \textbf{2}
+  (1992), 349--373, \doi{10.1093/logcom/2.3.349}.
+
+\bibitem{jerabek}
+Emil Je{\v r}{\'a}bek, \emph{The strength of sharply bounded induction},
+  Mathematical Logic Quarterly \textbf{52} (2006), 613--624,
+  \doi{10.1002/malq.200610019}.
+
+\bibitem{kurahashi}
+Taishi Kurahashi, \emph{The provability logic of all provability predicates},
+  Journal of Logic and Computation \textbf{34} (2024), 1108--1135,
+  \doi{10.1093/logcom/exad060}. Theorem numbering as in
+  \href{https://arxiv.org/abs/2208.03553v2}{arXiv:2208.03553v2}.
+
+\bibitem{parikh}
+Rohit Parikh, \emph{Existence and feasibility in arithmetic}, Journal of
+  Symbolic Logic \textbf{36} (1971), 494--508, \doi{10.2307/2269958}.
+
+\end{thebibliography}

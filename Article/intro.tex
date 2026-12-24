@@ -1,0 +1,144 @@
+\section{Introduction}
+
+How much arithmetic does it take to certify an ordinary written proof?
+Two answers will concern us. First, $\I$ suffices for the third
+derivability condition in the sense of Buss's scheme, for an explicit
+presentation. Second, in a weaker setting the precise organisation
+of the check can determine the logic of provability. In the example
+below, even the common set of standard \emph{proof strings} leaves
+room for two quite different boxes.
+
+Write $P(p,a)$ for an arithmetic proof test, $\Box_P A$ for the
+sentence saying there is a $P$-proof of the formula with code $\cl A$,
+$C_P=\neg\Box_P\bot$ and
+$\sit(P)=(C_P\to\neg\Box_P C_P)$. We work throughout with literal
+formulas. Even the choice of a particular contradiction $\bot$ will
+be fixed. Our first result is as follows.
+
+\begin{theorem}[Internal replay]\label{intro:main}
+Let $(U,P)$ be $(H,P_H)$ or $(T_i,P_i)$, $0\le i<\omega$, as defined
+in Part~I. For every fixed formula $A$ there is $d\in\N$ such that
+\begin{equation}\label{intro:replay}
+ U\vdash\forall p\big(P(p,\cl A)\to
+       \exists q\le(p+2)^d\,P(q,\cl{\Box_P A})\big).
+\end{equation}
+In particular $U\vdash\Box_P A\to\Box_P\Box_P A$ and
+$U\vdash\sit(P)$.
+\end{theorem}
+
+Here $H$ presents $\I$, $T_i$ presents $\T$ and the tests have
+bounded functional definitions. The quantifiers in \eqref{intro:replay}
+range over the whole universe. The exponent may depend on the target.
+A verifier which produced a polynomial number of \emph{bits} would in
+general miss this bound by an exponential factor in the code.
+Conversely, for bounded checking Parikh's theorem forces a polynomial
+\emph{code} bound from the unbounded local implication itself.
+Theorem~\ref{parikh:obstruction} explains why even returning the literal
+code of the new conclusion becomes impossible in one natural total
+uniform version with unary quotation.
+
+For the other answer fix $S$, the printed polynomial-induction
+calculus of Part~I, and check $S$-proofs throughout. One algorithm $F$
+requires a directory for the whole word. A second $D$ accepts a
+partition with a directory on each piece. The directories are witnesses
+to the check. They occupy no space on a proof line. For $M\models S$
+put $X_P(M)=\{A:M\models\Box_P A\}$, allowing free variables in $A$.
+Theorems are valid at all assignments.
+
+\begin{theorem}[Joint classification]\label{intro:joint}
+The pairs $(X_F(M),X_D(M))$ are exactly
+\[
+  \Th(S)\subseteq X\subseteq Y,\qquad
+  Y\text{ closed under modus ponens and generalisation}.
+\]
+The joint propositional logic under all sentence substitutions consists
+of classical logic, modus ponens, both necessitations, distribution for
+$D$ and inclusion $[F]A\to[D]A$. A single substitution witnesses
+completeness for all formulas.
+\end{theorem}
+
+The two assertions are Theorems~\ref{second:joint} and~\ref{modal:main}.
+The former gives extraordinary freedom even \emph{simultaneously}.
+For example the two traces can coincide in a model satisfying both
+consistency statements, with both consistency statements provable
+there in the sense of the two boxes, and neither corresponding iterated
+provability statement true. The latter requires a further argument
+coordinating witnesses for different modal depths. The one-box logics
+are respectively pure necessitation and $\mathsf K$. Nevertheless
+$T_0$ proves $\sit(D)$ for this very $S$-box, as do all $T_i$.
+See Theorem~\ref{second:separation}.
+
+\subsection{Which question about incompleteness?}
+Buss \cite[\S2(iv), p.~7 of the preprint]{buss} asks about formalising
+the metamathematics of incompleteness in $\I$ without relativisation to
+initial segments. He singles out finding a provability predicate for
+which the third Hilbert--Bernays--L\"ob condition holds. In his handbook
+chapter \cite[\S2.1.2, p.~117]{handbook} the condition reads, with the
+quotation of the inner formula displayed explicitly,
+\[
+ \text{HBL3}\qquad
+ \text{For all } A,\quad T\vdash
+ \mathrm{Thm}_T(\cl A)\supset
+ \mathrm{Thm}_T(\cl{\mathrm{Thm}_T(\cl A)}).
+\]
+Our D1 and D2 below are his HBL2 and HBL1 respectively. On the preceding
+page, item~5 is a quantified statement with an outer $S^1_2$ theorem
+predicate and an input ranging over formula codes. The arithmetic
+of forming quotations, in that setting with efficient numerals, enters
+that separate assertion. Theorem~\ref{intro:main} answers the existential
+question about HBL3. It does not settle a requirement to use a prescribed
+textbook coding or a calculus with arbitrary term substitution.
+
+There is a close predecessor for the method. Dos Santos
+\cite[Ch.~6, especially pp.~126--127, Thm.~6.5.2]{santos} works in
+$G_2$ with an axiom predicate $\xi$. Under his Assumption~1 on the
+availability as axioms of coded distribution instances for generic
+predicates, and given a function symbol $f$ for which
+\[
+ G_2\vdash \xi(x)\to
+    \Prf_\xi(\cl{\mathrm{Pr}_\xi(\dot x)},f(x)),
+\]
+he derives $\mathrm{Pr}_\xi(x)\to
+\mathrm{Pr}_\xi(\cl{\mathrm{Pr}_\xi(\dot x)})$ in $G_2$.
+Here his proof argument is second and the dot indicates insertion
+of a numeral. His entrywise simulation and linear space calculation
+anticipate the strategy of replay. In our problem, verification even
+of an arbitrary axiom instance and the cost of using distribution
+are central obligations. We derive the requisite proof fragments in
+the original calculus. We also use the safe bit recursion idea of
+Je\v r\'abek \cite[\S4, Lemma~4.2]{jerabek}, whose ambient $T^0_2$
+has smash and whose Theorem~4.8 treats the definitional extension by
+$\mathrm{PV}_1$. Here we must supply space for every application from
+a fixed power of the input. We make no claim of historical priority.
+
+\subsection{How the arguments fit together}
+To check, combine and internally certify proofs are successively
+different requirements. Under successor induction we shall have enough
+space and induction for all three. Under polynomial induction a local
+certificate may exist without a certificate for a whole concatenation.
+Segmenting restores composition. The remaining failure of internal
+certification is exhibited by a model construction.
+
+Two uses of coherent replacement are worth comparing. In replay,
+literal subwords on which no rule depends can be replaced everywhere
+by a default. One needs just enough information to keep repeated
+schematic arguments identical. In the lower bound the same discipline
+trims a putative short derivation. It leaves short formulas alone
+and rebuilds the few exceptional long ones so that the transformed
+lines fall inside a finite closure table. The choice of the threshold
+ensures that the retained short pieces fit in the table's seed. Neither operation has to preserve arbitrary arithmetic truth.
+
+\subsection{Conventions}
+$\N$ includes zero, $|x|$ is binary length ($|0|=0$), $\ell(w)$
+counts tokens and $\cl A$ is a natural number, also used in a fixed
+numeral context. A standard parameter is external to the model.
+Products and powers with standard exponents abbreviate fixed terms.
+A length or a power of two in an argument about $\I$ may be a
+metamathematical description of an \emph{available} scale. We specify
+below how to eliminate the notation. A polynomial bound always has
+standard degree. All structures are nonempty, use actual equality and
+satisfy open axioms at every assignment. When $S$ denotes $\Sx$ we mean
+the printed presentation with a particular relational definition of
+length. Bare functional sharp polynomial induction will be distinguished
+from it. This distinction is essential even in the presence of $\MS$.
+

@@ -1,0 +1,196 @@
+\section{Mechanisation and declaration guide}\label{end:lean}
+
+The formal object languages are inductive datatypes in Lean. In the
+empty auxiliary alphabet the formulas are ordinary trees. For example
+\leandecl{SIT/Hilbert.lean}{64}{SIT.Provable} asserts existence of a finite standard derivation
+ending in the given formula, while the formula \leandecl{SIT/Formulation.lean}{10}{SIT.SITFormula}
+contains the actual object-language test. A proof in Lean of
+provability can use completeness. It need not materialise the very
+long finite sequence whose existence it proves. Standard word checking
+also has executable Boolean versions. The arbitrary-model arguments
+use model elements, bounded definitions and explicit induction instances,
+including for the two passes of replay. They do not identify a
+nonstandard word with a Lean list.
+
+The comparison theorems use satisfaction and validity for the functional
+theories. On the relational side their conclusions use Hilbert
+derivability. For example \leandecl{Equiv/Unbounded.lean}{190}{h_functional} supplies a relational
+formula for each functional assertion and compares derivability with
+validity. Ordinary first-order completeness gives the familiar
+consequence relation on the functional side. There is no Lean claim
+about a short translator between arbitrary textbook proof formats.
+Similarly the modal theorem equates membership in a syntactic
+derivability relation with provability of arithmetic translations
+in the fixed printed calculus. Compactness gives a simultaneous
+semantic realisation in addition to this syntactic result.
+
+\subsection{Theorem-to-declaration map}
+The source code and replication materials for version 1.2 are at
+\begin{center}
+\url{https://github.com/anupamdas/sit-linear-arithmetic}
+\end{center}
+Start with \repofile{Delivery.lean}, the public import. The
+\repolink{THEOREMS.md}{theorem guide} follows the paper in order.
+Each linked declaration below opens its Lean source on the main branch.
+Names following a namespace in a cell are relative to that namespace.
+For the exact locations in this edition, use the
+\repolink{verification/locations.tsv}{source index} and the
+\repolink{verification/types.txt}{types printed by Lean}.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}
+\toprule
+Result & Source and declarations\\ \midrule\endhead
+Hilbert logic, Lemma~\ref{calc:canonical}
+& \repofile{SIT/Hilbert.lean}, \leandecl{SIT/Canonical.lean}{138}{SIT.Canon.complete},
+\leandecl{SIT/FragCalcCanonical.lean}{260}{SIT.FragCalc.complete_aux}, \leandecl{Blocks/Compact.lean}{100}{Blocks.Compact.compactness}\\
+Theorem~\ref{present:h}
+& \repofile{Equiv/Arithmetic.lean}, \repofile{Equiv/Unbounded.lean}.
+In \code{SIT.Presentation}, see \leandecl{Equiv/Arithmetic.lean}{53}{interval_matrix},
+\leandecl{Equiv/Arithmetic.lean}{82}{induction_iff}, \leandecl{Equiv/Arithmetic.lean}{107}{h_expansion}, \leandecl{Equiv/Arithmetic.lean}{117}{h_provable_iff}, \leandecl{Equiv/Unbounded.lean}{190}{h_functional}.\\
+Theorems~\ref{present:exactlength}, \ref{present:binary} and
+\ref{present:missing}
+& \repofile{Equiv/MSP.lean}, \repofile{Equiv/Comparison.lean},
+\repofile{Equiv/SeparateLength.lean}. In \code{SIT.Presentation}, see
+\leandecl{Equiv/MSP.lean}{114}{MSP.functional}, \leandecl{Equiv/MSP.lean}{108}{MSP.t_iff}, \leandecl{Equiv/MSP.lean}{96}{MSP.s_iff},
+\leandecl{Equiv/Comparison.lean}{15}{sound_length}, \leandecl{Equiv/Comparison.lean}{19}{means_iff_total}, \leandecl{Equiv/Comparison.lean}{45}{s_exact},
+\leandecl{Equiv/SeparateLength.lean}{63}{counterexample}, \leandecl{Equiv/Comparison.lean}{53}{strict_comparison}.\\
+Proposition~\ref{present:positive}
+& In \code{SIT.FragBuss}, see \leandecl{SIT/FragMSPRec.lean}{113}{Ops.models_iff_shiftRec},
+\leandecl{SIT/FragMSPConservative.lean}{18}{Elim.sigma}, \leandecl{SIT/FragMSPConservative.lean}{66}{Ops.PlainRecursion.unique_expansion}
+and \leandecl{SIT/FragMSPConservative.lean}{71}{Ops.conservative}.\\
+Sections~\ref{words:sec} and \ref{replay:reserve}
+& \leandecl{SIT/ScanCount.lean}{41}{SIT.Scan.correct}, \leandecl{SIT/OrdinaryChecker.lean}{38}{SIT.OrdinaryH.check_iff},
+\leandecl{SIT/OrdinaryChecker.lean}{32}{SIT.OrdinaryH.functional}, \leandecl{SIT/ModelTable.lean}{226}{SIT.ModelTable.construct},
+\leandecl{SIT/ModelCredits.lean}{137}{SIT.ModelMark.Tree.reserve_step}.\\
+Lemmas~\ref{lem:rec}, \ref{lem:count}, \ref{lem:php}
+& In \code{SIT.Sharp}, see \leandecl{SIT/SharpRec.lean}{204}{bitRec}, \leandecl{SIT/SharpCount.lean}{9}{compressedCount}, \leandecl{SIT/SharpPHP.lean}{16}{php}.\\
+Lemma~\ref{sharp:tapes} and Proposition~\ref{sharp:compare}
+& In \code{Rank.PairScan}, see \leandecl{Pair/Tape.lean}{71}{make_tape}, \leandecl{Pair/Rows.lean}{33}{totals},
+\leandecl{Pair/Answer.lean}{65}{make_answer}, \leandecl{Pair/Answer.lean}{105}{value_iff}, \leandecl{Pair/Define.lean}{29}{value_def},
+\leandecl{Pair/Positive.lean}{236}{Positive.representsDirect}, \leandecl{Pair/Check.lean}{61}{structural}, \leandecl{Pair/Result.lean}{68}{T_compare}.\\
+Section~\ref{replay:main}, templates and printing
+& \leandecl{SIT/Stable.lean}{139}{SIT.stable_template}, \leandecl{SIT/Stable.lean}{216}{SIT.Stable.rewrap_context},
+\leandecl{SIT/FragCalcTemplate.lean}{170}{SIT.FragCalc.stable_template}, \leandecl{SIT/SharpSIT.lean}{20}{SIT.Sharp.Replay.supply},
+\leandecl{SIT/FragTableBuild.lean}{53}{SIT.FragTable.stageSig}, \leandecl{SIT/FragPositiveSIT.lean}{30}{SIT.FragPositive.polynomial}.\\
+Theorem~\ref{intro:main}, $H$
+& \repofile{SIT/OrdinarySIT.lean}. In \code{SIT.OrdinaryH}, see
+\leandecl{SIT/OrdinarySIT.lean}{15}{polynomial}, \leandecl{SIT/OrdinarySIT.lean}{19}{arbitrary_words}, \leandecl{SIT/OrdinarySIT.lean}{27}{bounded_functional},
+\leandecl{SIT/OrdinaryChecker.lean}{51}{fixed_point}, \leandecl{SIT/OrdinaryLaws.lean}{53}{d1}, \leandecl{SIT/OrdinaryLaws.lean}{56}{d2}, \leandecl{SIT/OrdinarySIT.lean}{34}{d3}, \leandecl{SIT/OrdinarySIT.lean}{48}{sit}, \leandecl{SIT/OrdinarySIT.lean}{59}{checked}.
+The public endpoint is \leandecl{SIT/OrdinarySIT.lean}{73}{SIT.IDelta0_proves_SIT_H}.\\
+Theorem~\ref{intro:main}, $T_i$
+& \repofile{Pair/Result.lean}, \repofile{Pair/Bound.lean}. In
+\code{Rank.PairScan}, see \leandecl{Pair/Result.lean}{35}{T_d1}, \leandecl{Pair/Result.lean}{43}{T_d2}, \leandecl{Pair/Result.lean}{52}{T_d3},
+\leandecl{Pair/Result.lean}{56}{T_sit}, \leandecl{Pair/Result.lean}{60}{T_checked}, \leandecl{Pair/Bound.lean}{132}{uniform_replay}, \leandecl{Pair/Bound.lean}{151}{functional_sit}.\\
+Lemma~\ref{parikh:bound}, Corollary~\ref{parikh:local}
+& In \code{SIT.Parikh}, see \leandecl{Bound/Bounding.lean}{38}{parikh}, \leandecl{Bound/Exact.lean}{167}{sigma1_bounding},
+\leandecl{Bound/Exact.lean}{189}{H_sigma1_bounding}, \leandecl{Bound/Derivations.lean}{16}{H_local_derivation},
+\leandecl{Bound/Fragments.lean}{22}{T_local_d3_bound}, \leandecl{Bound/Unary.lean}{72}{linear_bits}.\\
+Theorem~\ref{parikh:obstruction}, Lemma~\ref{parikh:graph}, Corollary~\ref{parikh:independence}
+& In \code{SIT.Parikh}, see \leandecl{Bound/Unary.lean}{22}{quote_length}, \leandecl{Bound/Unary.lean}{58}{unary_gap},
+\leandecl{Bound/Exact.lean}{205}{graph_only_obstruction}, \leandecl{Bound/Ordinary.lean}{105}{H_no_total}, \leandecl{Bound/Fragments.lean}{84}{T_no_total},
+\leandecl{Bound/Segmented.lean}{32}{S_no_total}. For the specific graph see \leandecl{Bound/Graph.lean}{105}{BoxGraph.standard_graph}
+and the six independence results in \repofile{Bound/Exact.lean}.\\
+Lemmas~\ref{second:layout}, \ref{second:joinlemma},
+\ref{second:mixedlemma}
+& \repofile{Blocks/Flat.lean}, \repofile{Blocks/Formula.lean},
+\leandecl{Rank/WholeCross.lean}{22}{Rank.Whole.calibrated}, \leandecl{Rank/Pind.lean}{44}{Rank.Print.calibrated},
+\leandecl{Rank/Closure.lean}{50}{Rank.Engine.laws}, \leandecl{Rank/IncludeFlat.lean}{38}{Rank.Whole.flat_to_segmented_check},
+\leandecl{Bridge/Mixed.lean}{59}{SIT.Sharp.Recast.Direct.mixed}.\\
+Theorem~\ref{second:separation}
+& \leandecl{Rank/SegmentedResult.lean}{42}{Rank.Segmented.fixed_separation},
+\leandecl{Rank/SegmentedResult.lean}{46}{Rank.Segmented.d3_separation},
+\leandecl{Rank/SegmentedResult.lean}{57}{Rank.Segmented.S_sit_independent},
+\leandecl{Pair/Independence.lean}{21}{Rank.PairScan.S_sit_independent}, \leandecl{Rank/WholeCross.lean}{43}{Rank.Whole.T_on_S},
+\leandecl{Rank/Cross.lean}{30}{Rank.Print.T_on_S}, \leandecl{Pair/Directory.lean}{43}{Rank.PairScan.T_compare_pind},
+\leandecl{Rank/TwinInstances.lean}{56}{Rank.Joint.common_countermodel}.\\
+Theorem~\ref{second:gap}, Sections~\ref{second:gapsection}--\ref{second:issued}
+& \leandecl{Rank/Slice.lean}{80}{Rank.Print.slice}, \leandecl{Rank/Trim.lean}{72}{Rank.Warp.Trim.prune}.
+In \code{Rank.Gap.Check}, see \leandecl{Rank/SourceLaws.lean}{18}{standard_spec},
+\leandecl{Rank/CheckRefute.lean}{47}{Diagonal.refute}, \leandecl{Rank/Win.lean}{20}{win}, \leandecl{Rank/WinDeny.lean}{67}{finite_challenges},
+\leandecl{Rank/TrimReplay.lean}{21}{no_short_from}, \leandecl{Rank/Stock.lean}{52}{stock}.\\
+Sections~\ref{second:sparse}--\ref{second:logic}
+& In \code{Rank.Face}, see \leandecl{Rank/WholeReduction.lean}{19}{supply}, \leandecl{Rank/WholeDeny.lean}{36}{flat_necessary},
+\leandecl{Rank/WholeModest.lean}{30}{flat_modest}, \leandecl{Rank/ShortTail.lean}{64}{short_tail}. For the joint construction
+see \leandecl{Rank/TwinStock.lean}{13}{Rank.Joint.twin}, \leandecl{Rank/TwinLists.lean}{56}{Rank.Joint.extend},
+\leandecl{Rank/TwinTrace.lean}{33}{Rank.Joint.realize}.\\
+Theorems~\ref{intro:joint}, \ref{second:joint} and Corollaries~\ref{second:boolean},
+\ref{second:implications}, \ref{second:outcomes}
+& In \code{Rank.Joint}, see \leandecl{Rank/TwinTrace.lean}{67}{traces}, \leandecl{Rank/TwinLogic.lean}{43}{boolean_iff},
+\leandecl{Rank/TwinLogic.lean}{56}{flat_imp_flat}, \leandecl{Rank/TwinLogic.lean}{73}{flat_imp_segmented},
+\leandecl{Rank/TwinLogic.lean}{67}{segmented_imp_flat}, \leandecl{Rank/TwinOutcomes.lean}{11}{consistency_strict},
+\leandecl{Rank/TwinOutcomes.lean}{21}{four_outcomes}. Also \leandecl{Rank/SegmentedLogic.lean}{97}{Rank.Segmented.imp_iff}.\\
+Lemmas~\ref{modal:canonical}, \ref{modal:literal}
+& \repofile{Modal/System.lean}, \repofile{Modal/Literal.lean}. In
+\code{SIT.Modal}, see \leandecl{Modal/System.lean}{113}{extend}, \leandecl{Modal/System.lean}{133}{every}, \leandecl{Modal/System.lean}{142}{canonical},
+\leandecl{Modal/Literal.lean}{58}{different}, \leandecl{Modal/Literal.lean}{67}{recoverBox}, \leandecl{Modal/Literal.lean}{105}{star_injective},
+\leandecl{Modal/Literal.lean}{150}{delta_unprovable}.\\
+Theorem~\ref{modal:main} and Corollary~\ref{modal:frags}
+& \repofile{Modal/Truth.lean}, \repofile{Modal/Global.lean},
+\repofile{Modal/Fragments.lean}. In \code{SIT.Modal}, see
+\leandecl{Modal/Truth.lean}{83}{truth_lemma}, \leandecl{Modal/Truth.lean}{120}{nextY}, \leandecl{Modal/Truth.lean}{135}{reflect_next}, \leandecl{Modal/Truth.lean}{142}{realise},
+\leandecl{Modal/Truth.lean}{150}{uniform}, \leandecl{Modal/Truth.lean}{154}{joint_logic}, \leandecl{Modal/Global.lean}{33}{global_realisation},
+\leandecl{Modal/Fragments.lean}{81}{flat_logic}, \leandecl{Modal/Fragments.lean}{85}{segmented_logic}, \leandecl{Modal/Fragments.lean}{89}{simultaneous}.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Verification and trust}
+Version 1.2 retains the 1,537 Lean source files of version 1.1
+byte for byte. The verification used Lean 4.19.0 and Mathlib v4.19.0.
+The \repolink{lake-manifest.json}{Lake manifest} records the dependency
+revisions. The \repolink{verification/build.txt}{build log} lists the
+local modules checked in a fresh object directory using precompiled
+external dependencies. The \repolink{verification/warnings.txt}{18 warnings}
+concern unused section variables in \code{Bridge}.
+
+The separate client \repofile{Audit.lean} inspects declaration
+dependencies. Its \repolink{verification/audit.txt}{combined audit}
+covers 184 distinct targets. A further 21 checks require named
+intermediate dependencies on the central paths, including the trace
+theorem and literal separation for joint logic and the all-model
+arithmetic comparison for bounding. A further diagnostic in \repofile{verification/All.lean.txt} checks the
+\repolink{verification/all.txt}{combined axiom dependencies} of all 26,954 local theorem constants,
+including generated auxiliary theorems, in the import of
+\code{Delivery}. It also excludes any safe local axiom declaration.
+The only reported proof dependencies on axioms are
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The trust assumption is Lean's kernel and the usual computational
+environment in which it runs. The diagnostics inspect that checked
+environment. They neither add proof rules nor certify the exposition
+or its historical interpretation.
+
+Choice enters the external mathematics, for example in maximal
+extensions, ultrafilters and representatives. Some syntactic
+implementations are selected from existence proofs with a specified
+interpretation on every model in a stated class. A selection gives
+one fixed formula used throughout a box construction. It need not
+give a convenient normal form for printing that formula. This is
+why both the class of models and the direct algorithm are specified
+before comparing any two tests. The metatheory is classical. Neither
+its choice principles nor its induction over standard objects are
+available as new axioms in the object theories.
+
+\begin{samepage}
+To reproduce the checks, follow \repofile{REPRODUCING.md} from the
+repository root. With Mathlib and its dependencies already built in
+\code{DIR}, the command
+\begin{center}
+\code{python3 verify.py --mathlib DIR --jobs 4 --threads 1 --logs run}
+\end{center}
+rebuilds the project, runs both audits and regenerates the source
+index and printed types. Compare the new directory \code{run} with
+the \repolink{verification/README.md}{verification record}.
+\end{samepage}
+
+\subsection{Authorship and use of AI}
+This manuscript was prepared for Anupam Das by ChatGPT.
+The human research briefs set the mathematical questions, specified
+the intended calculus and proof predicates, and supplied the marking
+strategy and the proposed simultaneous modal substitution and depth
+argument. ChatGPT helped develop the constructions, check and refine
+the arguments, implement and debug the Lean proofs, and draft and
+typeset the article. The account of related work records the comparisons
+made for this project. The kernel checks are distinct from independent
+mathematical peer review.
