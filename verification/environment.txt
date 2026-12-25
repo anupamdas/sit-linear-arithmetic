@@ -1,5 +1,12 @@
-IΔ₀ proves second incompleteness · release 1.2
-Local verification environment
+IΔ₀ proves second incompleteness · research pre-release v0.1
+Package version 0.1.0
+
+Recorded verification environment
+Input ZIP SHA-256   206ed99f00b9b53f03ba4bf48d37d00e45301a7158a6429dfa403e5c35e3097d
+The Lean run and dependency checks documented below were reused. All local Lean
+sources and diagnostic inputs match the recorded run. No new Lean build was run
+for this pre-release. See verification/checks.txt for the comparison and the
+separate v0.1 paper and distribution checks.
 
 Linux x86_64
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
@@ -34,7 +41,7 @@ Cli                02dbd02bc00ec4916e99b04b2245b30200e200d0
 The root manifest was written and read back with Lake.Manifest using the tagged
 Mathlib archive and its own manifest. Each pin matched the corresponding
 source archive. Lake accepted the project configuration with local package paths
-for an offline configuration check. No local paths occur in the release manifest.
+for an offline configuration check. No local paths occur in the pinned manifest.
 
 Inspected 7,292 archived Lean files, toolchain files and package manifests.
 One source difference in the prepared tree was confined to the cache downloader
@@ -43,5 +50,6 @@ outside the imported proof modules. All inspected library sources matched.
 The Delivery and audit imports include 1078 external modules beyond Lean and its standard libraries.
 This is a source comparison. The external compiled libraries were not rebuilt.
 
+Research pre-release v0.1 paper build
 Article command: sh Article/build.sh
-SOURCE_DATE_EPOCH=1798140471
+SOURCE_DATE_EPOCH=1798197614

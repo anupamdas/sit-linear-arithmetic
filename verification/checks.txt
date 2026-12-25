@@ -1,54 +1,56 @@
-Release v1.2 · local verification record
+Research pre-release v0.1 · verification record
+Lake project version 0.1.0
 
-Inputs
-v1.1 ZIP SHA-256   199acfbcd373a8f6740d2f864be5f4c4ebff84875690a7e08aa4223da7f8663a
-v1.1 PDF SHA-256   f97ebebd4764fd9e20ebad073c2c7364ec36861369db7dec2ecc59cf8ddc5613
-Verified every v1.1 entry against the original SHA256SUMS.
-The import closure contains 1,537 Lean files, byte-identical to v1.1.
-Lines including comments and whitespace: 172,999.
-Unchanged article sources apart from main.tex and verification.tex. Bibliography and toolchain unchanged.
-Ancillary scan outside strings and comments found no tokens matching \b(sorry|admit|sorryAx|axiom|native_decide|run_tac|unsafe)\b.
+Provenance of the recorded Lean build
+Verified input ZIP SHA-256     206ed99f00b9b53f03ba4bf48d37d00e45301a7158a6429dfa403e5c35e3097d
+Input SHA256SUMS file SHA-256  15e30743e902d6e69819f53da69c4ad65c451158f46c62b28b2fc0148061b3fa
+The input archive passed CRC and checksum verification.
+All 1,537 Lean files were compared byte for byte with the verified inputs.
+The toolchain, Mathlib and eight transitive pins, build driver and diagnostic inputs match.
+Only the package version field changed in lakefile.toml.
+All seven recorded Lean transcripts were retained byte for byte.
+No new Lean compilation or axiom audit was performed for this pre-release.
 
-Lean
-Build order checked against every local import. All 1,537 modules completed in dependency order.
-The fresh Delivery import list matches the earlier verified library.
-The same 18 Bridge unused-section-variable warnings occurred as in v1.1.
-Both principal and full audit transcripts match v1.1 byte for byte.
-Passed 21 required dependency checks and the combined audit of 184 distinct targets.
+Group SHA-256 digests, computed from the sorted checksum lines described in verification/README.md
+Lean sources       00f8ecad7893e127f604a78569ca1d4bd9e50fdf8754d8596fd52bb18357e66a
+Supporting files   341e543bde848fd6b8f9737d923efa82ca474ee605a86b74bb15435845200aec
+Transcripts        e7282875cf8a92d5a8f7b216e2446b9a97a150489eb28383ca92c44cfa785b66
+The six supporting files are lean-toolchain, lake-manifest.json, verify.py and the
+three files All.lean.txt, Index.lean.txt and Locations.lean.txt in verification/.
+The transcripts are run.log, build.txt, warnings.txt, audit.txt, all.txt, types.txt
+and locations.tsv in verification/.
+
+Results in the recorded transcripts
+All 1,537 modules completed. There were 18 unused-section-variable warnings in Bridge.
+Passed 21 required dependency checks and the combined audit of 184 targets.
 Local modules including Delivery: 1536. No safe local axioms. Unsafe compiler records (axiomInfo): 244.
 Theorem constants including auxiliary theorems: 26954. Joint axiom dependencies: [propext, Classical.choice, Quot.sound]
-253 checked declarations with types and source locations. All 184 targets and all 229 prior index entries covered.
+Indexed 253 declarations with types and source locations.
 
-Paper
+Checks run for v0.1 before publication on GitHub
+python3 verify.py --list verified the local import closure without invoking Lean.
+sh Article/build.sh rebuilt the manuscript. A second clean copy reproduced the PDF and .bbl exactly.
 Title   IΔ₀ proves second incompleteness: Internal Incompleteness and the Complexity of Proof Checking
-Author   Prepared for Anupam Das by ChatGPT
-The 23 bookmarks and their page numbers are unchanged. Extracted page text differs on pp. 1–3 and 66–68.
-Final pdfLaTeX pass clean. No warnings, undefined references, missing glyphs, underfull or overfull boxes.
-BibTeX clean. Seven compiled bibliography entries.
-All 32 fonts embedded.
-A second build from a clean copy of Article reproduced main.pdf and main.bbl byte for byte on this TeX installation.
-v1.2 PDF SHA-256   2194812b45e5e100a9f3ca8c4969017d86fed904af8148170c38801af744bd54
+Author  Prepared for Anupam Das by ChatGPT
+Subject Research manuscript, pre-release v0.1. Proof theory, bounded arithmetic and provability logic
+PDF SHA-256   8191acf8a5f3f6ca3d0a4f55dbdf6fb2b5683fcfd37dabef77190e2fdfdd84e0
+All 68 pages retained their numbering. All 23 bookmarks and 304 named destinations retain their pages.
+Rendered page differences are confined to the label on p. 1 and publication and replication details on pp. 66–68.
+The final TeX pass had no warnings, undefined references, missing characters, underfull or overfull boxes.
+All 32 fonts are embedded. BibTeX completed without warnings. All seven bibliography items are unchanged.
+All eight distinct bibliography URLs agree with the verified PDF and the reference notes.
+File and line links in the paper point to the v0.1 tag. The repository homepage remains on the title page.
+Pandoc in GitHub Markdown mode identified 381 relative links.
+No external requests were made. Public tag availability was not tested.
 
-Bibliography links
-DOI identifiers matched against the stored Crossref records for the six published items.
-Resolver GET results follow. Redirects were recorded without following them.
-200 https://arxiv.org/abs/2208.03553v2
-302 https://doi.org/10.1002/malq.200610019 -> https://onlinelibrary.wiley.com/doi/10.1002/malq.200610019
-302 https://doi.org/10.1016/S0049-237X(98)80017-7 -> https://linkinghub.elsevier.com/retrieve/pii/S0049237X98800177
-302 https://doi.org/10.1016/S0168-0072(98)00030-X -> https://linkinghub.elsevier.com/retrieve/pii/S016800729800030X
-302 https://doi.org/10.1093/logcom/2.3.349 -> https://academic.oup.com/logcom/article-lookup/doi/10.1093/logcom/2.3.349
-302 https://doi.org/10.1093/logcom/exad060 -> https://academic.oup.com/logcom/article/34/6/1108/7280455
-302 https://doi.org/10.2307/2269958 -> https://www.cambridge.org/core/product/identifier/S002248120008230X/type/journal_article
-302 https://hdl.handle.net/10362/156983 -> https://run.unl.pt/handle/10362/156983
-
-Offline checks on the assembled tree
-The GitHub Markdown parser in Pandoc identified the same 349 local links as the release checker.
+Offline check on the assembled pre-release before the final README links
 python3 verification/check_release.py --pdf
 SHA-256 OK for 1584 files. Portable names. Longest relative path: 33.
+Research pre-release v0.1. Recorded Lean sources, supporting files and transcripts match.
 1537 Lean sources. 253 indexed declarations.
-349 local Markdown links. 253 distinct source locations in the theorem guide.
+381 local Markdown links. 253 distinct source locations in the theorem guide.
 PDF: 68 pages. 243 internal links. 157 distinct repository file or line targets.
-Repository links checked against this tree. External sites were not contacted.
+Source links use v0.1 and resolve against this tree. No network requests were made.
 
 Git staging and checkout tests on Linux
 git version 2.56.1
@@ -70,3 +72,9 @@ Git checkout with core.autocrlf=false and core.protectNTFS=true: identical conte
 Git checkout with core.autocrlf=true and core.protectNTFS=true: identical contents and successful checksums.
 Git archive from the staged tree reproduces every file byte for byte.
 Only local Git operations on Linux. No remote, publication, native Windows compilation or tag creation.
+
+Documentation for the GitHub pre-release
+The final README adds direct links to the pre-release, project ZIP, paper source
+and three further Lean declarations. The project and replication guides refer
+to the v0.1 tag. The final package contains 384 relative documentation links.
+The Lean files, diagnostics, recorded transcripts and the rebuilt PDF are unchanged.

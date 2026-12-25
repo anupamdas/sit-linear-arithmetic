@@ -1,8 +1,8 @@
 #!/bin/sh
-# Use the release epoch to make the PDF stable within the same TeX installation.
+# Use the pre-release epoch to make the PDF stable within the same TeX installation.
 set -eu
 cd "$(dirname "$0")"
-export SOURCE_DATE_EPOCH=1798140471
+export SOURCE_DATE_EPOCH=1798197614
 export FORCE_SOURCE_DATE=1
 pdflatex -halt-on-error -interaction=nonstopmode main.tex
 bibtex main

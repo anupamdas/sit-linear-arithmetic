@@ -2,7 +2,7 @@
 
 [Paper](Article/main.pdf) · [Project overview](README.md) · [Reproduction](REPRODUCING.md) · [Verification](verification/README.md)
 
-This guide follows the numbered results in edition **v1.2**. Page numbers refer to the distributed PDF. To inspect a result, follow its declaration link, or import [Delivery](Delivery.lean) and use `#check` with the full name. The [253-entry index](verification/locations.tsv) lists each declaration, file and starting line as reported by Lean. The [types](verification/types.txt) are in the same order. Some source ranges begin at a documentation comment.
+This guide follows the numbered results in **research pre-release v0.1**. Page numbers refer to the distributed PDF. To inspect a result, follow its declaration link, or import [Delivery](Delivery.lean) and use `#check` with the full name. The [253-entry index](verification/locations.tsv) lists each declaration, file and starting line as reported by Lean. The [types](verification/types.txt) are in the same order. Some source ranges begin at a documentation comment.
 
 ## How to read the statements
 
@@ -12,7 +12,7 @@ This guide follows the numbered results in edition **v1.2**. Page numbers refer 
 
 ## Part I · The third derivability condition
 
-### Theorem 1.1, pp. 1 and 21–31
+### Theorem 1.1 and §§5–6, pp. 1 and 16–31
 
 A fixed target $A$ has a standard exponent $d$ for internal replay. The quantifiers over input and output proof codes are inside the theory. The quantifier choosing $d$ is outside it.
 
@@ -66,9 +66,9 @@ Theorem 7.3 concerns returning the **literal** code of the boxed conclusion with
 
 ## Part II · Proof checking and provability logic
 
-### Theorem 8.1 and Sections 8–9, pp. 36–41
+### Theorem 8.1, Proposition 9.3 and the end of §16, pp. 36–41 and 60
 
-The flat and segmented tests recognise the same standard proof words. Each row below keeps the tested calculus fixed. A name in `Rank.PairScan` can still refer to the flat test, as in `fixed_separation`. Inspect the literal conclusion.
+Theorem 8.1 (p. 36) treats the fixed $S=S^0_1(\mathrm{MSP})$ tests. Proposition 9.3 (p. 41) proves the upper bounds in $T_0$ and all $T_i=T^i_1(\mathrm{MSP})$. The proof of independence ends on p. 60. The flat and segmented tests recognise the same standard proof words. Each row below keeps the tested calculus fixed. A name in `Rank.PairScan` can still refer to the flat test, as in `fixed_separation`. Inspect the literal conclusion.
 
 | Claim | Lean declarations |
 | --- | --- |
@@ -77,8 +77,8 @@ The flat and segmented tests recognise the same standard proof words. Each row b
 | Inclusion, distribution and generalisation | [`Rank.Whole.flat_to_segmented_check`](Rank/IncludeFlat.lean#L38) · [`Rank.Engine.laws`](Rank/Closure.lean#L50) · [`Rank.Engine.d2`](Rank/Closure.lean#L53) · [`Rank.Engine.generalization`](Rank/Closure.lean#L57) |
 | Mixed replay, D3 and the fixed sentences over the successor theories | [`SIT.Sharp.Recast.Direct.mixed`](Bridge/Mixed.lean#L59) · [`Rank.Whole.T_on_S_d3`](Rank/WholeCross.lean#L38) · [`Rank.Print.T_on_S_d3`](Rank/Cross.lean#L25) · [`Rank.Whole.T_on_S`](Rank/WholeCross.lean#L43) · [`Rank.Print.T_on_S`](Rank/Cross.lean#L30) |
 | Agreement of the two tests in the stronger theories | [`Rank.PairScan.T_compare_pind`](Pair/Directory.lean#L43) · [`Rank.PairScan.test_separation`](Pair/Separation.lean#L60) |
-| Fixed flat sentence | [`Rank.PairScan.fixed_separation`](Pair/Separation.lean#L9) · [`Rank.PairScan.S_sit_independent`](Pair/Independence.lean#L21) · [`Rank.Joint.flat_d3_independent`](Rank/TwinInstances.lean#L62) |
-| Fixed segmented sentence | [`Rank.Segmented.fixed_separation`](Rank/SegmentedResult.lean#L42) · [`Rank.Segmented.d3_separation`](Rank/SegmentedResult.lean#L46) · [`Rank.Segmented.S_sit_independent`](Rank/SegmentedResult.lean#L57) · [`Rank.Segmented.S_d3_independent`](Rank/SegmentedResult.lean#L60) |
+| Flat SIT and D3 at flat consistency | [`Rank.PairScan.fixed_separation`](Pair/Separation.lean#L9) · [`Rank.PairScan.S_sit_independent`](Pair/Independence.lean#L21) · [`Rank.Joint.flat_d3_independent`](Rank/TwinInstances.lean#L62) |
+| Segmented SIT and D3 at segmented consistency | [`Rank.Segmented.fixed_separation`](Rank/SegmentedResult.lean#L42) · [`Rank.Segmented.d3_separation`](Rank/SegmentedResult.lean#L46) · [`Rank.Segmented.S_sit_independent`](Rank/SegmentedResult.lean#L57) · [`Rank.Segmented.S_d3_independent`](Rank/SegmentedResult.lean#L60) |
 | One model witnessing both failures | [`Rank.Joint.common_countermodel`](Rank/TwinInstances.lean#L56) |
 
 ### Theorems 1.2 and 10.1, pp. 2 and 42–60

@@ -1,10 +1,12 @@
-# Reproducing edition v1.2
+# Reproducing research pre-release v0.1
 
 [Overview](README.md) · [Paper](Article/main.pdf) · [Theorem map](THEOREMS.md) · [Recorded checks](verification/README.md)
 
-## 1. Select the edition and check the files
+The paper and distribution were rebuilt for v0.1. We reused the verified Lean transcripts after comparing every Lean source, diagnostic input and dependency pin byte for byte. There was no new Lean run for this pre-release. The [verification record](verification/README.md) separates these checks. Sections 2–4 explain how to repeat the recorded Lean build independently.
 
-Use the **`v1.2` tag** or unpack the entire project ZIP into an empty directory. The archive puts `README.md`, `lakefile.toml`, `Delivery.lean` and the source directories directly at the root. Run the commands below from that root. Git users with the tag available can select it in a clean checkout with `git switch --detach v1.2`.
+## 1. Select the pre-release and check the files
+
+Unpack `Internal-Incompleteness-v0.1.zip` into an empty directory or use the [`v0.1` tag](https://github.com/anupamdas/sit-linear-arithmetic/tree/v0.1). The archive puts `README.md`, `lakefile.toml`, `Delivery.lean` and the source directories directly at the root. Run the commands below from that root. In a clean Git checkout, select this revision with `git switch --detach v0.1`.
 
 Before rebuilding, use either command below. The Python check uses only the standard library. On Windows, `py -3` can replace `python3`.
 
@@ -16,13 +18,13 @@ python3 verification/check_release.py
 sha256sum -c SHA256SUMS
 ```
 
-[SHA256SUMS](SHA256SUMS) covers each distributed file except itself. The [Git attributes](.gitattributes) keep text files in LF format and PDFs binary. The Python check also checks the distributed names, relative documentation links and source line references. Generated local files outside the manifest do not affect its result. The hashes check integrity relative to that manifest.
+[SHA256SUMS](SHA256SUMS) covers each distributed file except itself. The [Git attributes](.gitattributes) keep text files in LF format and PDFs binary. The Python checker also verifies portable names, documentation links, source line references and the recorded hashes of the Lean sources, build inputs and transcripts. Generated local files outside the manifest do not affect its result. The hashes check integrity relative to that manifest.
 
-For an optional offline inspection of the PDF annotations, install the Python package `pypdf` in your environment and run `python3 verification/check_release.py --pdf`. The release test used pypdf 6.21.4. This verifies named destinations, repository paths and source anchors against the included tree. It makes no requests to external sites.
+For an optional offline inspection of the PDF annotations, install the Python package `pypdf` in your environment and run `python3 verification/check_release.py --pdf`. The pre-release test used pypdf 6.21.4. It checks the PDF metadata, internal destinations and source links pinned to `v0.1` against this tree. The check does not require network access.
 
 ## 2. Prepare Lean and dependencies
 
-Use Git, Python 3.9 or later and the Lean toolchain selected by [lean-toolchain](lean-toolchain). With elan installed, running Lean in this directory selects **Lean 4.19.0**. [lakefile.toml](lakefile.toml) requests Mathlib v4.19.0. [lake-manifest.json](lake-manifest.json) records the exact Mathlib revision and eight transitive dependencies. Leave the manifest in place for replication. Its JSON version field identifies the Lake schema.
+Use Git, Python 3.9 or later and the Lean toolchain selected by [lean-toolchain](lean-toolchain). With elan installed, running Lean in this directory selects **Lean 4.19.0**. [lakefile.toml](lakefile.toml) requests Mathlib v4.19.0. [lake-manifest.json](lake-manifest.json) records the exact Mathlib revision and eight transitive dependencies. Leave the manifest in place for replication. Its JSON version field identifies the Lake schema. The project version is `0.1.0` in `lakefile.toml`.
 
 For a new Lake checkout with network access, run
 
@@ -43,7 +45,7 @@ This retrieves dependencies and the community build cache. If you have a local M
 lake env python3 verify.py --jobs 2 --threads 1 --logs run
 ```
 
-**With an existing compiled Mathlib checkout** (the route used for this release)
+**With an existing compiled Mathlib checkout** (the route used for the recorded Lean run)
 
 Set `MATHLIB_DIR` to the checkout containing `.lake/build/lib/lean/Mathlib` and the built packages under `.lake/packages`. Run
 
@@ -95,7 +97,7 @@ The [theorem guide](THEOREMS.md) relates each of these statements to the paper. 
 
 ## 5. Rebuild the paper
 
-The article is a single amsart document. [Article/main.tex](Article/main.tex) includes the section sources and [Article/setup.tex](Article/setup.tex). The figures are drawn in TikZ. Both the [editable BibTeX file](Article/refs.bib) and the [compiled bibliography](Article/main.bbl) are tracked, as is the [release PDF](Article/main.pdf).
+The article is a single amsart document. [Article/main.tex](Article/main.tex) includes the section sources and [Article/setup.tex](Article/setup.tex). The figures are drawn in TikZ. Both the [editable BibTeX file](Article/refs.bib) and the [compiled bibliography](Article/main.bbl) are tracked, as is the [pre-release PDF](Article/main.pdf).
 
 Use a TeX Live installation with pdfLaTeX, BibTeX, amsart, amsplain, Latin Modern, geometry, amssymb, mathtools, microtype, booktabs, longtable, array, enumitem, xcolor, graphicx, TikZ and hyperref. Run
 
@@ -103,11 +105,11 @@ Use a TeX Live installation with pdfLaTeX, BibTeX, amsart, amsplain, Latin Moder
 sh Article/build.sh
 ```
 
-The [script](Article/build.sh) sets a fixed build epoch, runs pdfLaTeX once, BibTeX once and pdfLaTeX three more times. It checks the final TeX log and writes `Article/main.pdf` and `Article/main.bbl`. Use a disposable checkout if you wish to keep the released files untouched. A different TeX distribution, format or font set can change the bytes or pagination. The [TeX](verification/tex.log) and [BibTeX](verification/bibtex.log) logs identify the versions used for this edition.
+The [script](Article/build.sh) sets a fixed build epoch, runs pdfLaTeX once, BibTeX once and pdfLaTeX three more times. It checks the final TeX log and writes `Article/main.pdf` and `Article/main.bbl`. Use a disposable checkout if you wish to keep the distributed files untouched. A different TeX distribution, format or font set can change the bytes or pagination. The [TeX](verification/tex.log) and [BibTeX](verification/bibtex.log) logs identify the versions used for this pre-release.
 
 ## Platform notes
 
-The release build ran on Linux. On Windows, a short checkout path helps with tools that impose a path limit. Use a UTF-8 capable terminal. For example, in PowerShell with Python's launcher and prepared Lake dependencies, use
+The recorded Lean build and the v0.1 paper and packaging checks ran on Linux. On Windows, a short checkout path helps with tools that impose a path limit. Use a UTF-8 capable terminal. For example, in PowerShell with Python's launcher and prepared Lake dependencies, use
 
 ```powershell
 py -3 verification/check_release.py

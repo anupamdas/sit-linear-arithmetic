@@ -1,4 +1,4 @@
-"""Check the v1.2 distribution from its root, without a network connection."""
+"""Check research pre-release v0.1 offline, including the recorded Lean inputs."""
 import argparse
 import posixpath
 from hashlib import sha256
@@ -9,7 +9,10 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = "Article/main.pdf"
 REPO = "https://github.com/anupamdas/sit-linear-arithmetic"
-BLOB = REPO + "/blob/main/"
+TAG = "v0.1"
+BLOB = REPO + "/blob/" + TAG + "/"
+TREE = REPO + "/tree/" + TAG
+LABEL = "Research manuscript, pre-release " + TAG
 DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]|CONIN\$|CONOUT\$)", re.I)
 
 
@@ -55,6 +58,30 @@ def check_files():
     return names
 
 
+def check_provenance(names):
+    # Fixed digests of the verified sources and outputs. No Lean process is started.
+    def check_group(files, expected):
+        require(set(files) <= names, "Missing a recorded file")
+        group = sha256()
+        for name in sorted(files):
+            digest = sha256((ROOT / name).read_bytes()).hexdigest()
+            group.update(f"{digest}  {name}\n".encode("utf-8"))
+        require(group.hexdigest() == expected, f"Verification record mismatch in group starting at {min(files)}")
+
+    check_group([f for f in names if f.endswith(".lean")],
+                "00f8ecad7893e127f604a78569ca1d4bd9e50fdf8754d8596fd52bb18357e66a")
+    check_group(["lean-toolchain", "lake-manifest.json", "verify.py", "verification/All.lean.txt",
+                 "verification/Index.lean.txt", "verification/Locations.lean.txt"],
+                "341e543bde848fd6b8f9737d923efa82ca474ee605a86b74bb15435845200aec")
+    check_group(["verification/" + f for f in ("run.log", "build.txt", "warnings.txt", "audit.txt",
+                                             "all.txt", "types.txt", "locations.tsv")],
+                "e7282875cf8a92d5a8f7b216e2446b9a97a150489eb28383ca92c44cfa785b66")
+    require('version = "0.1.0"' in text("lakefile.toml").splitlines(), "Wrong package version")
+    require(r"\date{" + LABEL + "}" in text("Article/main.tex"), "Wrong article label")
+    require("The bounded arithmetic hierarchy" in text("README.md"), "Missing hierarchy section")
+    print(f"Research pre-release {TAG}. Recorded Lean sources, supporting files and transcripts match.")
+
+
 def check_index(names):
     by_line = {}
     for row in text("verification/locations.tsv").splitlines():
@@ -68,7 +95,7 @@ def check_index(names):
                 f"Missing declaration near {f}:{num}: {decl}")
         by_line[f + "#L" + num] = decl
     n = sum(name.endswith(".lean") for name in names)
-    require(n == 1537 and len(by_line) == 253, "Wrong release source or declaration count")
+    require(n == 1537 and len(by_line) == 253, "Wrong pre-release source or declaration count")
     print(f"{n} Lean sources. {len(by_line)} indexed declarations.")
     return by_line
 
@@ -112,7 +139,11 @@ def check_pdf(names, locations, linked):
             "Wrong PDF length or byline")
     require(pdf.metadata.title == "IΔ₀ proves second incompleteness: Internal Incompleteness and the Complexity of Proof Checking",
             "Wrong PDF title")
+    require(pdf.metadata.subject.startswith(LABEL + ".") and
+            "pre-release " + TAG in pdf.metadata.get("/Keywords", ""), "Wrong PDF pre-release metadata")
+    require(LABEL in " ".join(pdf.pages[0].extract_text().split()), "Missing first-page pre-release label")
     seen, intro, refs = set(), set(), set()
+    tree_linked = False
     destinations = pdf.named_destinations
     internal = 0
     for i, page in enumerate(pdf.pages):
@@ -129,6 +160,8 @@ def check_pdf(names, locations, linked):
                     target = unquote(uri[len(BLOB):])
                     check_target(target, names, locations)
                     seen.add(target)
+                elif uri == TREE:
+                    tree_linked = True
                 elif uri != REPO:
                     require(uri.startswith(("https://doi.org/", "https://arxiv.org/", "https://hdl.handle.net/")),
                             f"Unrecognised external link: {uri}")
@@ -141,9 +174,11 @@ def check_pdf(names, locations, linked):
                 require(index is not None and 0 <= index < len(pdf.pages), "Unresolved internal destination")
                 internal += 1
     wanted = {REPO} | {BLOB + f for f in ("THEOREMS.md", "REPRODUCING.md", "Delivery.lean", "verification/README.md")}
-    require(wanted <= intro and linked <= seen and len(refs) == 8, "Missing PDF links")
+    cited = {unquote(url) for url in re.findall(r"\]\((https://[^)]+)\)", text("verification/references.md"))}
+    require(wanted <= intro and linked <= seen and tree_linked, "Missing pinned source links")
+    require(len(refs) == 8 and refs == cited, "Bibliography link mismatch")
     print(f"PDF: {len(pdf.pages)} pages. {internal} internal links. {len(seen)} distinct repository file or line targets.")
-    print("Repository links checked against this tree. External sites were not contacted.")
+    print(f"Source links use {TAG} and resolve against this tree. No network requests were made.")
 
 
 def main():
@@ -151,6 +186,7 @@ def main():
     parser.add_argument("--pdf", action="store_true", help="also check PDF annotations with pypdf")
     args = parser.parse_args()
     files = check_files()
+    check_provenance(files)
     locations = check_index(files)
     linked = check_docs(files, locations)
     if args.pdf:
